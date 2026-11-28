@@ -61,7 +61,16 @@ export default function WorkPageHeader() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.32, delay: 0.2 }}
         >
-          <HireLink />
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/work/tasks"
+              className="text-[12px] font-semibold uppercase tracking-[0.14em] underline underline-offset-4"
+              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent-strong)" }}
+            >
+              10 delivered tasks →
+            </a>
+            <HireLink />
+          </div>
         </motion.div>
       </div>
     </header>

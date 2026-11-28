@@ -324,8 +324,8 @@ export default function LaunchDeck({ onOpen }: { onOpen: (id: string) => void })
             <button type="button" onClick={() => onOpen("experience")} className="focus-ring" style={{ all: "unset", cursor: "pointer", ...mono(10, "0.12em", "var(--ys-accent-strong)") }}>
               Experience →
             </button>
-            <Link href="/log" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>
-              Log →
+            <Link href="/work/tasks" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>
+              10 delivered tasks →
             </Link>
           </span>
         </div>

@@ -255,6 +255,14 @@ function SelectedWork() {
       ))}
 
       <Link
+        href="/work/tasks"
+        className="focus-ring flex items-center justify-between border-t px-[22px] py-[19px]"
+        style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-accent-strong)", color: "var(--ys-surface)" }}
+      >
+        <span style={mono(12, "0.14em", "var(--ys-surface)")}>See 10 delivered tasks</span>
+        <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
+      </Link>
+      <Link
         href="/work"
         className="focus-ring flex items-center justify-between border-t px-[22px] py-[19px]"
         style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
