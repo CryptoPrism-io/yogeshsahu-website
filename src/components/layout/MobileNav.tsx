@@ -60,7 +60,7 @@ function Burger({ onClick, color }: { onClick: () => void; color: string }) {
 export default function MobileNav({ light }: { light?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const iconColor = light ? "#fff8f1" : "var(--color-ink)";
+  const iconColor = light ? "var(--ys-surface)" : "var(--color-ink)";
 
   useEffect(() => {
     setOpen(false);

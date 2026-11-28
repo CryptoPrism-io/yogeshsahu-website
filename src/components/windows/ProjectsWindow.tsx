@@ -19,7 +19,7 @@ function Row({ p }: { p: Project }) {
       target="_blank"
       rel="noopener"
       onClick={() => trackEvent("project_open", { project: p.id, source: "projects_window" })}
-      className="focus-ring grid items-center gap-4 py-3.5 transition-colors hover:bg-[rgba(207,79,39,0.04)] sm:grid-cols-[88px_1fr_130px]"
+      className="focus-ring grid items-center gap-4 py-3.5 transition-colors hover:bg-[var(--ys-accent-wash)] sm:grid-cols-[88px_1fr_130px]"
       style={{ borderTop: "1px solid var(--ys-border)", textDecoration: "none" }}
     >
       <span

@@ -140,7 +140,7 @@ export default async function ProjectPage({
           <div
             className="border px-[22px] py-4"
             style={{
-              borderColor: "#e9d3bf",
+              borderColor: "var(--ys-hairline)",
               background: "var(--ys-surface-strong)",
               minWidth: 150,
             }}

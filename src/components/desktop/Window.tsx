@@ -128,7 +128,7 @@ export default function Window({
               e.stopPropagation();
               onMinimize();
             }}
-            className="focus-ring flex h-full items-center justify-center px-3.5 transition-colors hover:bg-[rgba(215,189,168,0.45)] focus-visible:bg-[rgba(215,189,168,0.45)]"
+            className="focus-ring flex h-full items-center justify-center px-3.5 transition-colors hover:bg-[var(--ys-hover-wash)] focus-visible:bg-[var(--ys-hover-wash)]"
             style={{ color: "var(--ys-text-soft)" }}
             title="Minimize"
             aria-label={`Minimize ${state.title}`}
@@ -141,7 +141,7 @@ export default function Window({
               e.stopPropagation();
               onMaximize();
             }}
-            className="focus-ring flex h-full items-center justify-center px-3.5 transition-colors hover:bg-[rgba(215,189,168,0.45)] focus-visible:bg-[rgba(215,189,168,0.45)]"
+            className="focus-ring flex h-full items-center justify-center px-3.5 transition-colors hover:bg-[var(--ys-hover-wash)] focus-visible:bg-[var(--ys-hover-wash)]"
             style={{ color: "var(--ys-text-soft)" }}
             title={state.isMaximized ? "Restore" : "Maximize"}
             aria-label={`${state.isMaximized ? "Restore" : "Maximize"} ${state.title}`}

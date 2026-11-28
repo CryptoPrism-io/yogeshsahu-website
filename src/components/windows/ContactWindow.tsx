@@ -129,7 +129,7 @@ export default function ContactWindow() {
             Current Availability
           </p>
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 rounded-full animate-heartbeat" style={{ background: "var(--ys-highlight)" }} />
+            <span className="inline-block h-2 w-2 rounded-full animate-heartbeat motion-reduce:animate-none" style={{ background: "var(--ys-highlight)" }} />
             <span
               className="text-[13px] font-bold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}

@@ -29,7 +29,7 @@ export default function CaseCard({ project }: { project: Project }) {
       whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       style={{
-        border: "1px solid #e9d3bf",
+        border: "1px solid var(--ys-hairline)",
         background: "var(--ys-surface-strong)",
         color: "inherit",
       }}
@@ -38,7 +38,7 @@ export default function CaseCard({ project }: { project: Project }) {
       {/* media */}
       <div
         className="relative w-full"
-        style={{ height: 180, borderBottom: "1px solid #e9d3bf", background: "var(--ys-surface-muted)" }}
+        style={{ height: 180, borderBottom: "1px solid var(--ys-hairline)", background: "var(--ys-surface-muted)" }}
       >
         {!project.image && (
           <div className="flex h-full w-full flex-col justify-between p-5" aria-hidden>
@@ -105,7 +105,7 @@ export default function CaseCard({ project }: { project: Project }) {
         {project.image && (
         <div
           className="mt-[18px] flex items-baseline justify-between pt-[14px]"
-          style={{ borderTop: "1px solid #e9d3bf" }}
+          style={{ borderTop: "1px solid var(--ys-hairline)" }}
         >
           <span
             className="text-[22px] font-bold tabular-nums"

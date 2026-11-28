@@ -53,7 +53,7 @@ function Tile({ active, children }: { active: boolean; children: ReactNode }) {
     <motion.span
       className="flex h-11 w-11 items-center justify-center rounded-2xl"
       style={{
-        color: active ? "var(--ys-surface)" : "#e6c9b3",
+        color: active ? "var(--ys-surface)" : "var(--ys-dock-ink)",
         background: active ? "var(--ys-accent-strong)" : "rgba(43, 23, 14, 0.88)",
         border: active ? "1px solid rgba(215, 189, 168, 0.15)" : "1px solid rgba(215, 189, 168, 0.35)",
         boxShadow: active ? "0 6px 20px rgba(169, 61, 29, 0.4)" : "0 2px 8px rgba(0,0,0,0.25)",

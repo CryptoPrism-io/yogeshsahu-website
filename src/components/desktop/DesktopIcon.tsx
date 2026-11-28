@@ -26,7 +26,7 @@ export default function DesktopIcon({ icon, label, onClick, delay = 0 }: Desktop
       transition={{ duration: MOTION_DURATION.quick, ease: MOTION_EASE_QUICK }}
     >
       <div
-        className="flex h-12 w-12 items-center justify-center rounded-xl text-[#fff5eb] transition-[transform,opacity,box-shadow,border-color,background-color,color] group-hover:scale-105"
+        className="flex h-12 w-12 items-center justify-center rounded-xl text-[var(--ys-surface)] transition-[transform,opacity,box-shadow,border-color,background-color,color] group-hover:scale-105"
         style={{
           background: "linear-gradient(135deg, var(--ys-accent) 0%, var(--ys-accent-strong) 100%)",
           boxShadow: "0 2px 8px rgba(169, 61, 29, 0.35), 0 4px 16px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.12)",

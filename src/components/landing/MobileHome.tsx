@@ -38,13 +38,13 @@ function Opener() {
     <div
       className="px-[22px] py-6"
       style={{
-        background: "#8f3e22",
+        background: "var(--ys-deep-2)",
         borderTop: "1px solid rgba(42,23,15,.2)",
         borderBottom: "1px solid rgba(42,23,15,.2)",
         animation: `ip-fade .8s ease .36s both`,
       }}
     >
-      <p style={{ fontFamily: BODY, fontSize: 16.5, lineHeight: 1.55, color: "#fff8f1", margin: 0 }}>{PROFILE.opener}</p>
+      <p style={{ fontFamily: BODY, fontSize: 16.5, lineHeight: 1.55, color: "var(--ys-surface)", margin: 0 }}>{PROFILE.opener}</p>
     </div>
   );
 }
@@ -433,7 +433,7 @@ export default function MobileHome() {
               {PROFILE.tagline}
             </p>
             <p className="mt-2 mb-0 flex items-center gap-2 text-[14px]" style={{ color: "var(--ys-surface)" }}>
-              <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: "#7fe0d4" }} />
+              <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: "var(--ys-on-dark-signal)" }} />
               {AVAILABILITY_LINE}
             </p>
           </div>
@@ -452,9 +452,9 @@ export default function MobileHome() {
           ref={ctaRef}
           onClick={() => hireNow("mobile_home")}
           className="focus-ring flex w-full items-center justify-between px-[22px] py-[19px]"
-          style={{ background: "var(--ys-accent-strong)", color: "#fff8f1", border: "none" }}
+          style={{ background: "var(--ys-accent-strong)", color: "var(--ys-surface)", border: "none" }}
         >
-          <span style={mono(13, "0.16em", "#fff8f1")}>Hire me</span>
+          <span style={mono(13, "0.16em", "var(--ys-surface)")}>Hire me</span>
           <span style={{ fontSize: 16 }}></span>
         </button>
 
@@ -491,12 +491,12 @@ export default function MobileHome() {
           style={{
             bottom: "max(12px, env(safe-area-inset-bottom))",
             background: "var(--ys-accent-strong)",
-            color: "#fff8f1",
+            color: "var(--ys-surface)",
             border: "none",
             boxShadow: "0 12px 30px -10px rgba(42,23,15,.55)",
           }}
         >
-          <span style={mono(13, "0.16em", "#fff8f1")}>Hire me</span>
+          <span style={mono(13, "0.16em", "var(--ys-surface)")}>Hire me</span>
           <span style={{ fontSize: 16 }}></span>
         </button>
       )}

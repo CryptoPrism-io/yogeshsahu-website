@@ -25,7 +25,7 @@ function Proof({ proof, color, onOpen }: { proof: ProofLink; color: string; onOp
       <span className="mt-1 block" style={{ fontFamily: BODY, fontSize: 12.5, lineHeight: 1.45, color: "var(--ys-text-soft)" }}>{proof.note}</span>
     </>
   );
-  const cls = "focus-ring block h-full py-3 pr-3 transition-colors hover:bg-[rgba(207,79,39,0.04)]";
+  const cls = "focus-ring block h-full py-3 pr-3 transition-colors hover:bg-[var(--ys-accent-wash)]";
   const style = { borderTop: `2px solid ${color}`, textDecoration: "none" };
   if (proof.openWindow) {
     return (

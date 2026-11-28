@@ -19,7 +19,7 @@ const TONE_BORDER: Record<Tone | 'light', string> = {
   gold: "var(--ys-accent)",
   purple: "var(--ys-accent-strong)",
   cyan: "var(--ys-highlight)",
-  red: "#c0392b",
+  red: "var(--ys-danger)",
   light: "var(--ys-border)",
 };
 
@@ -161,7 +161,7 @@ function TableBlockView({ block }: { block: TableBlock }) {
                       cell.tone === "green"
                         ? "var(--ys-accent-strong)"
                         : cell.tone === "red"
-                        ? "#c0392b"
+                        ? "var(--ys-danger)"
                         : "var(--ys-text)",
                     fontFamily: cell.mono ? "var(--font-sans)" : "var(--font-body)",
                   }}
@@ -184,7 +184,7 @@ function CalloutBlockView({ block }: { block: CalloutBlock }) {
       : block.tone === "blue" || block.tone === "purple"
       ? "var(--ys-highlight)"
       : block.tone === "red"
-      ? "#c0392b"
+      ? "var(--ys-danger)"
       : "var(--ys-accent)";
   return (
     <div

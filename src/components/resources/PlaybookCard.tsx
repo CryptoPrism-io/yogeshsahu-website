@@ -70,7 +70,7 @@ export default function PlaybookCard({
           trackEvent("playbook_open", { playbook: playbook.slug });
           onOpen(playbook.slug);
         }}
-        className="group w-full px-6 py-5 text-left transition-colors hover:bg-[rgba(207,79,39,0.04)]"
+        className="group w-full px-6 py-5 text-left transition-colors hover:bg-[var(--ys-accent-wash)]"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">

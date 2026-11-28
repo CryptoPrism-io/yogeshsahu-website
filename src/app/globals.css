@@ -2,6 +2,8 @@
 
 @import "tailwindcss";
 
+html { overflow-x: clip; }
+
 :root {
   /* Newsreader was dropped (3-family limit); old serif call sites now render in Sora. */
   --font-serif-display: var(--font-headline);
@@ -59,6 +61,13 @@
   --ys-accent-strong: #a93d1d;
   --ys-highlight: #077268;
   --ys-border: #d7bda8;
+  --ys-hairline: #e9d3bf;
+  --ys-deep-2: #8f3e22;
+  --ys-on-dark-signal: #7fe0d4;
+  --ys-dock-ink: #e6c9b3;
+  --ys-hover-wash: rgba(215, 189, 168, 0.45);
+  --ys-accent-wash: rgba(207, 79, 39, 0.04);
+  --ys-danger: #c0392b;
   --ys-shadow: rgba(31, 17, 11, 0.22);
   --ys-shell-glass: rgba(34, 18, 11, 0.74);
   --ys-fast: var(--dur-fast);
