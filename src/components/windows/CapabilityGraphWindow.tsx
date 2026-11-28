@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, BarChart3, Code2, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, Code2, FlaskConical, Users } from "lucide-react";
 import { CAPABILITIES, DOMAIN_ORDER, type CapabilityId, type ProofLink } from "@/data/capabilities";
 import { BRAND_SVG_MAP, BrandSvg } from "@/lib/brand-svgs";
 
@@ -11,12 +11,14 @@ interface CapabilityGraphWindowProps {
 }
 
 const TAB_ICONS: Record<CapabilityId, React.ReactNode> = {
+  evaluation: <FlaskConical size={14} strokeWidth={1.8} />,
   finance: <BarChart3 size={14} strokeWidth={1.8} />,
   technology: <Code2 size={14} strokeWidth={1.8} />,
   leadership: <Users size={14} strokeWidth={1.8} />,
 };
 
 const DOMAIN_COLORS: Record<CapabilityId, string> = {
+  evaluation: "#a93d1d",
   finance: "#cf4f27",
   technology: "#4a7da5",
   leadership: "#0b8d80",

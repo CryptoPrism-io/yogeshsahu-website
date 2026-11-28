@@ -1,5 +1,8 @@
-export type CapabilityId = "finance" | "leadership" | "technology";
+export type CapabilityId = "evaluation" | "finance" | "leadership" | "technology";
 export type SubdomainId =
+  | "rl"
+  | "graders"
+  | "qa"
   | "markets"
   | "pricing"
   | "signals"
@@ -34,6 +37,44 @@ export interface CapabilityConfig {
 }
 
 export const CAPABILITIES: Record<CapabilityId, CapabilityConfig> = {
+  evaluation: {
+    name: "LLM Training & Evaluation",
+    title: "Training data and evaluation that measure real skill",
+    summary:
+      "Delivery and QA for LLM-training work at frontier-lab scale: RL environments, coding-agent tasks, and the graders that decide whether a model really solved them.",
+    skills: [
+      "RL Environments",
+      "Coding-Agent Evaluation",
+      "Rubric / Verifier Design",
+      "Grader Audits",
+      "Task Hardening",
+      "LLM-as-Judge",
+      "Delivery QA at Scale",
+    ],
+    subdomains: [
+      { id: "rl", label: "RL tasks", detail: "Environments and tasks hard enough to measure real skill, not lucky guesses." },
+      { id: "graders", label: "Graders", detail: "Rubrics, verifiers and hidden checks that reject wrong answers and accept right ones." },
+      { id: "qa", label: "Delivery QA", detail: "Packaging standards, QA gates and handoffs across 10,000+ delivered tasks." },
+    ],
+    color: "#a93d1d",
+    proofs: [
+      {
+        label: "Grading at scale",
+        href: "/projects/grading-at-scale",
+        note: "Audited 1,000+ task packages and 50,000+ grading criteria for weak or leaky graders.",
+      },
+      {
+        label: "Hardening RL tasks",
+        href: "/projects/rl-task-hardening",
+        note: "Made too-easy tasks measure real skill; second reviewer on hidden grading checks.",
+      },
+      {
+        label: "Delivery engine",
+        href: "/projects/llm-delivery-engine",
+        note: "10,000+ LLM-training tasks across $30M+ of engagements, proposal to final package.",
+      },
+    ],
+  },
   finance: {
     name: "Finance",
     title: "FinTech and market systems under real operating pressure",
@@ -127,4 +168,4 @@ export const CAPABILITIES: Record<CapabilityId, CapabilityConfig> = {
   },
 };
 
-export const DOMAIN_ORDER: CapabilityId[] = ["finance", "leadership", "technology"];
+export const DOMAIN_ORDER: CapabilityId[] = ["evaluation", "technology", "leadership", "finance"];
