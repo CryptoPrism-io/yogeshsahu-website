@@ -3,8 +3,8 @@ import { projectDetails } from "@/data/project-details";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import LeadershipLens from "@/components/work/LeadershipLens";
+import HireLink from "@/components/work/HireLink";
 import CaseStudyBlocks from "@/components/work/CaseStudyBlocks";
 import ProjectGallery from "@/components/work/ProjectGallery";
 import PageEvent from "@/components/ui/PageEvent";
@@ -215,7 +215,7 @@ export default async function ProjectPage({
       </header>
 
       <div className="mx-auto max-w-[1100px] px-5 pb-8">
-        {project.image ? (
+        {project.image && (
           <Image
             src={project.image}
             alt={project.name}
@@ -223,12 +223,6 @@ export default async function ProjectPage({
             height={900}
             priority
             className="w-full rounded-xl object-cover"
-          />
-        ) : (
-          <ImagePlaceholder
-            variant="screenshot"
-            label={project.name}
-            className="aspect-video w-full"
           />
         )}
       </div>
@@ -301,6 +295,9 @@ export default async function ProjectPage({
           >
             Build something they&apos;ll remember.
           </p>
+          <div>
+            <HireLink />
+          </div>
           <div
             className="flex justify-between items-baseline pt-2"
             style={{ borderTop: "1px solid var(--ys-border)" }}

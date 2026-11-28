@@ -55,6 +55,22 @@ export default function CaseCard({ project }: { project: Project }) {
         className="relative w-full"
         style={{ height: 180, borderBottom: "1px solid #e9d3bf", background: "var(--ys-surface-muted)" }}
       >
+        {!project.image && (
+          <div className="flex h-full w-full flex-col justify-between p-5" aria-hidden>
+            <span
+              className="text-[10px] uppercase tracking-[0.16em]"
+              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            >
+              {project.statLabel}
+            </span>
+            <span
+              className="font-bold leading-none"
+              style={{ fontFamily: "var(--font-headline)", fontSize: 56, letterSpacing: "-0.03em", color: "var(--ys-accent)" }}
+            >
+              {project.stat}
+            </span>
+          </div>
+        )}
         {project.image && (
           <motion.div
             className="h-full w-full"

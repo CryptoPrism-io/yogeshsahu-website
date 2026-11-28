@@ -12,9 +12,15 @@ import { gyanmarg } from './gyanmarg';
 import { aiBharatverse } from './ai-bharatverse';
 import { pratyaksha } from './pratyaksha';
 import { kari } from './kari';
+import { gradingAtScale } from './grading-at-scale';
+import { rlTaskHardening } from './rl-task-hardening';
+import { llmDeliveryEngine } from './llm-delivery-engine';
 
 // Cases get registered here as they're ported (Tasks 7 & 8).
 export const caseStudies: Record<string, CaseStudyContent> = {
+  'llm-delivery-engine': llmDeliveryEngine,
+  'grading-at-scale': gradingAtScale,
+  'rl-task-hardening': rlTaskHardening,
   'cryptoprism-onchain': cryptoprismOnchain,
   'cryptoprism-api': cryptoprismApi,
   'cryptoprism-news-fetcher': cryptoprismNewsFetcher,

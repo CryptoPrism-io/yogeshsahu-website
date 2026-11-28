@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { BookOpen, ArrowRight } from "lucide-react";
+import HireLink from "./HireLink";
 
 export default function WorkPageHeader() {
   return (
@@ -14,7 +13,7 @@ export default function WorkPageHeader() {
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
       >
-        Twelve case studies&nbsp;&nbsp;/&nbsp;&nbsp;Three leadership clusters
+        Case studies&nbsp;&nbsp;/&nbsp;&nbsp;AI training &amp; evaluation first
       </motion.p>
       <motion.h1
         className="mb-[26px] font-bold uppercase"
@@ -45,7 +44,7 @@ export default function WorkPageHeader() {
             lineHeight: 1.5,
           }}
         >
-          Each case opens with a decision, a bet, and an outcome —{" "}
+          Each case opens with the call I made, the bet behind it, and what came of it —{" "}
           <strong
             style={{
               fontFamily: "var(--font-serif-display)",
@@ -62,15 +61,7 @@ export default function WorkPageHeader() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.32, delay: 0.2 }}
         >
-          <Link
-            href="/resources"
-            className="inline-flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-mono font-semibold transition-colors"
-            style={{ borderColor: "var(--ys-btn-accent-border)", color: "var(--ys-accent)", background: "var(--ys-btn-accent-bg)" }}
-          >
-            <BookOpen size={15} />
-            <span>Explore Resources (8.6K+ investors)</span>
-            <ArrowRight size={14} />
-          </Link>
+          <HireLink />
         </motion.div>
       </div>
     </header>

@@ -24,7 +24,7 @@ export default function ClusterSection({
   }, [inView, cluster.id, cluster.archetype]);
 
   return (
-    <section ref={ref} className="mt-16">
+    <section ref={ref} id={cluster.slug} className="mt-16 scroll-mt-20">
       {/* animated divider line — draws left→right on enter */}
       <motion.div
         className="mb-8 h-px"
@@ -42,7 +42,7 @@ export default function ClusterSection({
           className="mb-1.5 text-[12px] uppercase tracking-[0.18em]"
           style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
         >
-          Cluster {cluster.id} · {cluster.archetype}
+          {cluster.archetype}
         </p>
         <h2
           className="mb-3.5 font-bold uppercase"

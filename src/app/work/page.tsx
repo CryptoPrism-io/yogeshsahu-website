@@ -5,15 +5,16 @@ import { getProjectsByCluster } from "@/lib/projects";
 import ClusterSection from "@/components/work/ClusterSection";
 import WorkPageHeader from "@/components/work/WorkPageHeader";
 import MobileNav from "@/components/layout/MobileNav";
+import HireLink from "@/components/work/HireLink";
 
 export const metadata: Metadata = {
   title: "Work — Yogesh Sahu",
   description:
-    "Twelve case studies across fintech engineering, enterprise operations, and consumer & AI products. Founder-operator portfolio.",
+    "Case studies in LLM training delivery and evaluation, fintech engineering, enterprise operations, and consumer & AI products.",
   openGraph: {
     title: "Work — Yogesh Sahu",
     description:
-      "Twelve case studies across fintech engineering, enterprise operations, and consumer & AI products.",
+      "Case studies in LLM training delivery and evaluation, fintech engineering, enterprise operations, and consumer & AI products.",
     url: "https://yogeshsahu.xyz/work",
   },
 };
@@ -82,6 +83,16 @@ export default function WorkPage() {
           >
             Build something they&apos;ll remember.
           </p>
+          <div className="flex flex-wrap items-center gap-6">
+            <HireLink />
+            <Link
+              href="/resources"
+              className="text-[11px] uppercase tracking-[0.14em] underline underline-offset-4"
+              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            >
+              Founder resources (8.6K+ investors) →
+            </Link>
+          </div>
           <div
             className="flex justify-between items-baseline pt-2"
             style={{ borderTop: "1px solid var(--ys-border)" }}
