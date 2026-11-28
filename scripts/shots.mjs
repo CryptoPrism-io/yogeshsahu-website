@@ -65,8 +65,11 @@ for (const vp of [
     }
   }
 
-  await page.goto(base + "/#hire", { waitUntil: "networkidle" });
-  await shot(page, `${vp.tag}-hash-hire`);
+  // Fresh page so the hash is read on load, the way a resume link arrives.
+  const hirePage = await ctx.newPage();
+  await hirePage.goto(base + "/#hire", { waitUntil: "networkidle" });
+  await shot(hirePage, `${vp.tag}-hash-hire`);
+  await hirePage.close();
 
   await page.goto(base + "/work", { waitUntil: "networkidle" });
   await shot(page, `${vp.tag}-work`, true);

@@ -99,7 +99,7 @@ export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {
       <div style={{ animation: `fadeIn 0.4s ${EASE}` }}>
         {activeTab === "story" && (
           <div className="space-y-6">
-            <div className="space-y-3" style={{ maxWidth: "66ch" }}>
+            <div className="flex flex-col gap-3" style={{ maxWidth: "66ch" }}>
               {BIO.map((p) => (
                 <p key={p.slice(0, 24)} style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: "var(--ys-text)" }}>
                   {p}
