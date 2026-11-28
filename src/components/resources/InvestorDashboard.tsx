@@ -421,7 +421,7 @@ export default function InvestorDashboard({
     // Y-axis label: Regions
     g.append("text").attr("x", -margin.left + 4).attr("y", -6)
       .attr("fill", "var(--ys-text-soft)").style("font-size", "8px").style("font-family", "monospace")
-      .style("font-weight", "bold").text("Regions →");
+      .style("font-weight", "bold").text("Regions");
 
     // X-axis bucket labels with header
     g.append("g").attr("transform", `translate(0,-6)`)
@@ -599,7 +599,7 @@ export default function InvestorDashboard({
 
   return (
     <div className="space-y-6">
-      <div ref={tooltipRef} className="fixed z-50 px-3 py-2 rounded-lg text-xs font-mono pointer-events-none shadow-lg border"
+      <div ref={tooltipRef} className="fixed z-50 px-3 py-2 rounded-lg text-xs font-sans pointer-events-none shadow-lg border"
         style={{ visibility: "hidden", background: "var(--ys-surface-strong)", borderColor: "var(--ys-border)", color: "var(--ys-text)" }} />
 
       {/* Summary Bar */}
@@ -612,7 +612,7 @@ export default function InvestorDashboard({
         ].map((stat, i) => (
           <div key={stat.label} className="rounded-xl border px-4 py-3"
                style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.35s ease-out both", animationDelay: `${i * 60}ms` }}>
-            <div className="text-[10px] font-mono uppercase tracking-widest" style={{ color: stat.color }}>{stat.label}</div>
+            <div className="text-[13px] font-sans" style={{ color: stat.color }}>{stat.label}</div>
             <div className="text-2xl font-bold mt-1" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>
               {stat.value.toLocaleString()}
             </div>
@@ -623,41 +623,41 @@ export default function InvestorDashboard({
       {/* Filter Bar */}
       <div className="rounded-xl border p-4 flex flex-wrap items-center gap-3" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)" }}>
         <select value={regionFilter} onChange={e => setRegionFilter(e.target.value)}
-          className="rounded-lg border px-3 py-1.5 text-xs font-mono outline-none cursor-pointer"
+          className="rounded-lg border px-3 py-1.5 text-xs font-sans outline-none cursor-pointer"
           style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}>
           <option value="all">All Regions</option>
           {REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
         </select>
 
         <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
-          className="rounded-lg border px-3 py-1.5 text-xs font-mono outline-none cursor-pointer"
+          className="rounded-lg border px-3 py-1.5 text-xs font-sans outline-none cursor-pointer"
           style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}>
           <option value="all">All Types</option>
           {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
         </select>
 
         <select value={sectorFilter} onChange={e => setSectorFilter(e.target.value)}
-          className="rounded-lg border px-3 py-1.5 text-xs font-mono outline-none cursor-pointer"
+          className="rounded-lg border px-3 py-1.5 text-xs font-sans outline-none cursor-pointer"
           style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}>
           <option value="all">All Sectors</option>
           {sectorList.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
 
         <select value={chequeFilter} onChange={e => setChequeFilter(e.target.value)}
-          className="rounded-lg border px-3 py-1.5 text-xs font-mono outline-none cursor-pointer"
+          className="rounded-lg border px-3 py-1.5 text-xs font-sans outline-none cursor-pointer"
           style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}>
           <option value="all">All Cheques</option>
           {CHEQUE_BUCKETS.map(c => <option key={c} value={c}>{c}</option>)}
           <option value="Unknown">No Data</option>
         </select>
 
-        <label className="flex items-center gap-1.5 text-xs font-mono cursor-pointer" style={{ color: "var(--ys-text-soft)" }}>
+        <label className="flex items-center gap-1.5 text-xs font-sans cursor-pointer" style={{ color: "var(--ys-text-soft)" }}>
           <input type="checkbox" checked={linkedinOnly} onChange={e => setLinkedinOnly(e.target.checked)}
             className="rounded border" style={{ accentColor: "var(--ys-accent)" }} />
           LinkedIn Only
         </label>
 
-        <label className="flex items-center gap-1.5 text-xs font-mono cursor-pointer" style={{ color: "var(--ys-text-soft)" }}>
+        <label className="flex items-center gap-1.5 text-xs font-sans cursor-pointer" style={{ color: "var(--ys-text-soft)" }}>
           <input type="checkbox" checked={emailOnly} onChange={e => setEmailOnly(e.target.checked)}
             className="rounded border" style={{ accentColor: "var(--ys-highlight)" }} />
           Email Only
@@ -665,7 +665,7 @@ export default function InvestorDashboard({
 
         {hasFilters && (
           <button onClick={clearFilters}
-            className="ml-auto rounded-lg border px-3 py-1.5 text-[10px] font-mono transition-colors hover:opacity-70"
+            className="ml-auto rounded-lg border px-3 py-1.5 text-[13px] font-sans transition-colors hover:opacity-70"
             style={{ borderColor: "var(--ys-border)", color: "var(--ys-text-soft)" }}>
             Clear Filters
           </button>
@@ -676,53 +676,53 @@ export default function InvestorDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both" }}>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-mono font-semibold uppercase tracking-widest" style={{ color: "var(--ys-accent-strong)" }}>
+            <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
               Investor Types
             </h3>
             <button onClick={() => setFullscreenChart("donut")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />
             </button>
           </div>
-          <p className="text-[10px] font-mono mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a slice to filter by type</p>
+          <p className="text-[13px] font-sans mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a slice to filter by type</p>
           <svg ref={donutRef} className="w-full" style={{ minHeight: 260 }} />
         </div>
 
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "80ms" }}>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-mono font-semibold uppercase tracking-widest" style={{ color: "var(--ys-accent-strong)" }}>
+            <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
               Regions — Treemap
             </h3>
             <button onClick={() => setFullscreenChart("treemap")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />
             </button>
           </div>
-          <p className="text-[10px] font-mono mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a block to filter by region</p>
+          <p className="text-[13px] font-sans mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a block to filter by region</p>
           <svg ref={treemapRef} className="w-full" style={{ minHeight: 260 }} />
         </div>
 
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "160ms" }}>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-mono font-semibold uppercase tracking-widest" style={{ color: "var(--ys-accent-strong)" }}>
+            <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
               Sectors — Packed Bubbles
             </h3>
             <button onClick={() => setFullscreenChart("bubbles")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />
             </button>
           </div>
-          <p className="text-[10px] font-mono mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a bubble to filter by sector</p>
+          <p className="text-[13px] font-sans mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a bubble to filter by sector</p>
           <svg ref={bubbleRef} className="w-full" style={{ minHeight: 260 }} />
         </div>
 
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "240ms" }}>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-mono font-semibold uppercase tracking-widest" style={{ color: "var(--ys-accent-strong)" }}>
+            <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
               Cheque Size × Region — Heatmap
             </h3>
             <button onClick={() => setFullscreenChart("heatmap")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />
             </button>
           </div>
-          <p className="text-[10px] font-mono mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a cell to filter by region + cheque range</p>
+          <p className="text-[13px] font-sans mb-2" style={{ color: "var(--ys-text-soft)" }}>Click a cell to filter by region + cheque range</p>
           <svg ref={heatmapRef} className="w-full" style={{ minHeight: 260 }} />
         </div>
       </div>
@@ -732,14 +732,14 @@ export default function InvestorDashboard({
         <div className="fixed inset-0 z-[100] flex items-center justify-center" style={{ background: "rgba(0,0,0,0.85)", animation: "ip-fade 0.25s ease-out both" }}>
           <div className="relative rounded-2xl border p-6" style={{ background: "var(--ys-surface)", borderColor: "var(--ys-border)", width: "calc(100vw - 40px)", height: "calc(100vh - 40px)", animation: "ip-rise 0.3s ease-out both" }}>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-mono font-semibold uppercase tracking-widest" style={{ color: "var(--ys-accent-strong)" }}>
+              <h3 className="text-sm font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
                 {fullscreenChart === "donut" ? "Investor Types" : fullscreenChart === "treemap" ? "Regions" : fullscreenChart === "bubbles" ? "Sectors" : "Cheque Size × Region"}
               </h3>
               <button onClick={() => setFullscreenChart(null)} className="p-2 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Close (Esc)">
                 <X size={18} />
               </button>
             </div>
-            <p className="text-[10px] font-mono mb-2" style={{ color: "var(--ys-text-soft)" }}>Esc to close · Click chart element to filter</p>
+            <p className="text-[13px] font-sans mb-2" style={{ color: "var(--ys-text-soft)" }}>Esc to close · Click chart element to filter</p>
             <svg ref={fsRef} className="w-full" style={{ height: "calc(100vh - 120px)" }} />
           </div>
         </div>

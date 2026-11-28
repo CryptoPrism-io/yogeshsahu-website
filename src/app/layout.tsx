@@ -1,37 +1,30 @@
 import { PROFILE } from "@/data/profile";
-import type { Metadata } from "next";
-import { JetBrains_Mono, Newsreader, Sora, Work_Sans } from "next/font/google";
-import { LazyMotion, domAnimation } from "framer-motion";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Sora, Work_Sans } from "next/font/google";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import Script from "next/script";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["italic", "normal"],
-  weight: ["400", "700", "800"],
-  variable: "--font-serif-display",
-});
-
 const sora = Sora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-headline",
 });
 
 const workSans = Work_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500"],
   variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: PROFILE.pageTitle,
+  title: { default: PROFILE.pageTitle, template: "%s — Yogesh Sahu" },
   description: PROFILE.metaDescription,
   metadataBase: new URL("https://yogeshsahu.xyz"),
   openGraph: {
@@ -39,24 +32,26 @@ export const metadata: Metadata = {
     description: PROFILE.metaDescription,
     url: "https://yogeshsahu.xyz",
     siteName: "yogeshsahu.xyz",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Yogesh Sahu: Forward Deployed Engineer and LLM Training & Evaluation Lead" }],
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: PROFILE.pageTitle,
-    description: PROFILE.metaDescription,
+    images: ["/og.png"],
   },
+  icons: { apple: "/apple-touch-icon.png" },
   robots: {
     index: true,
     follow: true,
   },
-  alternates: {
-    canonical: "https://yogeshsahu.xyz",
-  },
   other: {
     'llms-txt': 'https://yogeshsahu.xyz/llms.txt',
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#cc6842",
 };
 
 export default function RootLayout({
@@ -98,9 +93,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${sora.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
+      className={`${sora.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased overflow-x-clip">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -117,7 +115,7 @@ export default function RootLayout({
           />
         )}
         <LazyMotion features={domAnimation}>
-          {children}
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
         </LazyMotion>
       </body>
     </html>

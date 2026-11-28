@@ -40,9 +40,10 @@ const EXTERNAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
 ];
 
 const LABEL: React.CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: 9.5,
-  letterSpacing: "0.06em",
+  fontFamily: "var(--font-body)",
+  fontSize: 12,
+  fontWeight: 500,
+  letterSpacing: "0.01em",
   whiteSpace: "nowrap",
   marginTop: 5,
 };
@@ -53,7 +54,7 @@ function Tile({ active, children }: { active: boolean; children: ReactNode }) {
       className="flex h-11 w-11 items-center justify-center rounded-2xl"
       style={{
         color: active ? "var(--ys-surface)" : "#e6c9b3",
-        background: active ? "var(--ys-accent)" : "rgba(43, 23, 14, 0.88)",
+        background: active ? "var(--ys-accent-strong)" : "rgba(43, 23, 14, 0.88)",
         border: active ? "1px solid rgba(215, 189, 168, 0.15)" : "1px solid rgba(215, 189, 168, 0.35)",
         boxShadow: active ? "0 6px 20px rgba(169, 61, 29, 0.4)" : "0 2px 8px rgba(0,0,0,0.25)",
       }}
@@ -75,8 +76,9 @@ function DockItem({ w, icon, onOpen, onFocus }: { w: WindowState; icon: ReactNod
         trackEvent("dock_open", { app: w.id });
         onOpen(w.id);
       }}
-      className="focus-ring flex w-[76px] flex-col items-center"
+      className="flex w-[86px] flex-col items-center rounded-lg"
       aria-label={`Open ${w.title}`}
+      aria-pressed={isActive}
     >
       <Tile active={w.isOpen}>{icon}</Tile>
       <span style={{ ...LABEL, color: w.isOpen ? "var(--ys-surface)" : "rgba(255, 244, 233, 0.8)" }}>{w.title}</span>
@@ -92,11 +94,11 @@ function DockLink({ href, label, icon }: { href: string; label: string; icon: Re
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       onClick={() => trackEvent("contact_click", { label })}
-      className="focus-ring flex w-[60px] flex-col items-center"
+      className="flex w-[64px] flex-col items-center rounded-lg"
       aria-label={`Open ${label}`}
     >
       <Tile active={false}>{icon}</Tile>
-      <span style={{ ...LABEL, color: "rgba(255, 244, 233, 0.7)" }}>{label}</span>
+      <span style={{ ...LABEL, color: "rgba(255, 244, 233, 0.82)" }}>{label}</span>
     </a>
   );
 }
@@ -106,7 +108,7 @@ export default function Dock({ windows, iconMap, onOpen, onFocus }: DockProps) {
     <motion.nav
       data-dock
       aria-label="Dock"
-      className="fixed bottom-3 left-1/2 -translate-x-1/2"
+      className="on-dark fixed bottom-3 left-1/2 -translate-x-1/2"
       style={{ zIndex: "var(--z-dock)" }}
       variants={fadeUp(0.08, 12)}
       initial="initial"

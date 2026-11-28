@@ -16,7 +16,7 @@ interface RevealProps {
 export default function Reveal({
   children,
   delay = 0,
-  y = 16,
+  y: _y = 16,
   once = true,
   margin = "-60px",
   className,
@@ -28,7 +28,7 @@ export default function Reveal({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y }}
+      initial={false}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}

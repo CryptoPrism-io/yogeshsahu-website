@@ -36,7 +36,10 @@ export function BrandSvg({
 }) {
   return (
     <img
-      src={`https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${slug}/default.svg`}
+      src={`/icons/${slug}.svg`}
+      width={12}
+      height={12}
+      loading="lazy"
       alt={alt}
       className={className ?? "h-2.5 w-2.5 object-contain"}
     />

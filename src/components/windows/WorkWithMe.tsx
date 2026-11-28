@@ -1,17 +1,15 @@
 "use client";
 
+const BODY = "var(--font-body)";
+
 import { type CSSProperties } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { AVAILABILITY_LINE, PROFILE } from "@/data/profile";
 
-const MONO = "var(--font-mono)";
-const HEAD = "var(--font-headline)";
 
 const label: CSSProperties = {
-  fontFamily: MONO,
-  fontSize: 10,
-  letterSpacing: "0.16em",
-  textTransform: "uppercase",
+  fontFamily: BODY,
+  fontSize: 13,
   color: "var(--ys-text-soft)",
   margin: "0 0 10px",
 };
@@ -21,28 +19,13 @@ function List({ items }: { items: readonly string[] }) {
     <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
       {items.map((t) => (
         <li key={t} style={{ display: "flex", gap: 10, fontSize: 14.5, lineHeight: 1.5, color: "var(--ys-text)" }}>
-          <span aria-hidden style={{ color: "var(--ys-accent)", flexShrink: 0 }}>—</span>
+          <span aria-hidden className="mt-[0.6em] inline-block h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--ys-accent-strong)" }} />
           {t}
         </li>
       ))}
     </ul>
   );
 }
-
-const buttonBase: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 8,
-  padding: "13px 18px",
-  borderRadius: 3,
-  fontFamily: MONO,
-  fontSize: 12,
-  fontWeight: 600,
-  letterSpacing: "0.12em",
-  textTransform: "uppercase",
-  textDecoration: "none",
-};
 
 /** Hire content shared by the desktop window and the phone #hire section. */
 export default function WorkWithMe({ compact = false }: { compact?: boolean }) {
@@ -56,25 +39,10 @@ export default function WorkWithMe({ compact = false }: { compact?: boolean }) {
 
   return (
     <div style={{ padding: compact ? 0 : "26px 30px 30px", fontFamily: "var(--font-body)" }}>
-      <p style={{ ...label, color: "var(--ys-highlight)", display: "flex", alignItems: "center", gap: 8 }}>
+      <p style={{ ...label, color: "var(--ys-highlight)", display: "flex", alignItems: "center", gap: 8, fontSize: 14, marginBottom: 22 }}>
         <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--ys-highlight)" }} />
         {AVAILABILITY_LINE}
       </p>
-      {!compact && (
-        <h2
-          style={{
-            margin: "0 0 22px",
-            fontFamily: HEAD,
-            fontWeight: 700,
-            fontSize: 34,
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
-            color: "var(--ys-text)",
-          }}
-        >
-          Work with me
-        </h2>
-      )}
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "1fr" : "1.3fr 1fr", gap: 26 }}>
         <section>
@@ -93,9 +61,8 @@ export default function WorkWithMe({ compact = false }: { compact?: boolean }) {
                 <span
                   key={r}
                   style={{
-                    fontFamily: MONO,
-                    fontSize: 11,
-                    letterSpacing: "0.06em",
+                    fontFamily: BODY,
+                    fontSize: 13,
                     color: "var(--ys-accent-strong)",
                     border: "1px solid var(--ys-border)",
                     padding: "5px 9px",
@@ -117,20 +84,14 @@ export default function WorkWithMe({ compact = false }: { compact?: boolean }) {
             target={a.external ? "_blank" : undefined}
             rel={a.external ? "noopener noreferrer" : undefined}
             onClick={() => trackEvent(a.primary ? "cv_download" : "contact_click", { action: a.label, source: "work_with_me" })}
-            className="focus-ring"
-            style={{
-              ...buttonBase,
-              background: a.primary ? "var(--ys-highlight)" : "transparent",
-              color: a.primary ? "var(--ys-surface)" : "var(--ys-text)",
-              border: a.primary ? "1px solid var(--ys-highlight)" : "1px solid var(--ys-text)",
-              gridColumn: compact && a.primary ? "1 / -1" : undefined,
-            }}
+            className={`btn ${a.primary ? "btn-primary" : "btn-secondary"}`}
+            style={{ gridColumn: compact && a.primary ? "1 / -1" : undefined, padding: compact ? "0 10px" : undefined }}
           >
             {a.label}
           </a>
         ))}
       </div>
-      <p style={{ margin: "12px 0 0", fontFamily: MONO, fontSize: 11, letterSpacing: "0.06em", color: "var(--ys-text-soft)" }}>
+      <p style={{ margin: "12px 0 0", fontFamily: BODY, fontSize: 13, color: "var(--ys-text-soft)" }}>
         {links.email}
       </p>
     </div>

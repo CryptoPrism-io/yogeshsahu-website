@@ -27,9 +27,9 @@ export default function ImagePlaceholder({
         style={{ color: "var(--ys-text-soft)", opacity: 0.4 }}
       />
       <span
-        className="mt-2 text-[9px] font-bold uppercase tracking-[0.12em]"
+        className="mt-2 text-[13px] font-bold"
         style={{
-          fontFamily: "var(--font-mono)",
+          fontFamily: "var(--font-sans)",
           color: "var(--ys-text-soft)",
           opacity: 0.5,
         }}

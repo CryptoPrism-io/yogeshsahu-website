@@ -57,7 +57,7 @@ export default function CommunityList({
       {/* Type filter */}
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.15em]"
+          className="flex items-center gap-1.5 text-[13px] font-sans"
           style={{ color: "var(--color-ink-2)" }}
         >
           <Filter size={10} />
@@ -65,7 +65,7 @@ export default function CommunityList({
         </span>
         <button
           onClick={() => setActiveType("all")}
-          className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
           style={
             activeType === "all"
               ? {
@@ -93,7 +93,7 @@ export default function CommunityList({
             <button
               key={type}
               onClick={() => setActiveType(type)}
-              className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
               style={
                 activeType === type
                   ? {
@@ -126,7 +126,7 @@ export default function CommunityList({
           <Users size={18} style={{ color: "var(--color-accent)" }} />
           <div>
             <p
-              className="mb-1 text-[10px] font-mono uppercase tracking-[0.15em]"
+              className="mb-1 text-[13px] font-sans"
               style={{ color: "var(--color-accent-strong)" }}
             >
               Community & Reading
@@ -151,7 +151,7 @@ export default function CommunityList({
             return (
               <div key={type}>
                 <h3
-                  className="mb-3 text-[11px] font-bold uppercase tracking-[0.15em]"
+                  className="mb-3 text-[13px] font-bold"
                   style={{
                     fontFamily: "var(--font-headline)",
                     color: "var(--color-ink)",
@@ -159,7 +159,7 @@ export default function CommunityList({
                 >
                   {COMMUNITY_TYPE_LABELS[type]}
                   <span
-                    className="ml-2 text-[11px] font-normal tracking-[0.1em]"
+                    className="ml-2 text-[13px] font-normal"
                     style={{ color: "var(--color-ink-2)" }}
                   >
                     {items.length}
@@ -216,7 +216,7 @@ function CommunityRow({ item }: { item: CommunityItem }) {
             {item.name}
           </h4>
           <span
-            className="rounded px-1.5 py-0.5 text-[8px] font-mono uppercase tracking-[0.08em]"
+            className="rounded px-1.5 py-0.5 text-[13px] font-sans"
             style={{
               background: colors.bg,
               color: colors.text,
@@ -234,7 +234,7 @@ function CommunityRow({ item }: { item: CommunityItem }) {
         </p>
         {(item.location || item.price) && (
           <p
-            className="mt-1 text-[11px] font-mono uppercase tracking-[0.1em]"
+            className="mt-1 text-[13px] font-sans"
             style={{ color: "var(--color-ink-2)" }}
           >
             {[item.location, item.price].filter(Boolean).join(" · ")}

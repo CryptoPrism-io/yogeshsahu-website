@@ -30,7 +30,7 @@ export default function PlaybookList() {
       {/* Category filter pills */}
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.15em]"
+          className="flex items-center gap-1.5 text-[13px] font-sans"
           style={{ color: "var(--color-ink-2)" }}
         >
           <Filter size={10} />
@@ -38,7 +38,7 @@ export default function PlaybookList() {
         </span>
         <button
           onClick={() => setActiveCategory("all")}
-          className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
           style={
             activeCategory === "all"
               ? {
@@ -64,7 +64,7 @@ export default function PlaybookList() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
               style={
                 activeCategory === cat.id
                   ? {
@@ -97,7 +97,7 @@ export default function PlaybookList() {
           <BookOpen size={18} style={{ color: "var(--color-accent)" }} />
           <div>
             <p
-              className="mb-1 text-[11px] font-mono uppercase tracking-[0.15em]"
+              className="mb-1 text-[13px] font-sans"
               style={{ color: "var(--color-accent-strong)" }}
             >
               Founder & Builder Playbooks
@@ -133,7 +133,7 @@ export default function PlaybookList() {
           style={{ borderColor: "var(--color-rule)" }}
         >
           <p
-            className="text-[12px] font-mono uppercase tracking-[0.15em]"
+            className="text-[13px] font-sans"
             style={{ color: "var(--color-ink-2)" }}
           >
             No playbooks in this category yet

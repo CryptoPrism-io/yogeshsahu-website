@@ -8,7 +8,8 @@ import MobileNav from "@/components/layout/MobileNav";
 import HireLink from "@/components/work/HireLink";
 
 export const metadata: Metadata = {
-  title: "Work — Yogesh Sahu",
+  title: "Work",
+  alternates: { canonical: "/work" },
   description:
     "Case studies in LLM training delivery and evaluation, fintech engineering, enterprise operations, and consumer & AI products.",
   openGraph: {
@@ -16,12 +17,13 @@ export const metadata: Metadata = {
     description:
       "Case studies in LLM training delivery and evaluation, fintech engineering, enterprise operations, and consumer & AI products.",
     url: "https://yogeshsahu.xyz/work",
+      images: ["/og.png"],
   },
 };
 
 export default function WorkPage() {
   return (
-    <main className="h-screen overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
+    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
       <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">
         <MobileNav />
       </div>
@@ -39,18 +41,19 @@ export default function WorkPage() {
         <Link
           href="/"
           aria-label="Home"
-          className="text-[11px] font-bold uppercase tracking-[0.1em]"
+          className="-my-2 py-2 text-[14px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           YS.
         </Link>
         <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
-        <span
-          className="text-[9px] uppercase tracking-[0.15em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+        <Link
+          href="/work"
+          className="-my-2 py-2 text-[14px]"
+          style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
         >
           Work
-        </span>
+        </Link>
       </nav>
 
       <WorkPageHeader />
@@ -73,7 +76,7 @@ export default function WorkPage() {
           <p
             className="m-0"
             style={{
-              fontFamily: "var(--font-serif-display)",
+              fontFamily: "var(--font-headline)",
               fontSize: "clamp(1.75rem, 5vw, 3.25rem)",
               lineHeight: 1,
               letterSpacing: "-0.02em",
@@ -87,10 +90,10 @@ export default function WorkPage() {
             <HireLink />
             <Link
               href="/resources"
-              className="text-[11px] uppercase tracking-[0.14em] underline underline-offset-4"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px] underline underline-offset-4"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
-              Founder resources (8.6K+ investors) →
+              Founder resources (8.6K+ investors)
             </Link>
           </div>
           <div
@@ -98,14 +101,14 @@ export default function WorkPage() {
             style={{ borderTop: "1px solid var(--ys-border)" }}
           >
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.1em]"
+              className="text-[13px] font-bold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
             >
               YS.
             </span>
             <span
-              className="text-[9px] uppercase tracking-[0.15em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               yogeshsahu.xyz
             </span>

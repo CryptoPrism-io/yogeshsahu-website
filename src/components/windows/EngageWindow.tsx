@@ -35,9 +35,9 @@ export default function EngageWindow() {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(t.id)}
-              className="flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors"
+              className="flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-[13px] font-bold transition-colors"
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-sans)",
                 borderBottomColor: active ? "var(--ys-accent)" : "transparent",
                 color: active ? "var(--ys-accent-strong)" : "var(--ys-text-soft)",
                 background: active ? "rgba(207,79,39,0.05)" : "transparent",
@@ -57,8 +57,8 @@ export default function EngageWindow() {
             <WorkWithMe />
             <div className="border-t" style={{ borderColor: "var(--ys-border)" }}>
               <p
-                className="px-[30px] pt-6 text-[10px] uppercase tracking-[0.16em]"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                className="px-[30px] pt-6 text-[13px]"
+                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
               >
                 Also available: a fixed-scope architecture diagnostic
               </p>

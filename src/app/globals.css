@@ -3,6 +3,9 @@
 @import "tailwindcss";
 
 :root {
+  /* Newsreader was dropped (3-family limit); old serif call sites now render in Sora. */
+  --font-serif-display: var(--font-headline);
+
   /* OKLCH design system tokens (design.md) — V4 "Soft Amber" (2026-08-07, WCAG AA verified) */
   --color-paper:         oklch(0.978 0.011 77);
   --color-paper-2:       oklch(0.981 0.010 73);
@@ -54,7 +57,7 @@
   --ys-text-soft: #6e5345;
   --ys-accent: #cf4f27;
   --ys-accent-strong: #a93d1d;
-  --ys-highlight: #0b8d80;
+  --ys-highlight: #077268;
   --ys-border: #d7bda8;
   --ys-shadow: rgba(31, 17, 11, 0.22);
   --ys-shell-glass: rgba(34, 18, 11, 0.74);
@@ -73,11 +76,12 @@
   --ys-card-border-strong: rgba(215, 189, 168, 0.75);
   --ys-btn-accent-bg: rgba(207, 79, 39, 0.1);
   --ys-btn-accent-border: rgba(169, 61, 29, 0.35);
-  --ys-btn-teal-bg: rgba(11, 141, 128, 0.1);
-  --ys-btn-teal-border: rgba(11, 141, 128, 0.36);
+  --ys-btn-teal-bg: rgba(7, 114, 104, 0.1);
+  --ys-btn-teal-border: rgba(7, 114, 104, 0.4);
 }
 
 @theme {
+  --font-sans: var(--font-body);
   --color-desktop: var(--ys-bg);
   --color-cream: var(--ys-surface);
   --color-window: var(--ys-surface);
@@ -113,7 +117,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--ys-highlight); color: #ffffff; }
+::selection { background: var(--ys-highlight); color: var(--ys-surface); }
 
 /* Scrollbar inside windows */
 ::-webkit-scrollbar { width: 4px; }
@@ -144,13 +148,40 @@ body {
 }
 
 /* Keyboard focus visibility */
-:where(button, a, input, textarea, [role="button"]):focus-visible {
-  outline: 2px solid var(--ys-highlight);
+:where(button, a, input, textarea, select, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ys-accent-strong);
   outline-offset: 2px;
 }
+/* On terracotta or dark glass the ring flips to cream so it stays visible (>3:1). */
+.on-dark :where(button, a, input, [role="button"], [tabindex]):focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--ys-surface);
+}
 
-.focus-ring:focus-visible {
-  box-shadow: 0 0 0 2px rgba(11, 141, 128, 0.28);
+/* Skip link: hidden until focused. */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--ys-text);
+  color: var(--ys-surface);
+  font: 600 14px var(--font-body);
+  border-radius: 4px;
+  text-decoration: none;
+}
+.skip-link:focus-visible { top: 12px; }
+
+/* Bare text button: keeps the focus ring (unlike all: unset). */
+.text-button {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  margin: -6px 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
 }
 
 /* Main scroll container defined in page.tsx via className. */
@@ -200,17 +231,12 @@ body {
 }
 
 /* Desktop atmosphere and texture */
+/* Flat terracotta ground; the only texture is the grain layer in DesktopHome. */
 .desktop-surface {
-  background:
-    radial-gradient(1200px 640px at -10% -15%, rgba(255, 228, 208, 0.62), transparent 55%),
-    radial-gradient(960px 540px at 110% 105%, rgba(130, 42, 14, 0.48), transparent 58%),
-    linear-gradient(145deg, var(--ys-bg) 0%, var(--ys-bg-deep) 100%);
+  background: var(--ys-bg);
 }
-
 .desktop-pattern {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(255, 236, 220, 0.16) 1px, transparent 0);
-  background-size: 48px 48px;
+  background-image: none;
 }
 
 /* Window styling */
@@ -235,11 +261,9 @@ body {
   font-weight: 700;
 }
 .font-system {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .sr-only {
@@ -274,7 +298,7 @@ body {
 
 /* Profile hover effect */
 .profile-hover-overlay {
-  transition: all 0.3s cubic-bezier(0.16, 0.84, 0.44, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 0.84, 0.44, 1), opacity 0.3s cubic-bezier(0.16, 0.84, 0.44, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -290,3 +314,72 @@ body {
     transition: none !important;
   }
 }
+
+
+/* ──────────────────────────────────────────────────────────────
+   Type roles (Dec 2026 de-slop pass): Sora = display, Work Sans = text and labels,
+   JetBrains Mono = figures and dates only. Nothing below 12px; no tracked capitals.
+   ────────────────────────────────────────────────────────────── */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+.t-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ys-text-soft);
+}
+.t-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ys-text-soft);
+}
+.t-figure {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Buttons: one primary per view, terracotta-strong (6.0:1 with cream). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font: 600 15px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.btn-primary { background: var(--ys-accent-strong); color: var(--ys-surface); border: 1px solid var(--ys-accent-strong); }
+.btn-primary:hover { background: #8f3216; }
+.btn:active { transform: translateY(1px); }
+button:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary { background: transparent; color: var(--ys-text); border: 1px solid var(--ys-text); }
+.btn-secondary:hover { background: rgba(42, 23, 15, 0.05); }
+.link {
+  color: var(--ys-accent-strong);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  padding: 6px 0;
+}
+
+/* Scroll area that shows it scrolls: thin themed bar + bottom fade. */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ys-border) transparent;
+}
+.scroll-area::-webkit-scrollbar { width: 8px; }
+.scroll-area::-webkit-scrollbar-thumb { background: var(--ys-border); border-radius: 8px; }
+.scroll-fade {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+}
+.scroll-fade.at-end { mask-image: none; }

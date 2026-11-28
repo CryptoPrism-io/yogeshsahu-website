@@ -7,7 +7,7 @@ const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, is
 const page = await ctx.newPage();
 await page.goto(base + "/", { waitUntil: "networkidle" });
 await page.waitForTimeout(2000);
-const scroller = "div.fixed.inset-0.overflow-y-auto";
+const scroller = "main.fixed.inset-0.overflow-y-auto";
 const info = await page.$eval(scroller, (el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, height: el.scrollHeight }));
 console.log(JSON.stringify(info));
 let i = 0;

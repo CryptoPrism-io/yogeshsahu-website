@@ -98,7 +98,7 @@ export default function ResourcesHubCards() {
       >
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-30" />
         <span
-          className="inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.15em]"
+          className="inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] font-sans font-bold"
           style={{
             borderColor: "color-mix(in oklch, var(--color-accent) 35%, transparent)",
             color: "var(--color-accent-strong)",
@@ -117,7 +117,7 @@ export default function ResourcesHubCards() {
           </span>
           <div className="space-y-2">
             <h3
-              className="text-xl md:text-2xl font-bold uppercase leading-[1.05]"
+              className="text-xl md:text-2xl font-bold leading-[1.05]"
               style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
             >
               AI Product Analyst
@@ -126,7 +126,7 @@ export default function ResourcesHubCards() {
               Your analytics tell you what happened. This tells you what to do next.
             </p>
             <p
-              className="pt-1 text-[11.5px] font-mono uppercase tracking-[0.12em]"
+              className="pt-1 text-[13px] font-sans"
               style={{ color: "var(--color-accent-strong)" }}
             >
               Ask → understand → experiment
@@ -134,7 +134,7 @@ export default function ResourcesHubCards() {
           </div>
         </div>
         <span
-          className="inline-flex items-center gap-1.5 text-[12px] font-mono font-bold uppercase tracking-[0.1em] transition-transform group-hover:translate-x-0.5"
+          className="inline-flex items-center gap-1.5 text-[13px] font-sans font-bold transition-transform group-hover:translate-x-0.5"
           style={{ color: "var(--color-accent-strong)" }}
         >
           Explore
@@ -153,7 +153,7 @@ export default function ResourcesHubCards() {
             <Users size={20} strokeWidth={1.5} />
           </span>
           <span
-            className="rounded border px-2.5 py-1 text-[11px] font-mono font-bold tabular-nums"
+            className="rounded border px-2.5 py-1 text-[13px] font-sans font-bold tabular-nums"
             style={{
               background: "color-mix(in oklch, var(--color-accent) 8%, transparent)",
               borderColor: "color-mix(in oklch, var(--color-accent) 30%, transparent)",
@@ -164,7 +164,7 @@ export default function ResourcesHubCards() {
           </span>
         </div>
         <h3
-          className="text-lg font-bold uppercase leading-tight"
+          className="text-lg font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Investors
@@ -173,7 +173,7 @@ export default function ResourcesHubCards() {
           Angels, VCs and funds relevant to what you&apos;re building. Curated with check sizes, focus areas and warm intro paths.
         </p>
         <span
-          className="mt-5 inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em] transition-transform group-hover:translate-x-0.5"
+          className="mt-5 inline-flex items-center gap-1 text-[13px] font-sans font-bold transition-transform group-hover:translate-x-0.5"
           style={{ color: "var(--color-accent-strong)" }}
         >
           Explore directory
@@ -191,7 +191,7 @@ export default function ResourcesHubCards() {
             <BookOpen size={18} strokeWidth={1.5} />
           </span>
           <span
-            className="rounded border px-2 py-0.5 text-[11px] font-mono tabular-nums"
+            className="rounded border px-2 py-0.5 text-[13px] font-sans tabular-nums"
             style={{
               background: "color-mix(in oklch, var(--color-accent) 8%, transparent)",
               borderColor: "color-mix(in oklch, var(--color-accent) 30%, transparent)",
@@ -202,7 +202,7 @@ export default function ResourcesHubCards() {
           </span>
         </div>
         <h3
-          className="text-[16px] font-bold uppercase leading-tight"
+          className="text-[16px] font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Playbooks
@@ -211,7 +211,7 @@ export default function ResourcesHubCards() {
           Practical guides for building and fundraising.
         </p>
         <span
-          className="mt-4 inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em] transition-transform group-hover:translate-x-0.5"
+          className="mt-4 inline-flex items-center gap-1 text-[13px] font-sans font-bold transition-transform group-hover:translate-x-0.5"
           style={{ color: "var(--color-accent-strong)" }}
         >
           Browse
@@ -228,7 +228,7 @@ export default function ResourcesHubCards() {
           <FileCode size={17} strokeWidth={1.5} />
         </span>
         <h3
-          className="text-[15px] font-bold uppercase leading-tight"
+          className="text-[15px] font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Decks
@@ -250,7 +250,7 @@ export default function ResourcesHubCards() {
               <Users2 size={18} strokeWidth={1.5} />
             </span>
             <span
-              className="rounded border px-2 py-0.5 text-[11px] font-mono tabular-nums"
+              className="rounded border px-2 py-0.5 text-[13px] font-sans tabular-nums"
               style={{
                 background: "color-mix(in oklch, var(--color-accent) 8%, transparent)",
                 borderColor: "color-mix(in oklch, var(--color-accent) 30%, transparent)",
@@ -261,7 +261,7 @@ export default function ResourcesHubCards() {
             </span>
           </div>
           <h3
-            className="text-[17px] font-bold uppercase leading-tight"
+            className="text-[17px] font-bold leading-tight"
             style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
           >
             Community
@@ -270,7 +270,7 @@ export default function ResourcesHubCards() {
             Communities, programs and places worth knowing for founders.
           </p>
           <span
-            className="mt-4 inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em] transition-transform group-hover:translate-x-0.5"
+            className="mt-4 inline-flex items-center gap-1 text-[13px] font-sans font-bold transition-transform group-hover:translate-x-0.5"
             style={{ color: "var(--color-accent-strong)" }}
           >
             Discover
@@ -289,7 +289,7 @@ export default function ResourcesHubCards() {
             <Wrench size={18} strokeWidth={1.5} />
           </span>
           <span
-            className="rounded border px-2 py-0.5 text-[11px] font-mono tabular-nums"
+            className="rounded border px-2 py-0.5 text-[13px] font-sans tabular-nums"
             style={{
               background: "color-mix(in oklch, var(--color-accent) 8%, transparent)",
               borderColor: "color-mix(in oklch, var(--color-accent) 30%, transparent)",
@@ -300,7 +300,7 @@ export default function ResourcesHubCards() {
           </span>
         </div>
         <h3
-          className="text-[16px] font-bold uppercase leading-tight"
+          className="text-[16px] font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Engineering Toolkit
@@ -309,7 +309,7 @@ export default function ResourcesHubCards() {
           Skills, prompts and tools from real engineering work.
         </p>
         <span
-          className="mt-4 inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-[0.1em] transition-transform group-hover:translate-x-0.5"
+          className="mt-4 inline-flex items-center gap-1 text-[13px] font-sans font-bold transition-transform group-hover:translate-x-0.5"
           style={{ color: "var(--color-accent-strong)" }}
         >
           Explore
@@ -326,7 +326,7 @@ export default function ResourcesHubCards() {
         }}
       >
         <p
-          className="text-[11px] font-mono font-bold uppercase tracking-[0.15em] mb-3"
+          className="text-[13px] font-sans font-bold mb-3"
           style={{ color: "var(--color-ink-2)" }}
         >
           Total Resources
@@ -346,7 +346,7 @@ export default function ResourcesHubCards() {
           </span>
         </div>
         <p
-          className="mt-2 text-[12px] leading-[1.5]"
+          className="mt-2 text-[13px] leading-[1.5]"
           style={{ color: "var(--color-ink-2)" }}
         >
           Free to explore, copy and use.

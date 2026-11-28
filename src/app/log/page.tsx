@@ -13,7 +13,7 @@ type TagFilter = string | "all";
 type KindFilter = PostKind | "all";
 
 const KIND_META: Record<PostKind, { label: string; eyebrow: string; color: string }> = {
-  thinking: { label: "Thinking", eyebrow: "T", color: "var(--ys-accent)" },
+  thinking: { label: "Thinking", eyebrow: "T", color: "var(--ys-accent-strong)" },
   journal: { label: "Journal", eyebrow: "J", color: "var(--ys-highlight)" },
   review: { label: "Review", eyebrow: "W", color: "var(--ys-text)" },
 };
@@ -32,7 +32,7 @@ export default function LogPage() {
   const journalCount = posts.filter((p) => p.kind === "journal").length;
 
   return (
-    <main className="h-screen overflow-y-auto" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
+    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
       <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">
         <MobileNav />
       </div>
@@ -50,15 +50,15 @@ export default function LogPage() {
         <Link
           href="/"
           aria-label="Home"
-          className="text-[11px] font-bold uppercase tracking-[0.1em]"
+          className="text-[13px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           YS.
         </Link>
         <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
         <span
-          className="text-[9px] uppercase tracking-[0.15em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="text-[13px]"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Log · {posts.length} posts
         </span>
@@ -67,15 +67,15 @@ export default function LogPage() {
       <div className="mx-auto max-w-[820px] px-5 pt-24 pb-16">
         <Reveal delay={0}>
           <p
-            className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
+            className="mb-2 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
           >
             Architecture Notes · Weekly Reflections
           </p>
         </Reveal>
         <Reveal delay={0.16}>
           <h1
-            className="mb-3 font-bold uppercase"
+            className="mb-3 font-bold"
             style={{
               fontFamily: "var(--font-headline)",
               color: "var(--ys-text)",
@@ -91,16 +91,16 @@ export default function LogPage() {
             style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
           >
             Architecture notes, cost lessons, decision logs, and weekly
-            reflections — all in one thread. Filter by type or tag.
+            reflections, all in one thread. Filter by type or tag.
           </p>
         </Reveal>
         <Reveal delay={0.24}>
           <p
             className="mb-10 max-w-[60ch] text-[13px] leading-[1.6]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             {posts.length} posts · Subscribe via{" "}
-            <a href="/log/rss.xml" style={{ color: "var(--ys-accent)", textDecoration: "underline" }}>
+            <a href="/log/rss.xml" style={{ color: "var(--ys-accent-strong)", textDecoration: "underline" }}>
               RSS
             </a>
           </p>
@@ -111,7 +111,7 @@ export default function LogPage() {
           <LayoutGrid size={13} style={{ color: "var(--ys-text-soft)" }} />
           <button
             onClick={() => setKindFilter("all")}
-            className="rounded-full border px-3 py-1 text-[10px] font-mono uppercase tracking-[0.1em] transition-colors"
+            className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors"
             style={
               kindFilter === "all"
                 ? { background: "var(--ys-text)", color: "var(--ys-surface)", borderColor: "var(--ys-text)" }
@@ -130,7 +130,7 @@ export default function LogPage() {
                   trackEvent("log_filter", { kind });
                   setKindFilter(kind);
                 }}
-                className="rounded-full border px-3 py-1 text-[10px] font-mono uppercase tracking-[0.1em] transition-colors"
+                className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors"
                 style={
                   active
                     ? { background: "var(--ys-accent)", color: "var(--ys-surface)", borderColor: "var(--ys-accent)" }
@@ -146,14 +146,14 @@ export default function LogPage() {
         {/* tag filter */}
         <div className="mb-12 flex flex-wrap items-center gap-2 border-t border-b py-4" style={{ borderColor: "var(--ys-border)" }}>
           <span
-            className="mr-1 text-[9px] font-mono uppercase tracking-[0.15em]"
+            className="mr-1 text-[13px] font-sans"
             style={{ color: "var(--ys-text-soft)" }}
           >
             Tags
           </span>
           <button
             onClick={() => setTagFilter("all")}
-            className="rounded border px-2 py-0.5 text-[9px] font-mono uppercase tracking-[0.1em] transition-colors"
+            className="rounded border px-2 py-0.5 text-[13px] font-sans transition-colors"
             style={
               tagFilter === "all"
                 ? { background: "var(--ys-highlight)", color: "var(--ys-surface)", borderColor: "var(--ys-highlight)" }
@@ -172,7 +172,7 @@ export default function LogPage() {
                   trackEvent("log_filter", { tag });
                   setTagFilter(active ? "all" : tag);
                 }}
-                className="rounded border px-2 py-0.5 text-[9px] font-mono uppercase tracking-[0.1em] transition-colors"
+                className="rounded border px-2 py-0.5 text-[13px] font-sans transition-colors"
                 style={
                   active
                     ? { background: "var(--ys-highlight)", color: "var(--ys-surface)", borderColor: "var(--ys-highlight)" }
@@ -208,33 +208,32 @@ export default function LogPage() {
                     <article className="border-t pt-6" style={{ borderColor: "var(--ys-border)" }}>
                       <div className="mb-3 flex flex-wrap items-center gap-3">
                         <span
-                          className="flex h-5 w-5 items-center justify-center rounded text-[8px] font-bold"
-                          style={{ fontFamily: "var(--font-mono)", background: kind.color, color: "var(--ys-surface)" }}
+                          className="flex h-5 w-5 items-center justify-center rounded text-[13px] font-bold"
+                          style={{ fontFamily: "var(--font-sans)", background: kind.color, color: "var(--ys-surface)" }}
                           title={kind.label}
                         >
                           {kind.eyebrow}
                         </span>
                         <span
-                          className="text-[9px] uppercase tracking-[0.15em]"
-                          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                          className="text-[13px]"
+                          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
                         >
                           {post.date}
                         </span>
                         {post.mood && (
                           <span
-                            className="text-[9px] uppercase tracking-[0.12em]"
+                            className="text-[13px]"
                             style={{
-                              fontFamily: "var(--font-mono)",
+                              fontFamily: "var(--font-sans)",
                               color: "var(--ys-text-soft)",
-                              fontStyle: "italic",
-                            }}
+                              }}
                           >
                             mood: {post.mood}
                           </span>
                         )}
                         <span
-                          className="text-[9px] uppercase tracking-[0.15em]"
-                          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                          className="text-[13px]"
+                          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
                         >
                           {post.readTime} min read
                         </span>
@@ -260,9 +259,9 @@ export default function LogPage() {
                         {post.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-[9px] uppercase tracking-[0.12em]"
+                            className="text-[13px]"
                             style={{
-                              fontFamily: "var(--font-mono)",
+                              fontFamily: "var(--font-sans)",
                               color: "var(--ys-accent-strong)",
                               border: "1px solid var(--ys-border)",
                               padding: "2px 6px",
@@ -283,7 +282,7 @@ export default function LogPage() {
 
         {filtered.length === 0 && (
           <div className="rounded-2xl border border-dashed py-12 text-center" style={{ borderColor: "var(--ys-border)" }}>
-            <p className="text-[12px] font-mono uppercase tracking-[0.15em]" style={{ color: "var(--ys-text-soft)" }}>
+            <p className="text-[13px] font-sans" style={{ color: "var(--ys-text-soft)" }}>
               No posts match these filters
             </p>
           </div>
@@ -300,15 +299,15 @@ export default function LogPage() {
           }}
         >
           <p
-            className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
+            className="mb-3 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
           >
             Reading the log · Ready to ship?
           </p>
           <h2
             className="mb-4 font-black italic"
             style={{
-              fontFamily: "var(--font-serif-display)",
+              fontFamily: "var(--font-headline)",
               color: "var(--ys-text)",
               fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
               lineHeight: 1.1,
@@ -326,15 +325,15 @@ export default function LogPage() {
           </p>
           <a
             href="mailto:yogesh.sahu@cryptoprism.io?subject=5-day%20CTO%20Diagnostic&body=Hi%20Yogesh%2C%0A%0AI%20want%20to%20explore%20the%205-day%20CTO%20diagnostic.%20The%20main%20issue%20we%20are%20dealing%20with%20is%3A%20%0A%0ACompany%3A%20%0AStage%3A%20%0ACurrent%20pressure%3A%20"
-            className="inline-block px-7 py-3 text-[12px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
+            className="inline-block px-7 py-3 text-[13px] transition-opacity hover:opacity-80"
             style={{
-              fontFamily: "var(--font-mono)",
+              fontFamily: "var(--font-sans)",
               fontWeight: 600,
               background: "var(--ys-highlight)",
               color: "var(--ys-surface)",
             }}
           >
-            Start a Diagnostic →
+            Start a diagnostic
           </a>
         </div>
       </section>
@@ -344,7 +343,7 @@ export default function LogPage() {
           <p
             className="m-0"
             style={{
-              fontFamily: "var(--font-serif-display)",
+              fontFamily: "var(--font-headline)",
               fontSize: "clamp(1.75rem, 5vw, 3.25rem)",
               lineHeight: 1,
               letterSpacing: "-0.02em",
@@ -356,14 +355,14 @@ export default function LogPage() {
           </p>
           <div className="flex justify-between items-baseline pt-2" style={{ borderTop: "1px solid var(--ys-border)" }}>
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.1em]"
+              className="text-[13px] font-bold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
             >
               YS.
             </span>
             <span
-              className="text-[9px] uppercase tracking-[0.15em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               yogeshsahu.xyz
             </span>

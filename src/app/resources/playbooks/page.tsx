@@ -3,7 +3,7 @@ import ResourcePageHeader from "@/components/resources/ResourcePageHeader";
 import PlaybookList from "@/components/resources/PlaybookList";
 
 export const metadata: Metadata = {
-  title: "Founder & Builder Playbooks — Yogesh Sahu",
+  title: "Founder & Builder Playbooks",
   description:
     "Practical playbooks for building and fundraising — operating, hiring, fundraising, sales and mental health. Written from the mistakes I actually made.",
   openGraph: {

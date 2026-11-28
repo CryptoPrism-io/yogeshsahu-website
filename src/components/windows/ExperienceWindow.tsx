@@ -8,8 +8,8 @@ export default function ExperienceWindow() {
   return (
     <div className="p-6">
       <p
-        className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em]"
-        style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+        className="mb-6 text-[13px] font-bold"
+        style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
       >
         Experience Timeline
       </p>
@@ -33,16 +33,16 @@ export default function ExperienceWindow() {
               <div className="flex-1 rounded-lg border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)" }}>
                 <div className="mb-1 flex items-center justify-between">
                   <p
-                    className="text-[10px] uppercase tracking-[0.1em]"
-                    style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                    className="text-[13px]"
+                    style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
                   >
                     {item.period}
                   </p>
                   {item.active && (
                     <span
-                      className="rounded px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em]"
+                      className="rounded px-2 py-0.5 text-[13px] font-bold"
                       style={{
-                        fontFamily: "var(--font-mono)",
+                        fontFamily: "var(--font-sans)",
                         background: "rgba(11, 141, 128, 0.15)",
                         color: "var(--ys-highlight)",
                       }}
@@ -55,10 +55,13 @@ export default function ExperienceWindow() {
                 <p className="text-[15px] font-bold" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>
                   {item.role}
                 </p>
-                <p className="mb-2 flex items-center gap-2 text-[13px]" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent)" }}>
+                <p className="mb-2 flex items-center gap-2 text-[13px]" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent-strong)" }}>
                   {item.brandSlug ? (
                     <img
-                      src={`https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${item.brandSlug}/default.svg`}
+                      src={`/icons/${item.brandSlug}.svg`}
+                      width={16}
+                      height={16}
+                      loading="lazy"
                       alt={item.company}
                       className="h-4 w-4 object-contain"
                     />
@@ -75,9 +78,9 @@ export default function ExperienceWindow() {
                     return (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[9px]"
+                        className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[13px]"
                         style={{
-                          fontFamily: "var(--font-mono)",
+                          fontFamily: "var(--font-sans)",
                           borderColor: "var(--ys-border)",
                           color: "var(--ys-text-soft)",
                         }}

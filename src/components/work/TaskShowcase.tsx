@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { SHOWCASE_TASKS, bestScore, fullPasses, type ShowcaseTask } from "@/data/task-showcase";
 
-const MONO = "var(--font-mono)";
 const HEAD = "var(--font-headline)";
 const BODY = "var(--font-body)";
 
@@ -49,58 +48,61 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
   const passes = fullPasses(t);
   return (
     <article id={t.id} className="scroll-mt-20" style={{ borderTop: "1px solid var(--ys-border)" }}>
+      <h3 className="m-0">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
+        aria-controls={`${t.id}-panel`}
         className="focus-ring grid w-full items-center gap-x-5 gap-y-2 py-5 text-left md:grid-cols-[40px_1fr_170px_120px]"
         style={{ background: "none", border: "none", cursor: "pointer" }}
       >
-        <span className="hidden md:block" style={{ fontFamily: MONO, fontSize: 12, color: "#c9ad97" }}>
+        <span aria-hidden className="hidden md:block" style={{ fontFamily: BODY, fontSize: 12, color: "var(--ys-text-soft)" }}>
           {String(n).padStart(2, "0")}
         </span>
         <span>
-          <span className="block" style={{ fontFamily: MONO, fontSize: 10.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--ys-accent-strong)" }}>
-            {t.domain} · {t.role}
+          <span className="block" style={{ fontFamily: BODY, fontSize: 13.5, color: "var(--ys-accent-strong)" }}>
+            {t.domain}, {t.role.toLowerCase()}
           </span>
           <span className="mt-1 block" style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 21, lineHeight: 1.15, color: "var(--ys-text)" }}>
             {t.title}
           </span>
         </span>
-        <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.06em", color: "var(--ys-text-soft)" }}>
+        <span style={{ fontFamily: BODY, fontSize: 13, color: "var(--ys-text-soft)" }}>
           {SETTING_LABEL[t.setting]}
         </span>
         <span className="flex items-center gap-3">
           <ScoreBar scores={t.modelScores} />
-          <span style={{ fontFamily: MONO, fontSize: 11, color: "var(--ys-text)" }}>
+          <span style={{ fontFamily: BODY, fontSize: 13, color: "var(--ys-text)" }}>
             {passes}/4
-            <span className="block" style={{ fontSize: 9.5, color: "var(--ys-text-soft)" }}>passes</span>
+            <span className="block" style={{ fontSize: 13.5, color: "var(--ys-text-soft)" }}>passes</span>
           </span>
         </span>
       </button>
+      </h3>
 
       {open && (
-        <div className="grid gap-6 pb-8 md:grid-cols-[40px_1fr_1fr]">
+        <div id={`${t.id}-panel`} className="grid gap-6 pb-8 md:grid-cols-[40px_1fr_1fr]">
           <span className="hidden md:block" />
           <div>
             <p style={{ fontFamily: BODY, fontSize: 15.5, lineHeight: 1.6, color: "var(--ys-text)", margin: 0 }}>{t.brief}</p>
-            <h3 style={{ ...label, marginTop: 20 }}>Delivers</h3>
-            <p style={{ fontFamily: BODY, fontSize: 14, color: "var(--ys-text-soft)", margin: 0 }}>{t.deliverables.join(" · ")}</p>
-            <h3 style={{ ...label, marginTop: 16 }}>How it is graded</h3>
+            <h4 style={{ ...label, marginTop: 20 }}>Delivers</h4>
+            <p style={{ fontFamily: BODY, fontSize: 14, color: "var(--ys-text-soft)", margin: 0 }}>{t.deliverables.join("; ")}</p>
+            <h4 style={{ ...label, marginTop: 16 }}>How it is graded</h4>
             <p style={{ fontFamily: BODY, fontSize: 14, color: "var(--ys-text-soft)", margin: 0 }}>{t.grading}</p>
           </div>
           <div>
-            <h3 style={label}>Why it is hard</h3>
+            <h4 style={label}>Why it is hard</h4>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
               {t.whyHard.map((w) => (
                 <li key={w} className="flex gap-2.5" style={{ fontFamily: BODY, fontSize: 14, lineHeight: 1.5, color: "var(--ys-text)" }}>
-                  <span aria-hidden style={{ color: "var(--ys-accent)" }}>—</span>
+                  <span aria-hidden className="mt-[0.6em] inline-block h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--ys-accent-strong)" }} />
                   {w}
                 </li>
               ))}
             </ul>
-            <p className="mt-4" style={{ fontFamily: MONO, fontSize: 11, color: "var(--ys-text-soft)" }}>
-              Model scores: {t.modelScores.map((s) => s.toFixed(2)).join(" · ")} (best {bestScore(t).toFixed(2)})
+            <p className="mt-4" style={{ fontFamily: BODY, fontSize: 13, color: "var(--ys-text-soft)" }}>
+              Model scores: {t.modelScores.map((s) => s.toFixed(2)).join(", ")} (best {bestScore(t).toFixed(2)})
             </p>
           </div>
         </div>
@@ -110,10 +112,8 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
 }
 
 const label = {
-  fontFamily: MONO,
-  fontSize: 10,
-  letterSpacing: "0.16em",
-  textTransform: "uppercase" as const,
+  fontFamily: BODY,
+  fontSize: 13,
   color: "var(--ys-text-soft)",
   margin: "0 0 8px",
 };

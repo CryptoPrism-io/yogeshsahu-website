@@ -29,23 +29,17 @@ export default function ClusterSection({
       <motion.div
         className="mb-8 h-px"
         style={{ background: "var(--ys-border)", transformOrigin: "left" }}
-        initial={{ scaleX: 0 }}
+        initial={false}
         animate={inView ? { scaleX: 1 } : {}}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       />
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={false}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p
-          className="mb-1.5 text-[12px] uppercase tracking-[0.18em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
-        >
-          {cluster.archetype}
-        </p>
         <h2
-          className="mb-3.5 font-bold uppercase"
+          className="mb-3.5 font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--ys-text)",
@@ -72,7 +66,7 @@ export default function ClusterSection({
           <motion.div
             key={p.id}
             className="h-full"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 + idx * 0.06, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >

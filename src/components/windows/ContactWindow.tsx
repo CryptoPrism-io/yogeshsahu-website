@@ -6,7 +6,7 @@ const MANDATE_TYPES = [
   {
     label: "AI INTEGRATION",
     body: "Move from level-zero experimentation to product and enterprise rollout without overbuilding the stack.",
-    color: "var(--ys-accent)",
+    color: "var(--ys-accent-strong)",
   },
   {
     label: "ARCHITECTURE CLARITY",
@@ -36,7 +36,7 @@ export default function ContactWindow() {
       <div className="mb-7">
         <h2
           className="mb-3 text-[1.8rem] font-black italic leading-[1.1]"
-          style={{ fontFamily: "var(--font-serif-display)", color: "var(--ys-text)" }}
+          style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           Hands-on architecture
           <br />
@@ -60,8 +60,8 @@ export default function ContactWindow() {
         }}
       >
         <p
-          className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="mb-1 text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Entry Offer
         </p>
@@ -74,8 +74,8 @@ export default function ContactWindow() {
         {MANDATE_TYPES.map((item) => (
           <div key={item.label} className="border-l-2 py-1 pl-3" style={{ borderColor: item.color }}>
             <p
-              className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.2em]"
-              style={{ color: item.color, fontFamily: "var(--font-mono)" }}
+              className="mb-0.5 text-[13px] font-bold"
+              style={{ color: item.color, fontFamily: "var(--font-sans)" }}
             >
               {item.label}
             </p>
@@ -89,8 +89,8 @@ export default function ContactWindow() {
       <div className="mb-6 overflow-hidden rounded-lg border" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)" }}>
         <div className="border-b px-4 py-3" style={{ borderColor: "var(--ys-border)" }}>
           <p
-            className="text-[10px] font-bold uppercase tracking-[0.2em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             Contact
           </p>
@@ -102,8 +102,8 @@ export default function ContactWindow() {
             style={{ borderColor: "var(--ys-border)" }}
           >
             <p
-              className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.1em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="mb-0.5 text-[13px] font-bold"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               {item.label}
             </p>
@@ -111,8 +111,8 @@ export default function ContactWindow() {
               href={item.href}
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="text-[12px] hover:underline"
-              style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent)" }}
+              className="text-[13px] hover:underline"
+              style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent-strong)" }}
             >
               {item.content}
             </a>
@@ -123,21 +123,21 @@ export default function ContactWindow() {
           style={{ borderColor: "var(--ys-border)", borderLeftColor: "var(--ys-highlight)" }}
         >
           <p
-            className="mb-1 text-[9px] font-bold uppercase tracking-[0.1em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="mb-1 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             Current Availability
           </p>
           <div className="flex items-center gap-2">
             <span className="inline-block h-2 w-2 rounded-full animate-heartbeat" style={{ background: "var(--ys-highlight)" }} />
             <span
-              className="text-[11px] font-bold"
+              className="text-[13px] font-bold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
             >
               Open for {CURRENT_MONTH_YEAR} architecture mandates
             </span>
           </div>
-          <p className="mt-0.5 text-[10px]" style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}>
+          <p className="mt-0.5 text-[13px]" style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}>
             Best fit: consulting, regulated, and fast-moving teams.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function ContactWindow() {
 
       <a
         href="mailto:yogesh.sahu@cryptoprism.io?subject=5-day%20CTO%20Diagnostic&body=Hi%20Yogesh%2C%0A%0AI%20want%20to%20explore%20the%205-day%20CTO%20diagnostic.%20The%20main%20issue%20we%20are%20dealing%20with%20is%3A%20%0A%0ACompany%3A%20%0AStage%3A%20%0ACurrent%20pressure%3A%20"
-        className="block w-full rounded-lg py-3 text-center text-[11px] font-bold uppercase tracking-[0.08em] transition-colors"
+        className="block w-full rounded-lg py-3 text-center text-[13px] font-bold transition-colors"
         style={{
           fontFamily: "var(--font-headline)",
           background: "var(--ys-text)",

@@ -3,11 +3,8 @@
 import { useState } from "react";
 import { PROFILE } from "@/data/profile";
 
-const EASE = "cubic-bezier(.16,.84,.44,1)";
-const MONO = "var(--font-mono)";
 const HEAD = "var(--font-headline)";
 const BODY = "var(--font-body)";
-const SERIF = "var(--font-serif-display)";
 
 const BIO = [
   "I'm a forward deployed engineer and engineering manager. I take what a client asks for and turn it into a shipped, verified deliverable.",
@@ -31,13 +28,13 @@ const BRAIN = [
 ];
 
 const QUICK_FACTS = [
-  { label: "Based in", value: "Pune, India · travelling" },
+  { label: "Based in", value: "Pune, India (travelling)" },
   { label: "Time zone", value: "UTC+7 now, then IST" },
-  { label: "Focus", value: "FDE · LLM training & evaluation" },
-  { label: "Stack", value: "Python · TypeScript · LLMs · GCP" },
+  { label: "Focus", value: "FDE, LLM training and evaluation" },
+  { label: "Stack", value: "Python, TypeScript, LLMs, GCP" },
   { label: "Education", value: "MSc FinTech, Strathclyde (Merit)" },
-  { label: "Languages", value: "English · Hindi · Marathi" },
-  { label: "Outside work", value: "Mountaineer (5+ summits over 14,000 ft) · bansuri artist" },
+  { label: "Languages", value: "English, Hindi, Marathi" },
+  { label: "Outside work", value: "Mountaineer (5+ summits over 14,000 ft), bansuri artist" },
   { label: "Availability", value: "Part-time remote contracts" },
 ];
 
@@ -51,11 +48,9 @@ const PHILOSOPHY = [
 const TABS = ["story", "facts", "beliefs"] as const;
 
 const label = {
-  fontFamily: MONO,
-  fontSize: 10,
-  letterSpacing: "0.14em",
+  fontFamily: BODY,
+  fontSize: 13,
   color: "var(--ys-text-soft)",
-  textTransform: "uppercase" as const,
 };
 
 export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {}) {
@@ -80,10 +75,8 @@ export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {
             className="focus-ring"
             style={{
               padding: "8px 16px",
-              fontFamily: MONO,
-              fontSize: 11,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
+              fontFamily: BODY,
+              fontSize: 13,
               border: "1px solid var(--ys-border)",
               background: activeTab === tab ? "var(--ys-highlight)" : "transparent",
               color: activeTab === tab ? "var(--ys-surface)" : "var(--ys-text)",
@@ -96,7 +89,7 @@ export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {
         ))}
       </div>
 
-      <div style={{ animation: `fadeIn 0.4s ${EASE}` }}>
+      <div style={{ animation: "fadeIn 0.4s cubic-bezier(.16,.84,.44,1)" }}>
         {activeTab === "story" && (
           <div className="space-y-6">
             <div className="flex flex-col gap-3" style={{ maxWidth: "66ch" }}>
@@ -128,7 +121,7 @@ export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {
           <div className="grid grid-cols-2 gap-4">
             {QUICK_FACTS.map((fact) => (
               <div key={fact.label} style={{ padding: 16, border: "1px solid var(--ys-border)", borderRadius: 4, background: "rgba(255,245,235,0.5)" }}>
-                <div style={{ ...label, fontSize: 9, marginBottom: 4 }}>{fact.label}</div>
+                <div style={{ ...label, fontSize: 13, marginBottom: 4 }}>{fact.label}</div>
                 <div style={{ fontSize: 14, color: "var(--ys-text)", fontWeight: 500 }}>{fact.value}</div>
               </div>
             ))}
@@ -139,7 +132,7 @@ export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {
           <div className="space-y-4">
             {PHILOSOPHY.map((quote) => (
               <div key={quote} style={{ padding: 20, borderLeft: "3px solid var(--ys-highlight)", background: "rgba(255,245,235,0.5)" }}>
-                <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 16, lineHeight: 1.6, color: "var(--ys-text)", margin: 0 }}>
+                <p style={{ fontFamily: HEAD, fontSize: 16, lineHeight: 1.6, color: "var(--ys-text)", margin: 0 }}>
                   &ldquo;{quote}&rdquo;
                 </p>
               </div>

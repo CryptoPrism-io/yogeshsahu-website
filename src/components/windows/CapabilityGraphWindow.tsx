@@ -5,15 +5,12 @@ import { ArrowUpRight } from "lucide-react";
 import { CAPABILITIES, DOMAIN_ORDER, type CapabilityId, type ProofLink } from "@/data/capabilities";
 import { trackEvent } from "@/lib/analytics";
 
-const MONO = "var(--font-mono)";
 const HEAD = "var(--font-headline)";
 const BODY = "var(--font-body)";
 
 const label = {
-  fontFamily: MONO,
-  fontSize: 10,
-  letterSpacing: "0.16em",
-  textTransform: "uppercase" as const,
+  fontFamily: BODY,
+  fontSize: 13,
   color: "var(--ys-text-soft)",
 };
 
@@ -21,7 +18,7 @@ function Proof({ proof, color, onOpen }: { proof: ProofLink; color: string; onOp
   const inner = (
     <>
       <span className="flex items-start justify-between gap-2">
-        <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 24, lineHeight: 1, letterSpacing: "-0.02em", color }}>{proof.stat ?? "→"}</span>
+        <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 24, lineHeight: 1, letterSpacing: "-0.02em", color }}>{proof.stat ?? ""}</span>
         <ArrowUpRight size={14} style={{ color: "var(--ys-text-soft)", flexShrink: 0 }} />
       </span>
       <span className="mt-2 block" style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14.5, color: "var(--ys-text)" }}>{proof.label}</span>
@@ -49,16 +46,16 @@ function Domain({ id, n, onOpen }: { id: CapabilityId; n: number; onOpen: (id: s
   return (
     <section id={`cap-${id}`} className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-[200px_1fr]" style={{ borderTop: "1px solid var(--ys-border)" }}>
       <div>
-        <span style={{ fontFamily: MONO, fontSize: 12, color: "#c9ad97" }}>{String(n).padStart(2, "0")}</span>
+        <span style={{ fontFamily: BODY, fontSize: 12, color: "var(--ys-text-soft)" }}>{String(n).padStart(2, "0")}</span>
         <h3 className="mt-1" style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 22, lineHeight: 1.1, color: d.color, margin: 0 }}>{d.name}</h3>
       </div>
       <div>
         <p style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 18, lineHeight: 1.3, color: "var(--ys-text)", margin: 0 }}>{d.title}</p>
         <p className="mt-2" style={{ fontFamily: BODY, fontSize: 14.5, lineHeight: 1.6, color: "var(--ys-text-soft)", margin: "8px 0 0", maxWidth: "68ch" }}>{d.summary}</p>
-        <p className="mt-4" style={{ ...label, letterSpacing: "0.1em", lineHeight: 1.9, color: "var(--ys-text)" }}>
+        <p className="mt-4" style={{ ...label, lineHeight: 1.9, color: "var(--ys-text)" }}>
           {d.skills.map((s, i) => (
             <span key={s}>
-              {i > 0 && <span style={{ color: "#c9ad97" }}> · </span>}
+              {i > 0 && ", "}
               {s}
             </span>
           ))}
@@ -90,7 +87,7 @@ export default function CapabilityGraphWindow({ onOpen }: { onOpen: (id: string)
             type="button"
             onClick={() => jump(id)}
             className="focus-ring"
-            style={{ ...label, letterSpacing: "0.1em", color: CAPABILITIES[id].color, border: "1px solid var(--ys-border)", background: "transparent", padding: "6px 10px", cursor: "pointer" }}
+            style={{ ...label, color: CAPABILITIES[id].color, border: "1px solid var(--ys-border)", background: "transparent", padding: "6px 10px", cursor: "pointer" }}
           >
             {CAPABILITIES[id].name}
           </button>

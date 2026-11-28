@@ -1,0 +1,1 @@
+Brand icons vendored from github.com/glincker/thesvg at commit fb8fecae6cc048ebd25a595c94e54d14316b4871 (public/icons/<slug>/default.svg).

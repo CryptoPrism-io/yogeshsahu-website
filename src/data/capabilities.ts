@@ -91,7 +91,7 @@ export const CAPABILITIES: Record<CapabilityId, CapabilityConfig> = {
       { id: "pricing", label: "Risk", detail: "Fraud detection ML on large card-transaction datasets at Barclays." },
       { id: "signals", label: "Signals", detail: "Forecasting and sentiment signals wired into live trading." },
     ],
-    color: "var(--ys-accent)",
+    color: "var(--ys-accent-strong)",
     proofs: [
       { label: "On-chain Analytics", stat: "1B+/day", href: "/projects/cryptoprism-onchain", note: "Datapoints across 100+ assets through a BigQuery pipeline." },
       { label: "TimesFM 100-coin bot", stat: "100", href: "/projects/timesfm-trading-bot", note: "Coins with Google TimesFM forecasts turned into live signals." },

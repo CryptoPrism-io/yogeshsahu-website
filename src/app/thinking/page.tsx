@@ -13,7 +13,7 @@ export default function ThinkingRedirectPage() {
   }, [router]);
 
   return (
-    <main className="h-screen overflow-y-auto relative" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
+    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto relative" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
       <meta httpEquiv="refresh" content="0; url=/log" />
 
       <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">
@@ -33,26 +33,26 @@ export default function ThinkingRedirectPage() {
         <Link
           href="/"
           aria-label="Home"
-          className="text-[11px] font-bold uppercase tracking-[0.1em]"
+          className="text-[13px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           YS.
         </Link>
         <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
         <span
-          className="text-[9px] uppercase tracking-[0.15em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="text-[13px]"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Redirecting...
         </span>
       </nav>
 
       <div className="mx-auto max-w-[600px] px-5 pt-32 pb-16 text-center">
-        <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em]" style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}>
+        <p className="mb-3 text-[13px] font-bold" style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}>
           Page moved
         </p>
         <h1
-          className="mb-4 font-bold uppercase"
+          className="mb-4 font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)", fontSize: "clamp(28px,5vw,48px)", lineHeight: 0.95, letterSpacing: "-0.025em" }}
         >
           Thinking is now Log
@@ -63,10 +63,10 @@ export default function ThinkingRedirectPage() {
         </p>
         <Link
           href="/log"
-          className="inline-block px-6 py-3 text-[12px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
-          style={{ fontFamily: "var(--font-mono)", fontWeight: 600, background: "var(--ys-highlight)", color: "var(--ys-surface)" }}
+          className="inline-block px-6 py-3 text-[13px] transition-opacity hover:opacity-80"
+          style={{ fontFamily: "var(--font-sans)", fontWeight: 600, background: "var(--ys-highlight)", color: "var(--ys-surface)" }}
         >
-          Go to Log →
+          Go to Log
         </Link>
       </div>
     </main>

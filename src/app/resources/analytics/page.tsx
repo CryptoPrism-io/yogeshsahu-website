@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import AnalyticsOffer from "@/components/resources/AnalyticsOffer";
 
 export const metadata: Metadata = {
-  title: "AI Product Analyst — Yogesh Sahu",
+  title: "AI Product Analyst",
   description:
     "A lightweight AI product analyst for founders. One tracking snippet → ask questions about your product → get a weekly memo with the single highest-value experiment to run next. Live experiment, looking for 3 design partners.",
   openGraph: {

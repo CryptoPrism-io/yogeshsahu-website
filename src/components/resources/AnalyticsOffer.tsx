@@ -63,13 +63,13 @@ export default function AnalyticsOffer() {
       {/* ── 1. OUTCOME ─────────────────────────────────────────── */}
       <section className="space-y-5">
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+          className="text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
         >
           Resources / AI Product Analyst
         </p>
         <h2
-          className="font-bold uppercase"
+          className="font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--color-ink)",
@@ -93,7 +93,7 @@ export default function AnalyticsOffer() {
           <a
             href="#design-partner"
             onClick={handlePartnerCta}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-mono font-bold transition-transform hover:translate-y-[-1px]"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-sans font-bold transition-transform hover:translate-y-[-1px]"
             style={{ background: "var(--color-accent-strong)", color: "var(--color-paper)" }}
           >
             Become a design partner
@@ -101,7 +101,7 @@ export default function AnalyticsOffer() {
           </a>
           <a
             href="#builder"
-            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-mono font-semibold transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:translate-y-[-1px]"
+            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-sans font-semibold transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:translate-y-[-1px]"
             style={{
               borderColor: "var(--color-rule)",
               color: "var(--color-ink-2)",
@@ -117,8 +117,8 @@ export default function AnalyticsOffer() {
       {/* ── 2. PROOF ───────────────────────────────────────────── */}
       <section className="space-y-4">
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--color-accent-strong)" }}
+          className="text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-accent-strong)" }}
         >
           What founders actually ask
         </p>
@@ -126,7 +126,7 @@ export default function AnalyticsOffer() {
           {FOUNDER_QUESTIONS.map((q) => (
             <span
               key={q}
-              className="rounded-full border px-4 py-2 text-[13px] font-mono"
+              className="rounded-full border px-4 py-2 text-[13px] font-sans"
               style={{
                 borderColor: "var(--color-rule)",
                 color: "var(--color-ink)",
@@ -149,15 +149,15 @@ export default function AnalyticsOffer() {
           <div className="flex items-center gap-2 mb-4">
             <MessageSquareText size={14} style={{ color: "var(--color-accent)" }} />
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.18em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+              className="text-[13px] font-bold"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
             >
               What an answer looks like · illustrative example, not live data
             </span>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--color-accent-strong)" }}>
+              <p className="text-[13px] font-bold" style={{ color: "var(--color-accent-strong)" }}>
                 Biggest opportunity
               </p>
               <p className="text-[15px] leading-[1.6]" style={{ color: "var(--color-ink)" }}>
@@ -165,7 +165,7 @@ export default function AnalyticsOffer() {
               </p>
             </div>
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--color-accent-strong)" }}>
+              <p className="text-[13px] font-bold" style={{ color: "var(--color-accent-strong)" }}>
                 Recommended experiment
               </p>
               <p className="text-[15px] leading-[1.6]" style={{ color: "var(--color-ink)" }}>
@@ -173,7 +173,7 @@ export default function AnalyticsOffer() {
               </p>
             </div>
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--color-accent-strong)" }}>
+              <p className="text-[13px] font-bold" style={{ color: "var(--color-accent-strong)" }}>
                 Success metric
               </p>
               <p className="text-[15px] leading-[1.6]" style={{ color: "var(--color-ink)" }}>
@@ -181,7 +181,7 @@ export default function AnalyticsOffer() {
               </p>
             </div>
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--color-accent-strong)" }}>
+              <p className="text-[13px] font-bold" style={{ color: "var(--color-accent-strong)" }}>
                 Confidence
               </p>
               <p className="text-[15px] leading-[1.6]" style={{ color: "var(--color-ink)" }}>
@@ -196,8 +196,8 @@ export default function AnalyticsOffer() {
       {/* ── 3. HOW IT WORKS ────────────────────────────────────── */}
       <section className="space-y-4">
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--color-accent-strong)" }}
+          className="text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-accent-strong)" }}
         >
           How it works
         </p>
@@ -209,13 +209,13 @@ export default function AnalyticsOffer() {
               style={{ borderColor: "var(--color-rule)", background: "var(--color-paper-muted)" }}
             >
               <p
-                className="text-[11px] font-bold"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+                className="text-[13px] font-bold"
+                style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
               >
                 {s.n}
               </p>
               <p
-                className="mt-1 text-sm font-bold tracking-wide"
+                className="mt-1 text-sm font-bold"
                 style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
               >
                 {s.title}
@@ -239,13 +239,13 @@ export default function AnalyticsOffer() {
         }}
       >
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--color-accent-strong)" }}
+          className="text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-accent-strong)" }}
         >
           The offer
         </p>
         <h3
-          className="mt-2 text-2xl font-bold uppercase"
+          className="mt-2 text-2xl font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Looking for 3 design partners
@@ -267,17 +267,17 @@ export default function AnalyticsOffer() {
           <a
             href={MAILTO}
             onClick={handlePartnerCta}
-            className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-mono font-bold transition-transform hover:translate-y-[-1px]"
+            className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-sans font-bold transition-transform hover:translate-y-[-1px]"
             style={{ background: "var(--color-accent-strong)", color: "var(--color-paper)" }}
           >
             Try it on my product
             <ArrowRight size={15} />
           </a>
-          <span className="text-[11.5px] font-mono" style={{ color: "var(--color-ink-2)" }}>
+          <span className="text-[13px] font-sans" style={{ color: "var(--color-ink-2)" }}>
             3 spots · 3 weeks · zero cost while validating
           </span>
         </div>
-        <p className="mt-4 text-[11.5px]" style={{ color: "var(--color-ink-2)" }}>
+        <p className="mt-4 text-[13px]" style={{ color: "var(--color-ink-2)" }}>
           Your data stays yours — cookieless tracking, self-hosted, no third-party data.
         </p>
       </section>
@@ -287,14 +287,14 @@ export default function AnalyticsOffer() {
         <div className="flex items-center gap-2">
           <Target size={14} style={{ color: "var(--color-accent)" }} />
           <p
-            className="text-[11px] font-bold uppercase tracking-[0.2em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+            className="text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
           >
             Build it yourself
           </p>
         </div>
         <h3
-          className="text-2xl font-bold uppercase"
+          className="text-2xl font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Want to build it yourself?
@@ -305,7 +305,7 @@ export default function AnalyticsOffer() {
         >
           The complete toolkit — prompt, skill file, and snippets. Works with any AI
           coding agent (Claude, Cursor, Copilot). Paste the full prompt into your
-          agent, or download the skill and drop it into <span style={{ fontFamily: "var(--font-mono)" }}>.claude/skills/</span>.
+          agent, or download the skill and drop it into <span style={{ fontFamily: "var(--font-sans)" }}>.claude/skills/</span>.
         </p>
 
         <div className="grid gap-3 lg:grid-cols-2">
@@ -329,7 +329,7 @@ export default function AnalyticsOffer() {
         <div className="flex flex-wrap items-center gap-4 pt-1">
           <a
             href="/skills/plausible-analytics.zip"
-            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-mono font-semibold transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:translate-y-[-1px]"
+            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-sans font-semibold transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:translate-y-[-1px]"
             style={{
               borderColor: "var(--color-rule)",
               color: "var(--color-ink)",
@@ -339,7 +339,7 @@ export default function AnalyticsOffer() {
             <Download size={15} />
             Download the toolkit (.zip) — README · SKILL.md · snippets
           </a>
-          <span className="text-[11.5px] font-mono" style={{ color: "var(--color-ink-2)" }}>
+          <span className="text-[13px] font-sans" style={{ color: "var(--color-ink-2)" }}>
             Replace YOUR-DOMAIN with your product&apos;s domain.
           </span>
         </div>
@@ -347,8 +347,8 @@ export default function AnalyticsOffer() {
 
       {/* footer line */}
       <p
-        className="pt-2 text-[11.5px] leading-[1.6]"
-        style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+        className="pt-2 text-[13px] leading-[1.6]"
+        style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
       >
         Built on a self-hosted, cookieless stack — no consent banners, no third-party
         data, no dark patterns. <span style={{ color: "var(--color-accent-strong)" }}>Stop reading dashboards. Ask what happened, why it

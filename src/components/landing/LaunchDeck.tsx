@@ -2,369 +2,148 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { rhythmDelays } from "@/lib/motion";
+import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
+import { AVAILABILITY_LINE, PROFILE } from "@/data/profile";
+import ProofSentence from "./ProofSentence";
 import { EXPERIENCE } from "@/data/experience";
 import { projects } from "@/lib/projects";
+
+// Space the panel leaves for the top strip and the labelled dock.
+export const LANDING_TOP = 64;
+export const LANDING_BOTTOM = 132;
 
 const LANDING_PROJECT_IDS = ["cryptoprism-onchain", "pratyaksha", "gyanmarg", "ai-bharatverse", "timesfm-trading-bot", "kari"];
 const LANDING_PROJECTS = LANDING_PROJECT_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 
-const EASE = "cubic-bezier(.16,.84,.44,1)";
-const MONO = "var(--font-mono)";
-const HEAD = "var(--font-headline)";
-const BODY = "var(--font-body)";
-
-// Space the panel leaves for the top strip and the labelled dock.
-export const LANDING_TOP = 72;
-export const LANDING_BOTTOM = 128;
-
-function Corner({ pos }: { pos: "tl" | "tr" | "bl" | "br" }) {
-  const v = pos[0] === "t" ? { top: -5 } : { bottom: -5 };
-  const h = pos[1] === "l" ? { left: -5 } : { right: -5 };
-  const line = "1.5px solid var(--ys-accent)";
-  const borders = {
-    ...(pos[0] === "t" ? { borderTop: line } : { borderBottom: line }),
-    ...(pos[1] === "l" ? { borderLeft: line } : { borderRight: line }),
-  };
-  return <span style={{ position: "absolute", width: 7, height: 7, ...v, ...h, ...borders }} />;
-}
-
-const RULE = (delay: number): CSSProperties => ({
-  height: 1,
-  background: "var(--ys-border)",
-  transformOrigin: "left",
-  animation: `ip-draw .8s ${EASE} ${delay}s both`,
-});
-
-const easeOutExpo = (x: number) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
-
-function CountUp({ proof, delay }: { proof: (typeof PROFILE.proofs)[number]; delay: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const id = setTimeout(() => {
-      const start = performance.now();
-      const step = (now: number) => {
-        const p = Math.min(1, (now - start) / 1000);
-        el.textContent = formatProof(proof, Math.round(easeOutExpo(p) * proof.value));
-        if (p < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    }, delay * 1000);
-    return () => {
-      clearTimeout(id);
-      cancelAnimationFrame(raf);
-    };
-  }, [proof, delay]);
-  // Final value is the server-rendered text, so no-JS and screenshots read correctly.
-  return <span ref={ref}>{formatProof(proof)}</span>;
-}
-
-function SectionRule({ delay, title, action, onAction }: { delay: number; title: string; action: string; onAction: () => void }) {
+function SectionHead({ title, action, onAction }: { title: string; action: string; onAction: () => void }) {
   return (
-    <>
-      <div style={{ ...RULE(delay), marginTop: 22 }} />
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "14px 0 10px" }}>
-        <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ys-text)" }}>{title}</span>
-        <button
-          type="button"
-          onClick={onAction}
-          className="focus-ring"
-          style={{ all: "unset", cursor: "pointer", fontFamily: MONO, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ys-accent-strong)" }}
-        >
-          {action}
-        </button>
-      </div>
-    </>
+    <div className="mt-9 mb-3 flex items-baseline justify-between border-t pt-5" style={{ borderColor: "var(--ys-border)" }}>
+      <h2 className="m-0 text-[19px] font-semibold" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>
+        {title}
+      </h2>
+      <button type="button" onClick={onAction} className="text-button link text-[14px]">
+        {action}
+      </button>
+    </div>
   );
 }
 
 export default function LaunchDeck({ onOpen }: { onOpen: (id: string) => void }) {
-  const R = rhythmDelays(10, 0, 0.9);
-  const [clock, setClock] = useState("");
-
-  useEffect(() => {
-    const fmt = () =>
-      setClock(
-        new Date().toLocaleTimeString("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-          timeZone: "Asia/Kolkata",
-        }) + " IST",
-      );
-    fmt();
-    const id = setInterval(fmt, 30_000);
-    return () => clearInterval(id);
-  }, []);
-
-  const mono = (size: number, spacing: string, color: string): CSSProperties => ({
-    fontFamily: MONO,
-    fontSize: size,
-    letterSpacing: spacing,
-    color,
-    textTransform: "uppercase",
-  });
-
-  const hire = (source: string) => {
-    trackEvent("hire_click", { source });
-    onOpen("contact");
-  };
+  const [atEnd, setAtEnd] = useState(false);
 
   return (
     <section
       className="pointer-events-none absolute left-1/2 z-[2] flex -translate-x-1/2 items-center"
-      style={{ top: LANDING_TOP, bottom: LANDING_BOTTOM, width: "min(880px, calc(100vw - 48px))" }}
+      style={{ top: LANDING_TOP, bottom: LANDING_BOTTOM, width: "min(900px, calc(100vw - 48px))" }}
     >
       <article
         aria-label="Identity panel"
-        className="no-scrollbar pointer-events-auto"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          setAtEnd(el.scrollTop + el.clientHeight >= el.scrollHeight - 8);
+        }}
+        className={`scroll-area scroll-fade pointer-events-auto relative max-h-full w-full overflow-y-auto ${atEnd ? "at-end" : ""}`}
         style={{
-          position: "relative",
-          width: "100%",
-          maxHeight: "100%",
-          overflowY: "auto",
           background: "var(--ys-surface)",
           border: "1px solid var(--ys-border)",
-          borderRadius: 5,
-          padding: "26px 34px 24px",
+          borderRadius: 6,
+          padding: "30px 36px 34px",
           boxShadow: "0 28px 64px -30px rgba(42,23,15,0.6)",
-          fontFamily: BODY,
+          fontFamily: "var(--font-body)",
         }}
       >
-        {/* tagline strip */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 16,
-            flexWrap: "wrap",
-            animation: `ip-fade .6s ease ${R[0]}s both`,
-          }}
-        >
-          <span style={{ ...mono(11, "0.15em", "var(--ys-text)"), fontWeight: 600 }}>{PROFILE.tagline}</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 9, ...mono(10, "0.12em", "var(--ys-text-soft)") }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ys-highlight)" }}>
-              <span
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: "50%",
-                  background: "var(--ys-highlight)",
-                  animation: "ip-pulse 2.4s ease-in-out infinite",
-                }}
-              />
-              {AVAILABILITY_LINE}
-            </span>
-            <span suppressHydrationWarning>{clock}</span>
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="m-0 text-[15px] font-medium" style={{ color: "var(--ys-text)" }}>
+            {PROFILE.tagline}
+          </p>
+          <p className="m-0 flex items-center gap-2 text-[14px] font-medium" style={{ color: "var(--ys-highlight)" }}>
+            <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: "var(--ys-highlight)" }} />
+            {AVAILABILITY_LINE}
+          </p>
         </div>
-        <div style={{ ...RULE(R[1]), marginTop: 12 }} />
 
-        {/* hero */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 168px", gap: 28, padding: "18px 0 16px" }}>
+        <div className="mt-6 grid items-start gap-8" style={{ gridTemplateColumns: "1fr 160px" }}>
           <div>
             <h1
-              style={{
-                margin: 0,
-                fontFamily: HEAD,
-                fontWeight: 700,
-                fontSize: 54,
-                lineHeight: 0.92,
-                letterSpacing: "-0.025em",
-                color: "var(--ys-text)",
-              }}
+              className="m-0"
+              style={{ fontFamily: "var(--font-headline)", fontWeight: 600, fontSize: 52, lineHeight: 1.02, letterSpacing: "-0.03em", color: "var(--ys-text)" }}
             >
               <span style={{ display: "block", overflow: "hidden" }}>
-                <span style={{ display: "block", animation: `ip-line .9s ${EASE} ${R[2]}s both` }}>YOGESH SAHU</span>
+                <span style={{ display: "block", animation: "ip-line .8s cubic-bezier(.16,.84,.44,1) both" }}>Yogesh Sahu</span>
               </span>
             </h1>
-            <p
-              style={{
-                margin: "14px 0 0",
-                fontSize: 16,
-                lineHeight: 1.55,
-                color: "var(--ys-text)",
-                maxWidth: "58ch",
-                animation: `ip-rise .8s ${EASE} ${R[3]}s both`,
-              }}
-            >
+            <p className="mt-4 mb-0 text-[17px] leading-[1.6]" style={{ color: "var(--ys-text)", maxWidth: "60ch" }}>
               {PROFILE.opener}
             </p>
-            <p style={{ margin: "12px 0 0", animation: `ip-rise .8s ${EASE} ${R[3]}s both`, ...mono(10.5, "0.14em", "var(--ys-text-soft)") }}>
-              {PROFILE.credibility.map((c, i) => (
-                <span key={c}>
-                  {i > 0 && <span style={{ color: "#c9ad97" }}> · </span>}
-                  <span style={{ color: "var(--ys-accent-strong)" }}>{c}</span>
-                </span>
-              ))}
+            <p className="mt-3 mb-0 text-[15.5px] leading-[1.6]" style={{ color: "var(--ys-text-soft)", maxWidth: "62ch" }}>
+              <ProofSentence /> Previously at {PROFILE.credibility.slice(1).join(" and ")}.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => onOpen("about")}
-            className="focus-ring"
             aria-label="Open About"
-            style={{
-              position: "relative",
-              width: 168,
-              height: 168,
-              padding: 0,
-              border: "1px solid #c5c0b8",
-              background: "#e9e7e3",
-              cursor: "pointer",
-              animation: `ip-rise .9s ${EASE} ${R[2]}s both`,
-            }}
+            className="relative h-[160px] w-[160px] overflow-hidden rounded-[4px] p-0"
+            style={{ border: "1px solid var(--ys-border)", background: "var(--ys-surface-muted)", cursor: "pointer" }}
           >
-            <Image
-              src="/images/profile.jpg"
-              alt="Yogesh Sahu"
-              fill
-              sizes="168px"
-              style={{ objectFit: "cover", filter: "grayscale(1) contrast(1.02)" }}
-              priority
-            />
-            <Corner pos="tl" />
-            <Corner pos="tr" />
-            <Corner pos="bl" />
-            <Corner pos="br" />
+            <Image src="/images/profile.jpg" alt="Yogesh Sahu" fill sizes="160px" priority style={{ objectFit: "cover", filter: "grayscale(1) contrast(1.02)" }} />
           </button>
         </div>
 
-        {/* proofs */}
-        <div style={RULE(R[4])} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)" }}>
-          {PROFILE.proofs.map((p, i) => (
-            <div
-              key={p.label}
-              style={{
-                padding: i === 0 ? "16px 0" : "16px 0 16px 22px",
-                borderLeft: i === 0 ? undefined : "1px solid var(--ys-border)",
-                animation: `ip-rise .6s ${EASE} ${R[5 + i]}s both`,
-              }}
-            >
-              <div style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 36, lineHeight: 1, color: "var(--ys-accent)", letterSpacing: "-0.02em" }}>
-                <CountUp proof={p} delay={R[5 + i]} />
-              </div>
-              <div style={{ marginTop: 6, ...mono(10, "0.12em", "var(--ys-text-soft)") }}>{p.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* actions */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "stretch",
-            gap: 10,
-            flexWrap: "wrap",
-            marginTop: 6,
-            animation: `ip-rise .7s ${EASE} ${R[8]}s both`,
-          }}
-        >
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() => hire("identity_panel")}
-            className="focus-ring"
-            style={{
-              flex: "1 1 220px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              background: "var(--ys-highlight)",
-              color: "var(--ys-surface)",
-              border: "none",
-              borderRadius: 3,
-              padding: "15px 22px",
-              cursor: "pointer",
-              ...mono(13, "0.14em", "var(--ys-surface)"),
-              fontWeight: 600,
+            className="btn btn-primary"
+            onClick={() => {
+              trackEvent("hire_click", { source: "identity_panel" });
+              onOpen("contact");
             }}
           >
-            Hire me <span aria-hidden style={{ fontSize: 18 }}>→</span>
+            Hire me
           </button>
-          <Link
-            href="/work#ai-training-evaluation"
-            onClick={() => trackEvent("nav_click", { source: "identity_panel" })}
-            className="focus-ring"
-            style={{
-              flex: "1 1 180px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "1px solid var(--ys-text)",
-              borderRadius: 3,
-              padding: "15px 18px",
-              textDecoration: "none",
-              ...mono(12, "0.14em", "var(--ys-text)"),
-              fontWeight: 600,
-            }}
-          >
-            See the work
+          <Link href="/work/tasks" className="btn btn-secondary" onClick={() => trackEvent("nav_click", { source: "identity_panel", to: "tasks" })}>
+            See ten delivered tasks
           </Link>
-          <a
-            href={PROFILE.links.resume}
-            target="_blank"
-            rel="noopener"
-            onClick={() => trackEvent("cv_download", { source: "identity_panel" })}
-            className="focus-ring"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "15px 8px",
-              textDecoration: "underline",
-              textUnderlineOffset: 4,
-              ...mono(11, "0.12em", "var(--ys-accent-strong)"),
-            }}
-          >
-            Resume (PDF) ↓
+          <a href={PROFILE.links.resume} target="_blank" rel="noopener" className="link ml-2 text-[15px]" onClick={() => trackEvent("cv_download", { source: "identity_panel" })}>
+            Download resume (PDF)
           </a>
         </div>
 
-        {/* experience — compact, newest first */}
-        <SectionRule delay={R[9]} title="Experience" action="Full timeline →" onAction={() => onOpen("experience")} />
-        <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+        <SectionHead title="Experience" action="Full timeline" onAction={() => onOpen("experience")} />
+        <ol className="m-0 list-none p-0">
           {EXPERIENCE.filter((e) => !e.company.includes("Business School")).map((e) => (
-            <li
-              key={e.company + e.period}
-              style={{ display: "grid", gridTemplateColumns: "150px 1fr", gap: 16, padding: "9px 0", borderTop: "1px solid var(--ys-surface-muted)" }}
-            >
-              <span style={mono(10, "0.08em", "var(--ys-text-soft)")}>{e.period}</span>
-              <span style={{ fontSize: 14, color: "var(--ys-text)" }}>
-                <b style={{ fontFamily: HEAD, fontWeight: 600 }}>{e.role}</b>
-                <span style={{ color: "var(--ys-text-soft)" }}> · {e.company}</span>
+            <li key={e.company + e.period} className="grid gap-4 py-2.5" style={{ gridTemplateColumns: "160px 1fr", borderTop: "1px solid var(--ys-surface-muted)" }}>
+              <span className="t-meta pt-0.5">{e.period.replace(" - ", " to ")}</span>
+              <span className="text-[15px]" style={{ color: "var(--ys-text)" }}>
+                <span className="font-semibold">{e.role}</span>
+                <span style={{ color: "var(--ys-text-soft)" }}> at {e.company}</span>
               </span>
             </li>
           ))}
         </ol>
 
-        {/* projects — product work, with links */}
-        <SectionRule delay={R[9]} title="Projects" action="All projects →" onAction={() => onOpen("projects")} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 14 }}>
+        <SectionHead title="Projects" action="All projects" onAction={() => onOpen("projects")} />
+        <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
           {LANDING_PROJECTS.map((p) => (
-            <Link key={p.id} href={`/projects/${p.id}`} className="ip-lift focus-ring" style={{ textDecoration: "none", display: "block" }}>
-              <span style={{ position: "relative", display: "block", aspectRatio: "16 / 9", background: "var(--ys-surface-muted)", border: "1px solid var(--ys-border)", overflow: "hidden" }}>
-                {p.image && <Image src={p.image} alt="" fill sizes="260px" style={{ objectFit: "cover" }} />}
+            <Link key={p.id} href={`/projects/${p.id}`} className="group block no-underline">
+              <span className="relative block overflow-hidden rounded-[3px]" style={{ aspectRatio: "16 / 9", background: "var(--ys-surface-muted)", border: "1px solid var(--ys-border)" }}>
+                {p.image && <Image src={p.image} alt="" fill sizes="270px" style={{ objectFit: "cover" }} />}
               </span>
-              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginTop: 8 }}>
-                <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, color: "var(--ys-text)" }}>{p.name}</span>
-                <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 13, color: "var(--ys-accent)", whiteSpace: "nowrap" }}>{p.stat}</span>
+              <span className="mt-2 block text-[15px] font-semibold group-hover:underline" style={{ color: "var(--ys-text)" }}>
+                {p.name}
               </span>
-              <span style={{ display: "block", ...mono(9, "0.08em", "var(--ys-text-soft)"), marginTop: 2 }}>{p.statLabel}</span>
+              <span className="t-label block">
+                <span className="t-figure" style={{ color: "var(--ys-accent-strong)", fontSize: 13 }}>{p.stat}</span> {p.statLabel}
+              </span>
             </Link>
           ))}
         </div>
-        <p style={{ margin: "18px 0 0", ...mono(10, "0.12em", "var(--ys-text-soft)") }}>
-          <Link href="/work/tasks" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>10 delivered LLM-training tasks →</Link>
-          <span style={{ color: "#c9ad97" }}> · </span>
-          <Link href="/log" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>Log →</Link>
+
+        <p className="mt-7 mb-0 flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+          <Link href="/work" className="link">All case studies</Link>
+          <Link href="/log" className="link">Log</Link>
         </p>
       </article>
     </section>

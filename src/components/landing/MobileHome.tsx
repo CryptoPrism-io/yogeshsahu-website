@@ -13,71 +13,19 @@ import { EXPERIENCE } from "@/data/experience";
 import MobileNav from "@/components/layout/MobileNav";
 import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
-import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
+import { AVAILABILITY_LINE, PROFILE } from "@/data/profile";
 import WorkWithMePanel from "@/components/windows/WorkWithMe";
+import ProofSentence from "./ProofSentence";
 
-const MONO = "var(--font-mono)";
 const HEAD = "var(--font-headline)";
 const BODY = "var(--font-body)";
-const SERIF = "var(--font-serif-display)";
-const EASE = "cubic-bezier(.16,.84,.44,1)";
 
-/* ── count-up for the three proofs; server text is the final value ──── */
-const easeOutExpo = (x: number) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
-
-function ProofNumber({ proof, delay }: { proof: (typeof PROFILE.proofs)[number]; delay: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const id = setTimeout(() => {
-      const start = performance.now();
-      const step = (now: number) => {
-        const p = Math.min(1, (now - start) / 1000);
-        el.textContent = formatProof(proof, Math.round(easeOutExpo(p) * proof.value));
-        if (p < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    }, delay);
-    return () => {
-      clearTimeout(id);
-      cancelAnimationFrame(raf);
-    };
-  }, [proof, delay]);
-  return <span ref={ref}>{formatProof(proof)}</span>;
-}
-
-/* ── live IST clock, ported from the desktop deck ────────────────────── */
-function useClock() {
-  const [clock, setClock] = useState("");
-  useEffect(() => {
-    const fmt = () => {
-      try {
-        const t = new Date().toLocaleTimeString("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-          timeZone: "Asia/Kolkata",
-        });
-        setClock(`${t} IST`);
-      } catch {
-        /* noop */
-      }
-    };
-    fmt();
-    const id = setInterval(fmt, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return clock;
-}
-
-const mono = (size: number, spacing: string, color: string): CSSProperties => ({
-  fontFamily: MONO,
-  fontSize: size,
-  letterSpacing: spacing,
+const mono = (size: number, _spacing: string, color: string): CSSProperties => ({
+  // Labels: body face, sentence case, no tracking, 13px floor (the size arg is kept for call sites).
+  fontSize: Math.max(size + 3, 13),
+  fontFamily: "var(--font-body)",
+  fontWeight: 500,
   color,
-  textTransform: "uppercase",
 });
 
 function scrollToId(id: string) {
@@ -90,7 +38,7 @@ function Opener() {
     <div
       className="px-[22px] py-6"
       style={{
-        background: "var(--ys-bg-deep)",
+        background: "#8f3e22",
         borderTop: "1px solid rgba(42,23,15,.2)",
         borderBottom: "1px solid rgba(42,23,15,.2)",
         animation: `ip-fade .8s ease .36s both`,
@@ -139,7 +87,7 @@ function SelectedWork() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-baseline gap-2.5">
-                <span style={mono(10, "0.1em", "#c9ad97")}>{String(idx + 1).padStart(2, "0")}</span>
+                <span style={mono(10, "0.1em", "var(--ys-text-soft)")}>{String(idx + 1).padStart(2, "0")}</span>
                 <h3
                   className="text-[17px] font-bold leading-[1.15]"
                   style={{ fontFamily: HEAD, color: "var(--ys-text)", letterSpacing: "-0.01em" }}
@@ -171,7 +119,7 @@ function SelectedWork() {
         style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-accent-strong)", color: "var(--ys-surface)" }}
       >
         <span style={mono(12, "0.14em", "var(--ys-surface)")}>See 10 delivered tasks</span>
-        <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
+        <span style={{ fontFamily: HEAD, fontSize: 18 }}></span>
       </Link>
 
       {/* writing + resources cross-links */}
@@ -188,7 +136,7 @@ function SelectedWork() {
             <span className="text-[15px] font-bold" style={{ fontFamily: HEAD, color: "var(--ys-text)", letterSpacing: "-0.01em" }}>
               Log
             </span>
-            <span style={mono(9.5, "0.1em", "var(--ys-accent)")}>15 posts →</span>
+            <span style={mono(9.5, "0.1em", "var(--ys-accent)")}>15 posts</span>
           </div>
           <p className="mt-1 text-[12.5px]" style={{ fontFamily: BODY, lineHeight: 1.5, color: "var(--ys-text-soft)" }}>
             Architecture notes and weekly reflections, tagged and in one thread.
@@ -203,7 +151,7 @@ function SelectedWork() {
             <span className="text-[15px] font-bold" style={{ fontFamily: HEAD, color: "var(--ys-text)", letterSpacing: "-0.01em" }}>
               Resources
             </span>
-            <span style={mono(9.5, "0.1em", "var(--ys-accent)")}>Hub →</span>
+            <span style={mono(9.5, "0.1em", "var(--ys-accent)")}>Hub</span>
           </div>
           <p className="mt-1 text-[12.5px]" style={{ fontFamily: BODY, lineHeight: 1.5, color: "var(--ys-text-soft)" }}>
             Founder + builder playbooks, investors, toolkit.
@@ -241,7 +189,7 @@ function ProjectsSection() {
           style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
         >
           <span style={mono(12, "0.14em", "var(--ys-surface)")}>See all case studies</span>
-          <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
+          <span style={{ fontFamily: HEAD, fontSize: 18 }}></span>
         </Link>
       </section>
     </Reveal>
@@ -271,7 +219,7 @@ const MANDATES: { label: string; body: string; color: string }[] = [
   {
     label: "AI Integration",
     body: "Move from level-zero experimentation to product and enterprise rollout without overbuilding the stack.",
-    color: "var(--ys-accent)",
+    color: "var(--ys-accent-strong)",
   },
   {
     label: "Architecture Clarity",
@@ -293,7 +241,7 @@ function DiagnosticSection() {
       <div className="px-[22px]">
         <h3
           className="text-[1.7rem] font-black leading-[1.08]"
-          style={{ fontFamily: SERIF, color: "var(--ys-text)" }}
+          style={{ fontFamily: HEAD, color: "var(--ys-text)" }}
         >
           Solutions architecture for teams moving faster than their systems.
         </h3>
@@ -354,7 +302,7 @@ function DiagnosticSection() {
         style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
       >
         <span style={mono(12, "0.14em", "var(--ys-surface)")}>Ask about a diagnostic</span>
-        <span style={{ fontSize: 16 }}>→</span>
+        <span style={{ fontSize: 16 }}></span>
       </a>
     </section>
     </Reveal>
@@ -432,7 +380,6 @@ function hireNow(source: string) {
 }
 
 export default function MobileHome() {
-  const clock = useClock();
   const { ctaRef, show } = useShowSticky();
 
   // Deep link from the resume / profiles: /#hire lands on the hire section.
@@ -441,16 +388,9 @@ export default function MobileHome() {
   }, []);
 
   return (
-    <div className="fixed inset-0 overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
+    <main className="fixed inset-0 overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
       {/* ============ HERO ============ */}
-      <header className="relative overflow-hidden" style={{ background: "var(--ys-bg)" }}>
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(120% 50% at 92% 0%,rgba(255,242,228,.12),transparent 55%),radial-gradient(120% 45% at 0% 100%,rgba(168,79,45,.5),transparent 55%)",
-          }}
-        />
+      <header className="relative overflow-hidden" style={{ background: "var(--ys-bg-deep)" }}>
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05] mix-blend-multiply"
           aria-hidden
@@ -461,126 +401,40 @@ export default function MobileHome() {
           <rect width="100%" height="100%" filter="url(#m-grain)" />
         </svg>
 
-        <div className="relative z-[2] mx-auto max-w-[480px]">
-          {/* slim top bar */}
-          <div
-            className="flex h-[52px] items-center px-[8px]"
-            style={{ borderBottom: "1px solid rgba(42,23,15,.16)", animation: `ip-fade .6s ease both` }}
-          >
+        <div className="on-dark relative z-[2] mx-auto max-w-[480px]">
+          <div className="flex h-14 items-center px-2" style={{ borderBottom: "1px solid rgba(42,23,15,.2)" }}>
             <MobileNav light />
-            <span
-              style={{
-                flex: 1,
-                textAlign: "center",
-                fontFamily: HEAD,
-                fontWeight: 700,
-                fontSize: 16,
-                letterSpacing: "-0.02em",
-                color: "#fff8f1",
-              }}
-            >
+            <span className="flex-1 text-center text-[17px] font-semibold" style={{ fontFamily: HEAD, color: "var(--ys-surface)" }}>
               YS.
             </span>
-            <span
-              className="flex items-center gap-[7px] pr-[14px]"
-              style={mono(10, "0.14em", "rgba(255,248,241,.74)")}
-            >
-              <span
-                className="inline-block h-[6px] w-[6px] rounded-full"
-                style={{ background: "var(--ys-highlight)", animation: "ip-pulse 2.4s ease-in-out infinite" }}
-              />
-              <span suppressHydrationWarning>{clock || "—"}</span>
-            </span>
+            <span className="w-11" aria-hidden />
           </div>
 
-          {/* hero block */}
-          <div className="px-[22px] pb-[30px] pt-[26px]">
-            <div className="flex items-start justify-between gap-4">
-              <div style={{ animation: `ip-rise .8s ${EASE} .05s both` }}>
-                <p style={{ ...mono(10.5, "0.18em", "#fff8f1"), lineHeight: 1.75, fontWeight: 600 }}>
-                  Forward Deployed
-                  <br />
-                  Engineer
-                  <br />
-                  <span style={{ color: "rgba(255,248,241,.78)", fontWeight: 400 }}>LLM Training &amp;
-                  <br />
-                  Evaluation Lead</span>
-                </p>
-                <div className="mt-3 h-px w-[52px]" style={{ background: "rgba(255,248,241,.42)" }} />
+          <div className="px-[22px] pb-7 pt-7">
+            <div className="flex items-center gap-4">
+              <div className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-full" style={{ border: "1px solid rgba(255,248,241,.6)" }}>
+                <Image src="/images/profile.jpg" alt="Yogesh Sahu" width={84} height={84} className="h-full w-full object-cover" priority />
               </div>
-
-              {/* headshot + teal registration arc */}
-              <div className="relative h-[116px] w-[116px] shrink-0" style={{ animation: `ip-rise .9s ${EASE} .1s both` }}>
-                <span
-                  className="pointer-events-none absolute rounded-full"
-                  style={{
-                    inset: -7,
-                    border: "2px solid transparent",
-                    borderTopColor: "var(--ys-highlight)",
-                    borderRightColor: "var(--ys-highlight)",
-                  }}
-                />
-                <div
-                  className="relative h-[116px] w-[116px] overflow-hidden rounded-full"
-                  style={{ border: "1px solid rgba(255,248,241,.5)" }}
-                >
-                  <Image
-                    src="/images/profile.jpg"
-                    alt="Yogesh Sahu"
-                    width={116}
-                    height={116}
-                    className="h-full w-full object-cover"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* name lockup */}
-            <h1 className="mt-6">
-              <span
-                className="block font-bold"
+              <h1
+                className="m-0"
                 style={{
-                  fontFamily: SERIF,
-                  fontWeight: 700,
-                  fontSize: "clamp(62px,19vw,104px)",
-                  lineHeight: 0.82,
-                  letterSpacing: "-0.01em",
-                  color: "#fff8f1",
-                  textShadow: "3px 4px 0 rgba(42,23,15,.22)",
-                  animation: `ip-line .9s ${EASE} .12s both`,
+                  fontFamily: HEAD,
+                  fontWeight: 600,
+                  fontSize: "clamp(38px, 11vw, 52px)",
+                  lineHeight: 1.02,
+                  letterSpacing: "-0.03em",
+                  color: "var(--ys-surface)",
                 }}
               >
-                Yogesh
-              </span>
-              <span className="-mt-px flex justify-end">
-                <span
-                  className="uppercase"
-                  style={{
-                    fontFamily: HEAD,
-                    fontWeight: 700,
-                    fontSize: "clamp(42px,12.5vw,72px)",
-                    lineHeight: 0.9,
-                    letterSpacing: "-0.02em",
-                    color: "#fff8f1",
-                    textShadow: "2px 3px 0 rgba(42,23,15,.18)",
-                    animation: `ip-line .9s ${EASE} .2s both`,
-                  }}
-                >
-                  Sahu
-                </span>
-              </span>
-            </h1>
-            <p
-              className="mt-5"
-              style={{ ...mono(10.5, "0.14em", "rgba(255,248,241,.84)"), animation: `ip-fade .8s ease .3s both` }}
-            >
-              {PROFILE.credibility.map((c, i) => (
-                <span key={c}>
-                  {i > 0 && " · "}
-                  <span style={{ color: "#ffd9c2" }}>{c}</span>
-                </span>
-              ))}
+                Yogesh Sahu
+              </h1>
+            </div>
+            <p className="mt-5 mb-0 text-[16px] font-medium leading-snug" style={{ color: "var(--ys-surface)" }}>
+              {PROFILE.tagline}
+            </p>
+            <p className="mt-2 mb-0 flex items-center gap-2 text-[14px]" style={{ color: "var(--ys-surface)" }}>
+              <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: "#7fe0d4" }} />
+              {AVAILABILITY_LINE}
             </p>
           </div>
 
@@ -590,36 +444,18 @@ export default function MobileHome() {
 
       {/* ============ METRICS + CTA + NAV ============ */}
       <div className="mx-auto max-w-[480px]" style={{ background: "var(--ys-surface)" }}>
-        <div className="grid grid-cols-3" style={{ gap: 1, background: "var(--ys-surface-muted)" }}>
-          {PROFILE.proofs.map((p, i) => (
-            <div key={p.label} className="px-3 py-5" style={{ background: "var(--ys-surface)" }}>
-              <div
-                style={{
-                  fontFamily: HEAD,
-                  fontWeight: 700,
-                  fontSize: "clamp(20px,6.2vw,28px)",
-                  color: "var(--ys-accent)",
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                <ProofNumber proof={p} delay={350 + i * 80} />
-              </div>
-              <div className="mt-2" style={mono(8.5, "0.06em", "var(--ys-text-soft)")}>
-                {p.label}
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="m-0 px-[22px] py-5 text-[16px] leading-[1.6]" style={{ color: "var(--ys-text-soft)", background: "var(--ys-surface)" }}>
+          <ProofSentence figureSize={18} />
+        </p>
 
         <button
           ref={ctaRef}
           onClick={() => hireNow("mobile_home")}
           className="focus-ring flex w-full items-center justify-between px-[22px] py-[19px]"
-          style={{ background: "var(--ys-highlight)", color: "#fff8f1", border: "none" }}
+          style={{ background: "var(--ys-accent-strong)", color: "#fff8f1", border: "none" }}
         >
           <span style={mono(13, "0.16em", "#fff8f1")}>Hire me</span>
-          <span style={{ fontSize: 16 }}>→</span>
+          <span style={{ fontSize: 16 }}></span>
         </button>
 
         <NavStrip />
@@ -644,7 +480,7 @@ export default function MobileHome() {
         >
           © 2026 YOGESH SAHU
           <br />
-          {AVAILABILITY_LINE.toUpperCase()}
+          {AVAILABILITY_LINE}
         </div>
       </footer>
 
@@ -654,16 +490,16 @@ export default function MobileHome() {
           className="focus-ring fixed inset-x-3 z-50 flex items-center justify-between rounded-[4px] px-5 py-4"
           style={{
             bottom: "max(12px, env(safe-area-inset-bottom))",
-            background: "var(--ys-highlight)",
+            background: "var(--ys-accent-strong)",
             color: "#fff8f1",
             border: "none",
             boxShadow: "0 12px 30px -10px rgba(42,23,15,.55)",
           }}
         >
           <span style={mono(13, "0.16em", "#fff8f1")}>Hire me</span>
-          <span style={{ fontSize: 16 }}>→</span>
+          <span style={{ fontSize: 16 }}></span>
         </button>
       )}
-    </div>
+    </main>
   );
 }

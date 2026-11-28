@@ -76,7 +76,7 @@ export default function PlaybookCard({
           <div className="flex-1">
             <div className="mb-3 flex items-center gap-2">
               <span
-                className="rounded px-2 py-0.5 text-[11px] font-mono uppercase tracking-[0.1em]"
+                className="rounded px-2 py-0.5 text-[13px] font-sans"
                 style={{
                   background: accent.bg,
                   color: accent.text,
@@ -86,7 +86,7 @@ export default function PlaybookCard({
                 {categoryLabel[playbook.category]}
               </span>
               <span
-                className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-[0.1em]"
+                className="flex items-center gap-1 text-[13px] font-sans"
                 style={{ color: "var(--color-ink-2)" }}
               >
                 <Clock size={10} />

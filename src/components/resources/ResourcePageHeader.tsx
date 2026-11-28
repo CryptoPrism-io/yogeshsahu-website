@@ -17,13 +17,13 @@ export default function ResourcePageHeader({
   return (
     <header className="space-y-4">
       <p
-        className="text-[11px] font-bold uppercase tracking-[0.2em]"
-        style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+        className="text-[13px] font-bold"
+        style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
       >
         {eyebrow}
       </p>
       <h1
-        className="font-bold uppercase"
+        className="font-bold"
         style={{
           fontFamily: "var(--font-headline)",
           color: "var(--color-ink)",
@@ -42,7 +42,7 @@ export default function ResourcePageHeader({
       </p>
       <Link
         href="/resources"
-        className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] transition-colors"
+        className="inline-flex items-center gap-1.5 text-[13px] font-sans font-semibold transition-colors"
         style={{ color: "var(--color-ink-2)" }}
       >
         <ArrowLeft size={12} />

@@ -2,7 +2,7 @@
 
 import { motion, useDragControls } from "framer-motion";
 import { Copy, Minus, Square, X } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type { WindowState } from "@/hooks/useWindowManager";
 import { MOTION_DURATION, MOTION_EASE_STANDARD, MOTION_EASE_QUICK } from "@/lib/motion";
 
@@ -31,6 +31,14 @@ export default function Window({
 }: WindowProps) {
   const dragControls = useDragControls();
   const [isCompactScreen, setIsCompactScreen] = useState(false);
+  const titleId = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const isVisible = state.isOpen && !state.isMinimized;
+
+  // Move keyboard focus into the window when it opens, so screen readers announce it.
+  useEffect(() => {
+    if (isVisible) titleRef.current?.focus({ preventScroll: true });
+  }, [isVisible]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");
@@ -49,6 +57,8 @@ export default function Window({
 
   return (
     <motion.div
+      role="dialog"
+      aria-labelledby={titleId}
       className="window-shadow absolute flex flex-col border"
       style={{
         width: isCompactWindow ? "calc(100% - 16px)" : state.isMaximized ? "100%" : `${state.size.width}px`,
@@ -101,12 +111,15 @@ export default function Window({
       >
         <div className="flex items-center gap-2.5">
           {titleIcon && <span style={{ color: "var(--ys-text-soft)" }}>{titleIcon}</span>}
-          <span
-            className="text-[12px] font-semibold tracking-wide"
+          <h2
+            id={titleId}
+            ref={titleRef}
+            tabIndex={-1}
+            className="m-0 text-[14px] font-semibold"
             style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
           >
             {state.title}
-          </span>
+          </h2>
         </div>
 
         <div className="-mr-4 flex h-full items-center">
@@ -141,7 +154,7 @@ export default function Window({
               e.stopPropagation();
               onClose();
             }}
-            className="focus-ring flex h-full items-center justify-center rounded-tr-xl px-3.5 transition-colors hover:bg-[var(--ys-accent)] hover:text-[var(--ys-surface)] focus-visible:bg-[var(--ys-accent)] focus-visible:text-[var(--ys-surface)]"
+            className="focus-ring flex h-full items-center justify-center rounded-tr-xl px-3.5 transition-colors hover:bg-[var(--ys-accent-strong)] hover:text-[var(--ys-surface)] focus-visible:bg-[var(--ys-accent-strong)] focus-visible:text-[var(--ys-surface)]"
             style={{ color: "var(--ys-text-soft)" }}
             title="Close"
             aria-label={`Close ${state.title}`}

@@ -170,7 +170,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-md border px-3 py-1 text-[11px] font-mono tracking-wider uppercase font-bold"
+            <div className="inline-flex items-center gap-2 rounded-md border px-3 py-1 text-[13px] font-sans font-bold"
                  style={{ borderColor: "rgba(207, 79, 39, 0.3)", color: "var(--ys-accent-strong)", background: "rgba(207, 79, 39, 0.08)" }}>
               <Sparkles size={12} /> Global Investor & Angel Pool ({investorsData.length.toLocaleString()}+ Active Contacts)
             </div>
@@ -185,7 +185,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <button
               onClick={() => { trackEvent("investor_export", { format: "csv", count: filteredData.length }); downloadCSV(filteredData, `investors-${selectedTypes[0]?.toLowerCase().replace(/[^a-z]/g, '') || 'all'}.csv`); }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-mono font-semibold transition-all hover:scale-[1.02] shadow-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-sans font-semibold transition-[transform,opacity,box-shadow,border-color,background-color,color] hover:scale-[1.02] shadow-sm"
               style={{ background: "var(--ys-accent)", color: "#ffffff" }}
               id="export-csv-btn"
             >
@@ -193,7 +193,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
             </button>
             <button
               onClick={() => { trackEvent("investor_export", { format: "excel", count: filteredData.length }); downloadExcel(filteredData, `investors-${selectedTypes[0]?.toLowerCase().replace(/[^a-z]/g, '') || 'all'}.xls`); }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-xs font-mono font-semibold transition-all hover:bg-[var(--ys-surface-strong)]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-xs font-sans font-semibold transition-[transform,opacity,box-shadow,border-color,background-color,color] hover:bg-[var(--ys-surface-strong)]"
               style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}
               id="export-excel-btn"
             >
@@ -214,7 +214,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
         </div>
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-bold hover:underline shrink-0"
+          className="inline-flex items-center gap-1.5 text-xs font-sans font-bold hover:underline shrink-0"
           style={{ color: "var(--ys-highlight)" }}
         >
           View Case Studies & Deliverables <ArrowRight size={14} />
@@ -249,7 +249,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
           <div className="flex items-center gap-2">
             <button
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-mono transition-colors hover:bg-[var(--ys-surface-muted)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-sans transition-colors hover:bg-[var(--ys-surface-muted)]"
               style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text-soft)" }}
               title="Share Database URL"
             >
@@ -281,10 +281,10 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
           <div className="flex flex-wrap items-center gap-2" style={{ animation: "ip-rise 0.4s ease-out both" }}>
             <Filter size={13} style={{ color: "var(--ys-text-soft)" }} className="shrink-0" />
             {/* Type */}
-            <span className="text-[11px] font-mono uppercase tracking-wider shrink-0" style={{ color: "var(--ys-text-soft)" }}>Type:</span>
+            <span className="text-[13px] font-sans shrink-0" style={{ color: "var(--ys-text-soft)" }}>Type:</span>
             <button
               onClick={() => { setSelectedTypes([]); setCurrentPage(1); }}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+              className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                 selectedTypes.length === 0
                   ? "bg-[var(--ys-accent)] text-white font-bold"
                   : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -296,7 +296,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
               <button
                 key={t}
                 onClick={() => { setSelectedTypes(prev => prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]); setCurrentPage(1); }}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+                className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                   selectedTypes.includes(t)
                     ? "bg-[var(--ys-accent)] text-white font-bold"
                     : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -309,10 +309,10 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
 
           <div className="flex flex-wrap items-center gap-2" style={{ animation: "ip-rise 0.4s ease-out both", animationDelay: "50ms" }}>
             {/* Sector */}
-            <span className="text-[11px] font-mono uppercase tracking-wider shrink-0" style={{ color: "var(--ys-text-soft)" }}>Sector:</span>
+            <span className="text-[13px] font-sans shrink-0" style={{ color: "var(--ys-text-soft)" }}>Sector:</span>
             <button
               onClick={() => { setSelectedSectors([]); setCurrentPage(1); }}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+              className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                 selectedSectors.length === 0
                   ? "bg-[var(--ys-highlight)] text-white font-bold"
                   : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -324,7 +324,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
               <button
                 key={s}
                 onClick={() => { setSelectedSectors(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]); setCurrentPage(1); }}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+                className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                   selectedSectors.includes(s)
                     ? "bg-[var(--ys-highlight)] text-white font-bold"
                     : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -337,10 +337,10 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
 
           <div className="flex flex-wrap items-center gap-2" style={{ animation: "ip-rise 0.4s ease-out both", animationDelay: "100ms" }}>
             {/* Region */}
-            <span className="text-[11px] font-mono uppercase tracking-wider shrink-0" style={{ color: "var(--ys-text-soft)" }}>Region:</span>
+            <span className="text-[13px] font-sans shrink-0" style={{ color: "var(--ys-text-soft)" }}>Region:</span>
             <button
               onClick={() => { setSelectedRegions([]); setCurrentPage(1); }}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+              className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                 selectedRegions.length === 0
                   ? "bg-[var(--ys-accent)] text-white font-bold"
                   : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -352,7 +352,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
               <button
                 key={r}
                 onClick={() => { setSelectedRegions(prev => prev.includes(r) ? prev.filter(x => x !== r) : [...prev, r]); setCurrentPage(1); }}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+                className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                   selectedRegions.includes(r)
                     ? "bg-[var(--ys-accent)] text-white font-bold"
                     : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -365,10 +365,10 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
 
           <div className="flex flex-wrap items-center gap-2" style={{ animation: "ip-rise 0.4s ease-out both", animationDelay: "150ms" }}>
             {/* Cheque Size */}
-            <span className="text-[11px] font-mono uppercase tracking-wider shrink-0" style={{ color: "var(--ys-text-soft)" }}>Cheque:</span>
+            <span className="text-[13px] font-sans shrink-0" style={{ color: "var(--ys-text-soft)" }}>Cheque:</span>
             <button
               onClick={() => { setSelectedCheques([]); setCurrentPage(1); }}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+              className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                 selectedCheques.length === 0
                   ? "bg-[var(--ys-highlight)] text-white font-bold"
                   : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -380,7 +380,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
               <button
                 key={c}
                 onClick={() => { setSelectedCheques(prev => prev.includes(c) ? prev.filter(x => x !== c) : [...prev, c]); setCurrentPage(1); }}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors shrink-0 ${
+                className={`rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors shrink-0 ${
                   selectedCheques.includes(c)
                     ? "bg-[var(--ys-highlight)] text-white font-bold"
                     : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)] hover:bg-[var(--ys-surface-muted)]"
@@ -395,7 +395,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               onClick={() => { setLinkedinOnly(!linkedinOnly); setCurrentPage(1); }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors ${
                 linkedinOnly
                   ? "bg-[var(--ys-accent)] text-white font-bold"
                   : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)]"
@@ -405,7 +405,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
             </button>
             <button
               onClick={() => { setEmailOnly(!emailOnly); setCurrentPage(1); }}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors ${
                 emailOnly
                   ? "bg-[var(--ys-accent)] text-white font-bold"
                   : "border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)]"
@@ -424,7 +424,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                 setEmailOnly(false);
                 setCurrentPage(1);
               }}
-              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)]"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[13px] font-sans transition-colors border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-text-soft)] hover:text-[var(--ys-text)]"
             >
               Clear All Filters
             </button>
@@ -436,8 +436,8 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
       <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "200ms" }}>
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-3 min-w-0 shrink">
-            <span className="text-[11px] font-mono uppercase tracking-wider shrink-0" style={{ color: "var(--ys-text-soft)" }}>Enrichment ≥</span>
-            <span className="inline-flex items-center justify-center rounded-md px-2.5 py-1 text-[13px] font-mono font-bold min-w-[3ch] tabular-nums"
+            <span className="text-[13px] font-sans shrink-0" style={{ color: "var(--ys-text-soft)" }}>Enrichment ≥</span>
+            <span className="inline-flex items-center justify-center rounded-md px-2.5 py-1 text-[13px] font-sans font-bold min-w-[3ch] tabular-nums"
                   style={{
                     background: minEnrichScore >= 80 ? "rgba(11, 141, 128, 0.12)" : minEnrichScore >= 50 ? "rgba(207, 79, 39, 0.08)" : "var(--ys-surface-muted)",
                     color: minEnrichScore >= 80 ? "var(--ys-highlight)" : minEnrichScore >= 50 ? "var(--ys-accent)" : "var(--ys-text-soft)",
@@ -459,15 +459,15 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
             />
           </div>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px]"
+            <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[13px]"
                   style={{ background: "rgba(11, 141, 128, 0.08)", color: "var(--ys-highlight)" }}>
               <Sparkles size={10} /> {filteredData.filter(i => enrichmentScore(i) >= 80).length} High
             </span>
-            <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px]"
-                  style={{ background: "rgba(207, 79, 39, 0.08)", color: "var(--ys-accent)" }}>
+            <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[13px]"
+                  style={{ background: "rgba(207, 79, 39, 0.08)", color: "var(--ys-accent-strong)" }}>
               {filteredData.filter(i => enrichmentScore(i) >= 50 && enrichmentScore(i) < 80).length} Med
             </span>
-            <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px]"
+            <span className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[13px]"
                   style={{ background: "var(--ys-surface-muted)", color: "var(--ys-text-soft)" }}>
               {filteredData.filter(i => enrichmentScore(i) < 50).length} Basic
             </span>
@@ -476,7 +476,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
       </div>
 
       {/* Dataset Results Summary */}
-      <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-mono px-1" style={{ color: "var(--ys-text-soft)", animation: "ip-rise 0.4s ease-out both", animationDelay: "250ms" }}>
+      <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-sans px-1" style={{ color: "var(--ys-text-soft)", animation: "ip-rise 0.4s ease-out both", animationDelay: "250ms" }}>
         <span>
           Showing {paginatedData.length} of {filteredData.length} investors (Total database: {investorsData.length.toLocaleString()})
         </span>
@@ -487,7 +487,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
       {viewMode === "table" ? (
         <div className="overflow-x-auto rounded-xl border" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)" }}>
           <table className="w-full text-left text-xs" style={{ color: "var(--ys-text)" }}>
-            <thead className="border-b uppercase text-[10px] font-mono tracking-wider"
+            <thead className="border-b text-[13px] font-sans"
                    style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-muted)", color: "var(--ys-text)", animation: "ip-rise 0.35s ease-out both", animationDelay: "0ms" }}>
               <tr>
                 <th className="p-3.5">Investor / Org</th>
@@ -496,7 +496,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                 <th className="p-3.5">Focus / Tags</th>
                 <th className="p-3.5 cursor-pointer select-none" onClick={toggleSort}>
                   <span className="inline-flex items-center gap-1">
-                    Enrich {sortBy === "enrich" ? (sortDir === "desc" ? "↓" : "↑") : "↕"}
+                    Enrich {sortBy === "enrich" ? (sortDir === "desc" ? "" : "↑") : "↕"}
                   </span>
                 </th>
                 <th className="p-3.5 text-center">LinkedIn</th>
@@ -506,12 +506,12 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
             </thead>
             <tbody className="divide-y" style={{ borderColor: "var(--ys-border)" }}>
               {paginatedData.map((item, idx) => (
-                <tr key={item.id} className="hover:bg-[var(--ys-surface-strong)] transition-all duration-[var(--ys-base)] hover:translate-y-[-1px]"
+                <tr key={item.id} className="hover:bg-[var(--ys-surface-strong)] transition-[transform,opacity,box-shadow,border-color,background-color,color] duration-[var(--ys-base)] hover:translate-y-[-1px]"
                     style={{ animation: "ip-rise 0.35s ease-out both", animationDelay: `${idx * 25}ms` }}>
                   <td className="p-3.5 font-medium max-w-[220px]">
                     <div className="flex items-center gap-2">
                       <div className="font-bold text-sm" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>{item.name}</div>
-                      <span className={`rounded px-1.5 py-0.5 text-[8px] font-mono font-bold uppercase tracking-wider ${
+                      <span className={`rounded px-1.5 py-0.5 text-[13px] font-sans font-bold ${
                         enrichmentScore(item) >= 80 ? '' : 'opacity-60'
                       }`}
                             style={{
@@ -521,22 +521,22 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                         {enrichmentScore(item) >= 80 ? "HIGH" : enrichmentScore(item) >= 50 ? "MED" : "LOW"}
                       </span>
                     </div>
-                    {item.role && <div className="text-[11px] truncate" style={{ color: "var(--ys-text-soft)" }}>{item.role}</div>}
+                    {item.role && <div className="text-[13px] truncate" style={{ color: "var(--ys-text-soft)" }}>{item.role}</div>}
                   </td>
                   <td className="p-3.5 max-w-[180px]" style={{ color: "var(--ys-text-soft)" }}>
                     <span className="truncate block">{item.firm || "Independent"}</span>
                   </td>
                   <td className="p-3.5">
-                    <div className="inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider mb-1"
+                    <div className="inline-flex items-center rounded border px-2 py-0.5 text-[13px] font-sans mb-1"
                          style={{ background: "rgba(207, 79, 39, 0.08)", borderColor: "rgba(207, 79, 39, 0.2)", color: "var(--ys-accent-strong)" }}>
                       {item.type}
                     </div>
-                    <div className="text-[11px]" style={{ color: "var(--ys-text-soft)" }}>{item.location || "Global"}</div>
+                    <div className="text-[13px]" style={{ color: "var(--ys-text-soft)" }}>{item.location || "Global"}</div>
                   </td>
                   <td className="p-3.5 max-w-[240px]">
                     <div className="flex flex-wrap gap-1">
                       {item.tags.map((tag, idx) => (
-                        <span key={idx} className="rounded border px-2 py-0.5 text-[10px] font-mono"
+                        <span key={idx} className="rounded border px-2 py-0.5 text-[13px] font-sans"
                               style={{ background: "var(--ys-surface-muted)", borderColor: "var(--ys-border)", color: "var(--ys-text-soft)" }}>
                           {tag}
                         </span>
@@ -544,7 +544,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                     </div>
                   </td>
                   <td className="p-3.5 text-center">
-                    <span className="text-[13px] font-mono font-bold" style={{ color: enrichmentScore(item) >= 80 ? "var(--ys-highlight)" : enrichmentScore(item) >= 50 ? "var(--ys-accent)" : "var(--ys-text-soft)" }}>
+                    <span className="text-[13px] font-sans font-bold" style={{ color: enrichmentScore(item) >= 80 ? "var(--ys-highlight)" : enrichmentScore(item) >= 50 ? "var(--ys-accent)" : "var(--ys-text-soft)" }}>
                       {enrichmentScore(item)}
                     </span>
                   </td>
@@ -564,7 +564,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                     {item.email && (
                       <button
                         onClick={() => handleCopyEmail(item.email!, item.id)}
-                        className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-mono transition-colors hover:opacity-90"
+                        className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[13px] font-sans transition-colors hover:opacity-90"
                         style={{ background: "rgba(11, 141, 128, 0.08)", borderColor: "rgba(11, 141, 128, 0.3)", color: "var(--ys-highlight)" }}
                         title="Copy Email Address"
                       >
@@ -578,7 +578,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                         href={item.linkedin.startsWith("http") ? item.linkedin : `https://${item.linkedin}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-mono transition-colors hover:opacity-90"
+                        className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[13px] font-sans transition-colors hover:opacity-90"
                         style={{ background: "rgba(207, 79, 39, 0.08)", borderColor: "rgba(207, 79, 39, 0.3)", color: "var(--ys-accent-strong)" }}
                       >
                         <LinkedInIcon size={12} />
@@ -597,7 +597,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
           {paginatedData.map((item, idx) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-xl border p-4 space-y-3 transition-all duration-[var(--ys-base)] hover:border-[var(--ys-accent)] hover:translate-y-[-2px] hover:shadow-lg"
+              className="flex flex-col justify-between rounded-xl border p-4 space-y-3 transition-[transform,opacity,box-shadow,border-color,background-color,color] duration-[var(--ys-base)] hover:border-[var(--ys-accent)] hover:translate-y-[-2px] hover:shadow-lg"
               style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.35s ease-out both", animationDelay: `${idx * 25}ms` }}
             >
               <div className="space-y-2">
@@ -605,7 +605,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="font-bold text-sm" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>{item.name}</h3>
-                        <span className={`rounded px-1.5 py-0.5 text-[8px] font-mono font-bold uppercase tracking-wider ${
+                        <span className={`rounded px-1.5 py-0.5 text-[13px] font-sans font-bold ${
                           enrichmentScore(item) >= 80 ? '' : 'opacity-60'
                         }`}
                               style={{
@@ -617,7 +617,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                       </div>
                       <p className="text-xs" style={{ color: "var(--ys-text-soft)" }}>{item.firm}</p>
                     </div>
-                  <span className="rounded border px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider"
+                  <span className="rounded border px-2 py-0.5 text-[13px] font-sans"
                         style={{ background: "rgba(207, 79, 39, 0.08)", borderColor: "rgba(207, 79, 39, 0.2)", color: "var(--ys-accent-strong)" }}>
                     {item.type}
                   </span>
@@ -625,12 +625,12 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
 
                 {item.role && <p className="text-xs line-clamp-2" style={{ color: "var(--ys-text-soft)" }}>{item.role}</p>}
                 
-                <div className="text-[11px] font-mono" style={{ color: "var(--ys-text-soft)" }}>📍 {item.location || "Global"}</div>
+                <div className="text-[13px] font-sans" style={{ color: "var(--ys-text-soft)" }}>📍 {item.location || "Global"}</div>
 
                 {/* Enrichment Score & Contact Badges */}
                 <div className="flex items-center gap-2 pt-1">
                   <div className="flex items-center gap-1.5 flex-1">
-                    <span className="text-[10px] font-mono font-bold" style={{ color: enrichmentScore(item) >= 80 ? "var(--ys-highlight)" : enrichmentScore(item) >= 50 ? "var(--ys-accent)" : "var(--ys-text-soft)" }}>
+                    <span className="text-[13px] font-sans font-bold" style={{ color: enrichmentScore(item) >= 80 ? "var(--ys-highlight)" : enrichmentScore(item) >= 50 ? "var(--ys-accent)" : "var(--ys-text-soft)" }}>
                       {enrichmentScore(item)}%
                     </span>
                     <div className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: "var(--ys-surface-muted)" }}>
@@ -638,11 +638,11 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                     </div>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[8px] font-mono uppercase ${item.linkedin ? 'font-bold' : 'opacity-40'}`}
+                    <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[13px] font-sans ${item.linkedin ? 'font-bold' : 'opacity-40'}`}
                           style={{ color: item.linkedin ? "var(--ys-accent-strong)" : "var(--ys-text-soft)", background: item.linkedin ? "rgba(207, 79, 39, 0.08)" : "transparent" }}>
                       <LinkedInIcon size={8} />
                     </span>
-                    <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[8px] font-mono uppercase ${item.email ? 'font-bold' : 'opacity-40'}`}
+                    <span className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[13px] font-sans ${item.email ? 'font-bold' : 'opacity-40'}`}
                           style={{ color: item.email ? "var(--ys-highlight)" : "var(--ys-text-soft)", background: item.email ? "rgba(11, 141, 128, 0.08)" : "transparent" }}>
                       <Mail size={8} />
                     </span>
@@ -651,7 +651,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
 
                 <div className="flex flex-wrap gap-1 pt-1">
                   {item.tags.map((tag, idx) => (
-                    <span key={idx} className="rounded border px-2 py-0.5 text-[10px] font-mono"
+                    <span key={idx} className="rounded border px-2 py-0.5 text-[13px] font-sans"
                           style={{ background: "var(--ys-surface-muted)", borderColor: "var(--ys-border)", color: "var(--ys-text-soft)" }}>
                       {tag}
                     </span>
@@ -663,14 +663,14 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                 {item.email ? (
                   <button
                     onClick={() => handleCopyEmail(item.email!, item.id)}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold"
+                    className="inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold"
                     style={{ color: "var(--ys-highlight)" }}
                   >
                     {copiedId === item.id ? <Check size={13} /> : <Mail size={13} />}
                     <span>{copiedId === item.id ? "Email Copied!" : "Copy Email"}</span>
                   </button>
                 ) : (
-                  <span className="text-[11px] font-mono" style={{ color: "var(--ys-text-soft)" }}>Verified Lead</span>
+                  <span className="text-[13px] font-sans" style={{ color: "var(--ys-text-soft)" }}>Verified Lead</span>
                 )}
 
                 {item.linkedin && (
@@ -678,7 +678,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
                     href={item.linkedin.startsWith("http") ? item.linkedin : `https://${item.linkedin}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold"
+                    className="inline-flex items-center gap-1 font-sans text-[13px] font-semibold"
                     style={{ color: "var(--ys-accent-strong)" }}
                   >
                     <span>LinkedIn</span> <ExternalLink size={12} />
@@ -695,17 +695,17 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
         <button
           onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
           disabled={currentPage === 1}
-          className="rounded-lg border px-3 py-1.5 text-xs font-mono transition-colors disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--ys-surface-strong)]"
+          className="rounded-lg border px-3 py-1.5 text-xs font-sans transition-colors disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--ys-surface-strong)]"
           style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}
         >
           Previous
         </button>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono" style={{ color: "var(--ys-text-soft)" }}>
+          <span className="text-xs font-sans" style={{ color: "var(--ys-text-soft)" }}>
             Page {currentPage} of {totalPages}
           </span>
-          <span className="text-[10px] font-mono" style={{ color: "var(--ys-text-soft)" }}>Jump to:</span>
+          <span className="text-[13px] font-sans" style={{ color: "var(--ys-text-soft)" }}>Jump to:</span>
           <input
             type="number"
             min={1}
@@ -722,7 +722,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
               }
             }}
             placeholder="#"
-            className="w-14 rounded-lg border px-2 py-1.5 text-xs font-mono text-center outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="w-14 rounded-lg border px-2 py-1.5 text-xs font-sans text-center outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}
           />
         </div>
@@ -730,7 +730,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
         <button
           onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
           disabled={currentPage === totalPages}
-          className="rounded-lg border px-3 py-1.5 text-xs font-mono transition-colors disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--ys-surface-strong)]"
+          className="rounded-lg border px-3 py-1.5 text-xs font-sans transition-colors disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--ys-surface-strong)]"
           style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)", color: "var(--ys-text)" }}
         >
           Next

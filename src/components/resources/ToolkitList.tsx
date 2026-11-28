@@ -32,7 +32,7 @@ export default function ToolkitList() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.15em]"
+            className="flex items-center gap-1.5 text-[13px] font-sans"
             style={{ color: "var(--color-ink-2)" }}
           >
             <Filter size={10} />
@@ -40,7 +40,7 @@ export default function ToolkitList() {
           </span>
           <button
             onClick={() => setActiveCategory("all")}
-            className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
             style={
               activeCategory === "all"
                 ? {
@@ -64,7 +64,7 @@ export default function ToolkitList() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
                 style={
                   activeCategory === cat.id
                     ? {
@@ -87,7 +87,7 @@ export default function ToolkitList() {
 
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="text-[11px] font-mono uppercase tracking-[0.15em]"
+            className="text-[13px] font-sans"
             style={{ color: "var(--color-ink-2)" }}
           >
             Pricing
@@ -97,7 +97,7 @@ export default function ToolkitList() {
               <button
                 key={p}
                 onClick={() => setActivePricing(p)}
-                className="rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
                 style={
                   activePricing === p
                     ? {
@@ -131,7 +131,7 @@ export default function ToolkitList() {
           <Wrench size={18} style={{ color: "var(--color-accent)" }} />
           <div>
             <p
-              className="mb-1 text-[11px] font-mono uppercase tracking-[0.15em]"
+              className="mb-1 text-[13px] font-sans"
               style={{ color: "var(--color-accent-strong)" }}
             >
               Founder & Engineer Toolkit
@@ -191,7 +191,7 @@ export default function ToolkitList() {
               </p>
               <div className="flex items-center gap-2">
                 <span
-                  className="rounded px-2 py-0.5 text-[11px] font-mono uppercase tracking-[0.1em]"
+                  className="rounded px-2 py-0.5 text-[13px] font-sans"
                   style={{
                     background: pricing.bg,
                     color: pricing.text,
@@ -202,7 +202,7 @@ export default function ToolkitList() {
                 </span>
                 {item.pricingNote && (
                   <span
-                    className="text-[11px] font-mono"
+                    className="text-[13px] font-sans"
                     style={{ color: "var(--color-ink-2)" }}
                   >
                     {item.pricingNote}
@@ -220,7 +220,7 @@ export default function ToolkitList() {
           style={{ borderColor: "var(--color-rule)" }}
         >
           <p
-            className="text-[12px] font-mono uppercase tracking-[0.15em]"
+            className="text-[13px] font-sans"
             style={{ color: "var(--color-ink-2)" }}
           >
             No tools match these filters

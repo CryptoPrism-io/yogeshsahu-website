@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return { title: "Not Found — yogeshsahu.xyz" };
+  if (!post) return { title: "Not found" };
   return {
     title: `${post.title} — Log`,
     description: post.excerpt,
@@ -45,7 +45,7 @@ export default async function LogPostPage({
   const next = currentIdx > 0 ? posts[currentIdx - 1] : null;
 
   return (
-    <main className="h-screen overflow-y-auto" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
+    <main className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
       <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">
         <MobileNav />
       </div>
@@ -63,15 +63,15 @@ export default async function LogPostPage({
         <Link
           href="/"
           aria-label="Home"
-          className="text-[11px] font-bold uppercase tracking-[0.1em]"
+          className="text-[13px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           YS.
         </Link>
         <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
         <span
-          className="text-[9px] uppercase tracking-[0.15em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="text-[13px]"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Log · {post.kind === "journal" ? "Journal" : "Thinking"}
         </span>
@@ -80,23 +80,23 @@ export default async function LogPostPage({
       <article className="mx-auto max-w-[760px] px-5 pt-24 pb-16">
         <Link
           href="/log"
-          className="mb-8 inline-block text-[9px] uppercase tracking-[0.15em] transition-opacity hover:opacity-60"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="mb-8 inline-block text-[13px] transition-opacity hover:opacity-60"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           ← Log
         </Link>
 
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <span
-            className="text-[9px] uppercase tracking-[0.15em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
+            className="text-[13px]"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
           >
             {post.date}
           </span>
           <span
-            className="rounded px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em]"
+            className="rounded px-2 py-0.5 text-[13px] font-bold"
             style={{
-              fontFamily: "var(--font-mono)",
+              fontFamily: "var(--font-sans)",
               background: post.kind === "journal" ? "var(--ys-highlight)" : "var(--ys-accent)",
               color: "var(--ys-surface)",
             }}
@@ -105,8 +105,8 @@ export default async function LogPostPage({
           </span>
           {post.mood && (
             <span
-              className="text-[9px] uppercase tracking-[0.12em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)", fontStyle: "italic" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)", }}
             >
               mood: {post.mood}
             </span>
@@ -114,7 +114,7 @@ export default async function LogPostPage({
         </div>
 
         <h1
-          className="mb-6 font-bold uppercase"
+          className="mb-6 font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--ys-text)",
@@ -130,9 +130,9 @@ export default async function LogPostPage({
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[9px] uppercase tracking-[0.12em]"
+              className="text-[13px]"
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-sans)",
                 color: "var(--ys-accent-strong)",
                 border: "1px solid var(--ys-border)",
                 padding: "2px 6px",
@@ -142,8 +142,8 @@ export default async function LogPostPage({
             </span>
           ))}
           <span
-            className="text-[9px] uppercase tracking-[0.15em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="text-[13px]"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             {post.readTime} min read
           </span>
@@ -165,8 +165,8 @@ export default async function LogPostPage({
               style={{ textDecoration: "none", color: "inherit" }}
             >
               <span
-                className="block text-[9px] uppercase tracking-[0.15em]"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                className="block text-[13px]"
+                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
               >
                 ← Older
               </span>
@@ -187,10 +187,10 @@ export default async function LogPostPage({
               style={{ textDecoration: "none", color: "inherit" }}
             >
               <span
-                className="block text-[9px] uppercase tracking-[0.15em]"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                className="block text-[13px]"
+                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
               >
-                Newer →
+                Newer
               </span>
               <span
                 className="mt-1 block font-bold"
@@ -208,7 +208,7 @@ export default async function LogPostPage({
           <p
             className="m-0"
             style={{
-              fontFamily: "var(--font-serif-display)",
+              fontFamily: "var(--font-headline)",
               fontSize: "clamp(1.75rem, 5vw, 3.25rem)",
               lineHeight: 1,
               letterSpacing: "-0.02em",
@@ -220,14 +220,14 @@ export default async function LogPostPage({
           </p>
           <div className="flex justify-between items-baseline pt-2" style={{ borderTop: "1px solid var(--ys-border)" }}>
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.1em]"
+              className="text-[13px] font-bold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
             >
               YS.
             </span>
             <span
-              className="text-[9px] uppercase tracking-[0.15em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               yogeshsahu.xyz
             </span>

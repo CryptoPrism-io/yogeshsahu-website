@@ -18,13 +18,13 @@ export default function ProjectGallery({
     <Reveal>
       <section className="mx-auto max-w-4xl px-5 pb-12 pt-2">
       <p
-        className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em]"
-        style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+        className="mb-3 text-[13px] font-bold"
+        style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
       >
         Showcase
       </p>
       <h2
-        className="mb-3 text-[clamp(1.2rem,2.5vw,1.6rem)] font-bold uppercase leading-[1.1]"
+        className="mb-3 text-[clamp(1.2rem,2.5vw,1.6rem)] font-bold leading-[1.1]"
         style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
       >
         Product Walkthrough
@@ -63,7 +63,7 @@ export default function ProjectGallery({
               style={{ borderBottom: "1px solid var(--ys-border)" }}
             />
             <figcaption
-              className="px-5 py-4 text-[12px] italic leading-[1.65]"
+              className="px-5 py-4 text-[13px] italic leading-[1.65]"
               style={{
                 fontFamily: "var(--font-body)",
                 color: "var(--ys-text-soft)",

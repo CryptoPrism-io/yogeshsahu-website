@@ -94,14 +94,14 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
         <Tick pos="bl" />
         <Tick pos="br" />
         <p
-          className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="mb-2 text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Paid Entry Offer
         </p>
         <h2
           className="mb-3 text-[1.9rem] font-black italic leading-[1.05]"
-          style={{ fontFamily: "var(--font-serif-display)", color: "var(--ys-text)" }}
+          style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           Solutions architecture diagnostic
           <br />
@@ -126,8 +126,8 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
           style={card()}
         >
           <p
-            className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="mb-3 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             Best Fit
           </p>
@@ -165,8 +165,8 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
           <Tick pos="bl" color="var(--ys-highlight)" />
           <Tick pos="br" color="var(--ys-highlight)" />
           <p
-            className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="mb-3 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             Commercials
           </p>
@@ -177,8 +177,8 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
             USD 999
           </p>
           <p
-            className="mb-4 text-[11px] uppercase tracking-[0.12em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="mb-4 text-[13px]"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             Flat fee | 5 business days
           </p>
@@ -205,8 +205,8 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
           style={card()}
         >
           <p
-            className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="mb-3 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             Deliverables
           </p>
@@ -218,7 +218,7 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
                   style={{ background: "var(--ys-accent)" }}
                 />
                 <p
-                  className="text-[12px] leading-[1.7]"
+                  className="text-[13px] leading-[1.7]"
                   style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
                 >
                   {item}
@@ -236,8 +236,8 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
           style={card()}
         >
           <p
-            className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="mb-3 text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             What Happens In 5 Days
           </p>
@@ -249,13 +249,13 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
                 style={{ borderColor: "var(--ys-accent)" }}
               >
                 <p
-                  className="mb-1 text-[10px] font-bold uppercase tracking-[0.12em]"
-                  style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text)" }}
+                  className="mb-1 text-[13px] font-bold"
+                  style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text)" }}
                 >
                   {item.day}
                 </p>
                 <p
-                  className="text-[12px] leading-[1.75]"
+                  className="text-[13px] leading-[1.75]"
                   style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
                 >
                   {item.body}
@@ -280,8 +280,8 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p
-              className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="mb-2 text-[13px] font-bold"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               Core Promise
             </p>
@@ -300,7 +300,7 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
             onClick={onStart}
             onMouseEnter={() => setNudge(6)}
             onMouseLeave={() => setNudge(0)}
-            className="focus-ring flex shrink-0 items-center gap-3 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em]"
+            className="focus-ring flex shrink-0 items-center gap-3 px-5 py-3 text-[13px] font-bold"
             style={{
               fontFamily: "var(--font-headline)",
               background: "var(--ys-text)",
@@ -316,7 +316,7 @@ export default function DiagnosticWindow({ onStart }: DiagnosticWindowProps) {
                 transition: `transform .25s ${EASE}`,
               }}
             >
-              →
+             
             </span>
           </button>
         </div>

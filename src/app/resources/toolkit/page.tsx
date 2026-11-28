@@ -3,7 +3,7 @@ import ResourcePageHeader from "@/components/resources/ResourcePageHeader";
 import ToolkitList from "@/components/resources/ToolkitList";
 
 export const metadata: Metadata = {
-  title: "Engineering Toolkit — Yogesh Sahu",
+  title: "Engineering Toolkit",
   description:
     "Skills, prompts and tools from real engineering work — AI, engineering, design, productivity and finance resources for technical founders.",
   openGraph: {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import MobileNav from "@/components/layout/MobileNav";
 
 export const metadata: Metadata = {
-  title: "Resources — Yogesh Sahu",
+  title: "Resources",
   description:
     "Free resources for founders and builders — analytics, 8,600+ investors, playbooks, engineering toolkit, deck templates and community.",
 };
@@ -15,7 +15,7 @@ export default function ResourcesLayout({
 }) {
   return (
     <main
-      className="h-screen overflow-y-auto relative"
+      className="h-dvh overflow-y-auto relative"
       style={{ background: "var(--color-paper)", color: "var(--color-ink)" }}
     >
       <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">

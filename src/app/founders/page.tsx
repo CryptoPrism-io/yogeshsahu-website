@@ -13,7 +13,7 @@ export default function FoundersRedirectPage() {
   }, [router]);
 
   return (
-    <main className="h-screen overflow-y-auto relative" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
+    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto relative" style={{ background: "var(--ys-surface)", color: "var(--ys-text)" }}>
       {/* Meta refresh for crawlers / non-JS users */}
       <meta httpEquiv="refresh" content="0; url=/resources" />
 
@@ -34,15 +34,15 @@ export default function FoundersRedirectPage() {
         <Link
           href="/"
           aria-label="Home"
-          className="text-[11px] font-bold uppercase tracking-[0.1em]"
+          className="text-[13px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           YS.
         </Link>
         <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
         <span
-          className="text-[9px] uppercase tracking-[0.15em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="text-[13px]"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Redirecting...
         </span>
@@ -50,13 +50,13 @@ export default function FoundersRedirectPage() {
 
       <div className="mx-auto max-w-[600px] px-5 pt-32 pb-16 text-center">
         <p
-          className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
+          className="mb-3 text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
         >
           Page moved
         </p>
         <h1
-          className="mb-4 font-bold uppercase"
+          className="mb-4 font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--ys-text)",
@@ -76,15 +76,15 @@ export default function FoundersRedirectPage() {
         </p>
         <Link
           href="/resources"
-          className="inline-block px-6 py-3 text-[12px] uppercase tracking-[0.14em] transition-opacity hover:opacity-80"
+          className="inline-block px-6 py-3 text-[13px] transition-opacity hover:opacity-80"
           style={{
-            fontFamily: "var(--font-mono)",
+            fontFamily: "var(--font-sans)",
             fontWeight: 600,
             background: "var(--ys-highlight)",
             color: "var(--ys-surface)",
           }}
         >
-          Go to Resources →
+          Go to Resources
         </Link>
       </div>
     </main>

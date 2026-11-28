@@ -16,7 +16,7 @@ export const CLUSTERS: Record<ClusterId, ClusterMeta> = {
     name: 'Fintech Engineering',
     archetype: 'Founder-Operator',
     thesis:
-      'Treated $800/mo Glassnode-class market data as a founder build-vs-buy problem — shipped equivalent intelligence at $30/mo and a live execution layer on top.',
+      'Treated $800/mo Glassnode-class market data as a founder build-vs-buy problem, shipped equivalent intelligence at $30/mo and a live execution layer on top.',
     order: 1,
   },
   B: {
@@ -25,7 +25,7 @@ export const CLUSTERS: Record<ClusterId, ClusterMeta> = {
     name: 'Enterprise Operations',
     archetype: 'Solution Architect',
     thesis:
-      'Owned the architecture and rollout of ERP/CRM systems that real businesses run on — scope, schema, deployment, sign-off.',
+      'Owned the architecture and rollout of ERP/CRM systems that real businesses run on, scope, schema, deployment, sign-off.',
     order: 3,
   },
   C: {
@@ -34,7 +34,7 @@ export const CLUSTERS: Record<ClusterId, ClusterMeta> = {
     name: 'Consumer & AI Products',
     archetype: 'Product Visionary',
     thesis:
-      'Made consumer bets across edtech, cultural AI, civic tech and gaming — chose the audience, the format, and the metric of success.',
+      'Made consumer bets across edtech, cultural AI, civic tech and gaming, chose the audience, the format, and the metric of success.',
     order: 2,
   },
   D: {
@@ -43,7 +43,7 @@ export const CLUSTERS: Record<ClusterId, ClusterMeta> = {
     name: 'Backend & Internal Tools',
     archetype: 'Data Engineer',
     thesis:
-      'The invisible infrastructure — data pipelines, scrapers, backtests, and internal systems with no website, but that the rest of the stack runs on.',
+      'The invisible infrastructure, data pipelines, scrapers, backtests, and internal systems with no website, but that the rest of the stack runs on.',
     order: 4,
   },
   E: {

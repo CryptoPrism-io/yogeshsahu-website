@@ -9,13 +9,13 @@ export default function ResourcesHub() {
     <div className="space-y-8 pb-12">
       <header className="space-y-4">
         <p
-          className="text-[11px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--color-ink-2)" }}
+          className="text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
         >
           Resources
         </p>
         <h1
-          className="font-bold uppercase"
+          className="font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--color-ink)",

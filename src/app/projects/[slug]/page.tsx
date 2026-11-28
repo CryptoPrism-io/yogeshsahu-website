@@ -22,15 +22,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectDetails[slug];
   if (!project) {
-    return { title: "Project Not Found — yogeshsahu.xyz" };
+    return { title: "Project not found" };
   }
   return {
-    title: `${project.name} — yogeshsahu.xyz`,
+    title: project.name,
     description: project.tagline,
+    alternates: { canonical: `/projects/${project.id}` },
     openGraph: {
       title: `${project.name} — Yogesh Sahu`,
       description: project.tagline,
       url: `https://yogeshsahu.xyz/projects/${project.id}`,
+      images: ["/og.png"],
     },
   };
 }
@@ -46,12 +48,12 @@ export default async function ProjectPage({
   if (!project) {
     return (
       <main
-        className="flex min-h-screen items-center justify-center"
+        className="flex min-h-dvh items-center justify-center"
         style={{ background: "var(--ys-surface)" }}
       >
         <div className="text-center">
           <h1
-            className="mb-4 text-[2rem] font-black uppercase"
+            className="mb-4 text-[2rem] font-black"
             style={{
               fontFamily: "var(--font-headline)",
               color: "var(--ys-text)",
@@ -62,7 +64,7 @@ export default async function ProjectPage({
           <Link
             href="/"
             className="text-[13px] font-medium underline"
-            style={{ color: "var(--ys-accent)" }}
+            style={{ color: "var(--ys-accent-strong)" }}
           >
             Back to Home
           </Link>
@@ -72,7 +74,7 @@ export default async function ProjectPage({
   }
 
   return (
-    <main className="h-screen overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
+    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
       <PageEvent event="case_study_read" props={{ project: project.id }} />
       <nav
         className="fixed top-4 left-1/2 z-50 -translate-x-1/2 inline-flex items-center gap-4 px-4 py-2"
@@ -88,32 +90,33 @@ export default async function ProjectPage({
         <Link
           href="/"
           aria-label="Home"
-          className="text-[11px] font-bold uppercase tracking-[0.1em]"
+          className="-my-2 py-2 text-[14px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           YS.
         </Link>
         <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
-        <span
-          className="text-[9px] uppercase tracking-[0.15em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+        <Link
+          href="/work"
+          className="-my-2 py-2 text-[14px]"
+          style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
         >
-          {project.language}
-        </span>
+          Work
+        </Link>
       </nav>
 
       <header className="mx-auto max-w-[1100px] px-5 pt-20 pb-10">
         <p
-          className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em]"
+          className="mb-3 text-[13px] font-bold"
           style={{
-            fontFamily: "var(--font-mono)",
+            fontFamily: "var(--font-sans)",
             color: "var(--ys-text-soft)",
           }}
         >
           {project.tags.join(" / ")}
         </p>
         <h1
-          className="mb-5 font-bold uppercase"
+          className="mb-5 font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--ys-text)",
@@ -146,16 +149,16 @@ export default async function ProjectPage({
               className="text-[26px] font-bold tabular-nums leading-none"
               style={{
                 fontFamily: "var(--font-headline)",
-                color: "var(--ys-accent)",
+                color: "var(--ys-accent-strong)",
                 fontFeatureSettings: '"tnum"',
               }}
             >
               {project.stat}
             </p>
             <p
-              className="mt-[7px] text-[10px] uppercase tracking-[0.12em]"
+              className="mt-[7px] text-[13px]"
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-sans)",
                 color: "var(--ys-text-soft)",
               }}
             >
@@ -167,9 +170,9 @@ export default async function ProjectPage({
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center border px-[26px] text-[12px] uppercase tracking-[0.14em] transition-colors hover:opacity-80"
+              className="flex items-center border px-[26px] text-[13px] transition-colors hover:opacity-80"
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-sans)",
                 borderColor: "var(--ys-btn-accent-border)",
                 background: "var(--ys-btn-accent-bg)",
                 color: "var(--ys-accent-strong)",
@@ -183,9 +186,9 @@ export default async function ProjectPage({
               href={project.githubHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center border px-[26px] text-[12px] uppercase tracking-[0.14em] transition-colors hover:opacity-80"
+              className="flex items-center border px-[26px] text-[13px] transition-colors hover:opacity-80"
               style={{
-                fontFamily: "var(--font-mono)",
+                fontFamily: "var(--font-sans)",
                 borderColor: "var(--ys-border)",
                 color: "var(--ys-text)",
               }}
@@ -199,9 +202,9 @@ export default async function ProjectPage({
                 href={project.reportHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center border px-[26px] text-[12px] uppercase tracking-[0.14em] transition-colors hover:opacity-80"
+                className="flex items-center border px-[26px] text-[13px] transition-colors hover:opacity-80"
                 style={{
-                  fontFamily: "var(--font-mono)",
+                  fontFamily: "var(--font-sans)",
                   borderColor: "var(--ys-btn-teal-border)",
                   background: "var(--ys-btn-teal-bg)",
                   color: "var(--ys-highlight)",
@@ -214,6 +217,7 @@ export default async function ProjectPage({
         </div>
       </header>
 
+      {project.image && (
       <div className="mx-auto max-w-[1100px] px-5 pb-8">
         {project.image && (
           <Image
@@ -226,6 +230,7 @@ export default async function ProjectPage({
           />
         )}
       </div>
+      )}
 
       {project.gallery && project.gallery.images.length > 1 && (
         <ProjectGallery gallery={project.gallery} projectName={project.name} />
@@ -234,7 +239,7 @@ export default async function ProjectPage({
       {project.reports && project.reports.length > 0 && (
         <div className="mx-auto max-w-[1100px] px-5 pb-10">
           <h2
-            className="mb-4 text-[14px] font-bold uppercase tracking-[0.1em]"
+            className="mb-4 text-[14px] font-bold"
             style={{
               fontFamily: "var(--font-headline)",
               color: "var(--ys-text)",
@@ -256,7 +261,7 @@ export default async function ProjectPage({
                 }}
               >
                 <p
-                  className="text-[11px] font-bold uppercase tracking-[0.08em]"
+                  className="text-[13px] font-bold"
                   style={{
                     fontFamily: "var(--font-headline)",
                     color: "var(--ys-highlight)",
@@ -285,7 +290,7 @@ export default async function ProjectPage({
           <p
             className="m-0"
             style={{
-              fontFamily: "var(--font-serif-display)",
+              fontFamily: "var(--font-headline)",
               fontSize: "clamp(1.75rem, 5vw, 3.25rem)",
               lineHeight: 1,
               letterSpacing: "-0.02em",
@@ -303,14 +308,14 @@ export default async function ProjectPage({
             style={{ borderTop: "1px solid var(--ys-border)" }}
           >
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.1em]"
+              className="text-[13px] font-bold"
               style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
             >
               YS.
             </span>
             <span
-              className="text-[9px] uppercase tracking-[0.15em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               yogeshsahu.xyz
             </span>

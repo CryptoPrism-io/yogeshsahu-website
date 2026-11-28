@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import { BRAND_SVG_MAP, BrandSvg } from "@/lib/brand-svgs";
-import { caseStudies } from "@/data/case-studies";
 import { trackEvent } from "@/lib/analytics";
 
 const MotionLink = motion(Link);
@@ -35,20 +34,6 @@ export default function CaseCard({ project }: { project: Project }) {
         color: "inherit",
       }}
     >
-      {/* corner registration accent */}
-      <span
-        aria-hidden
-        style={{
-          position: "absolute",
-          top: 0,
-          right: 0,
-          width: 0,
-          height: 0,
-          borderTop: "18px solid var(--ys-accent)",
-          borderLeft: "18px solid transparent",
-          zIndex: 1,
-        }}
-      />
 
       {/* media */}
       <div
@@ -58,14 +43,14 @@ export default function CaseCard({ project }: { project: Project }) {
         {!project.image && (
           <div className="flex h-full w-full flex-col justify-between p-5" aria-hidden>
             <span
-              className="text-[10px] uppercase tracking-[0.16em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               {project.statLabel}
             </span>
             <span
               className="font-bold leading-none"
-              style={{ fontFamily: "var(--font-headline)", fontSize: 56, letterSpacing: "-0.03em", color: "var(--ys-accent)" }}
+              style={{ fontFamily: "var(--font-headline)", fontSize: 56, letterSpacing: "-0.03em", color: "var(--ys-accent-strong)" }}
             >
               {project.stat}
             </span>
@@ -86,24 +71,6 @@ export default function CaseCard({ project }: { project: Project }) {
             />
           </motion.div>
         )}
-        {(caseStudies[project.id]?.sections?.length ?? 0) > 0 && (
-          <span
-            style={{
-              position: "absolute",
-              bottom: 6,
-              left: 6,
-              fontFamily: "var(--font-mono)",
-              fontSize: 8.5,
-              letterSpacing: "0.08em",
-              color: "#fff",
-              background: "rgba(42,23,15,.66)",
-              padding: "2px 7px",
-              lineHeight: 1.3,
-            }}
-          >
-            {caseStudies[project.id].sections.length} chapter{caseStudies[project.id].sections.length > 1 ? "s" : ""}
-          </span>
-        )}
       </div>
 
       {/* body */}
@@ -114,8 +81,8 @@ export default function CaseCard({ project }: { project: Project }) {
             return (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1 text-[10.5px] uppercase tracking-[0.1em]"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                className="inline-flex items-center gap-1 text-[13px]"
+                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
               >
                 {svgSlug && <BrandSvg slug={svgSlug} alt={tag} />}
                 {tag}
@@ -135,29 +102,31 @@ export default function CaseCard({ project }: { project: Project }) {
         >
           {project.description}
         </p>
+        {project.image && (
         <div
           className="mt-[18px] flex items-baseline justify-between pt-[14px]"
           style={{ borderTop: "1px solid #e9d3bf" }}
         >
           <span
             className="text-[22px] font-bold tabular-nums"
-            style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent)", fontFeatureSettings: '"tnum"' }}
+            style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent-strong)", fontFeatureSettings: '"tnum"' }}
           >
             {project.stat}
           </span>
           <span
-            className="text-[10px] uppercase tracking-[0.12em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="text-[13px]"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             {project.statLabel}
           </span>
         </div>
+        )}
         {isExternalDoc && (
           <span
-            className="mt-2 text-[9px] uppercase tracking-[0.12em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent-strong)" }}
+            className="mt-2 text-[13px]"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
           >
-            Internal tool · Deep dive ↗
+            Internal tool, deep dive
           </span>
         )}
       </div>

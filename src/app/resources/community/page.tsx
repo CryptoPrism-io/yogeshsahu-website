@@ -3,7 +3,7 @@ import ResourcePageHeader from "@/components/resources/ResourcePageHeader";
 import CommunityList from "@/components/resources/CommunityList";
 
 export const metadata: Metadata = {
-  title: "Community — Yogesh Sahu",
+  title: "Community",
   description:
     "Communities, programs and places worth knowing — for founders and builders. Curated from years of building in public.",
   openGraph: {

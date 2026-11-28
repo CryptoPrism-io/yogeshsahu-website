@@ -1,32 +1,33 @@
 "use client";
 
+const BODY = "var(--font-body)";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
-const MONO = "var(--font-mono)";
 const HEAD = "var(--font-headline)";
-const SERIF = "var(--font-serif-display)";
 
-const mono = (size: number, spacing: string, color: string): CSSProperties => ({
-  fontFamily: MONO,
-  fontSize: size,
-  letterSpacing: spacing,
+const mono = (size: number, _spacing: string, color: string): CSSProperties => ({
+  // Labels: body face, sentence case, no tracking, 13px floor (the size arg is kept for call sites).
+  fontSize: Math.max(size + 3, 13),
+  fontFamily: "var(--font-body)",
+  fontWeight: 500,
   color,
-  textTransform: "uppercase",
 });
 
 const NAV_ITEMS: { href: string; label: string; desc: string }[] = [
-  { href: "/", label: "Home", desc: "Portfolio · 2026" },
-  { href: "/work", label: "Work Hub", desc: "12 case studies" },
-  { href: "/log", label: "Log", desc: "Architecture notes · Journal" },
+  { href: "/", label: "Home", desc: "Overview" },
+  { href: "/work", label: "Work", desc: "Case studies" },
+  { href: "/work/tasks", label: "Delivered tasks", desc: "Ten LLM-training tasks" },
+  { href: "/log", label: "Log", desc: "Notes and journal" },
   { href: "/resources", label: "Resources", desc: "Tools, playbooks & resources" },
 ];
 
 const EXTRA_ITEMS: { href: string; label: string; desc: string; external: boolean }[] = [
-  { href: "/yogesh-sahu-cv.pdf", label: "CV ↓", desc: "View · PDF", external: true },
+  { href: "/yogesh-sahu-cv.pdf", label: "CV", desc: "PDF", external: true },
 ];
 
 function Burger({ onClick, color }: { onClick: () => void; color: string }) {
@@ -36,8 +37,8 @@ function Burger({ onClick, color }: { onClick: () => void; color: string }) {
       onClick={onClick}
       aria-label="Open navigation"
       style={{
-        width: 40,
-        height: 40,
+        width: 44,
+        height: 44,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -134,7 +135,7 @@ export default function MobileNav({ light }: { light?: boolean }) {
                         cursor: "pointer",
                         fontSize: 20,
                         color: "var(--color-ink-2)",
-                        fontFamily: MONO,
+                        fontFamily: BODY,
                       }}
                     >
                       ✕
@@ -144,7 +145,7 @@ export default function MobileNav({ light }: { light?: boolean }) {
                   <div style={{ marginTop: 16 }}>
                     <span
                       style={{
-                        fontFamily: SERIF,
+                        fontFamily: HEAD,
                         fontSize: 28,
                         fontWeight: 700,
                         letterSpacing: "-0.02em",

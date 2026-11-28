@@ -5,7 +5,7 @@ import { CURRENT_MONTH_YEAR } from "@/lib/availability";
 
 export const PROFILE = {
   name: "Yogesh Sahu",
-  tagline: "Forward Deployed Engineer · LLM Training & Evaluation Lead",
+  tagline: "Forward Deployed Engineer, LLM Training & Evaluation Lead",
   pageTitle: "Yogesh Sahu: Forward Deployed Engineer & LLM Evaluation Lead",
   metaDescription:
     "Forward deployed engineer and LLM training & evaluation lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs at Turing. Open to remote, part-time contracts.",

@@ -178,15 +178,15 @@ export default function CredentialsWindow() {
     <div className="p-6">
       <div className="mb-6 flex items-center justify-between">
         <p
-          className="text-[10px] font-bold uppercase tracking-[0.2em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           Certifications and Education
         </p>
         <span
-          className="rounded-full px-2.5 py-1 text-[10px] font-bold"
+          className="rounded-full px-2.5 py-1 text-[13px] font-bold"
           style={{
-            fontFamily: "var(--font-mono)",
+            fontFamily: "var(--font-sans)",
             background: "var(--ys-accent)",
             color: "var(--ys-surface)",
           }}
@@ -201,8 +201,8 @@ export default function CredentialsWindow() {
             <div className="mb-3 flex items-center gap-2">
               <div className="h-px flex-1" style={{ background: "var(--ys-border)" }} />
               <span
-                className="shrink-0 text-[9px] font-bold uppercase tracking-[0.15em]"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+                className="shrink-0 text-[13px] font-bold"
+                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
               >
                 {category.title}
               </span>
@@ -213,7 +213,7 @@ export default function CredentialsWindow() {
               {category.items.map((item) => (
                 <article
                   key={item.name}
-                  className="group rounded-xl border p-3.5 transition-all"
+                  className="group rounded-xl border p-3.5 transition-[transform,opacity,box-shadow,border-color,background-color,color]"
                   style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)" }}
                 >
                   <div className="flex items-start gap-3">
@@ -227,7 +227,10 @@ export default function CredentialsWindow() {
                     >
                       {item.brandSlug ? (
                         <img
-                          src={`https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${item.brandSlug}/default.svg`}
+                          src={`/icons/${item.brandSlug}.svg`}
+                      width={16}
+                      height={16}
+                      loading="lazy"
                           alt={item.org}
                           className="h-5 w-5 object-contain"
                         />
@@ -243,13 +246,13 @@ export default function CredentialsWindow() {
                         {item.name}
                       </p>
                       <p
-                        className="mb-0.5 text-[8.5px] font-semibold uppercase tracking-[0.12em]"
-                        style={{ fontFamily: "var(--font-mono)", color: item.accent }}
+                        className="mb-0.5 text-[13px] font-semibold"
+                        style={{ fontFamily: "var(--font-sans)", color: item.accent }}
                       >
                         {item.org}
                       </p>
                       <p
-                        className="text-[12px] leading-[1.6]"
+                        className="text-[13px] leading-[1.6]"
                         style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
                       >
                         {item.detail}

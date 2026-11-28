@@ -4,7 +4,7 @@ import { founderPlaybooks } from "@/data/founder-playbooks";
 import { toolkit } from "@/data/toolkit";
 
 export const metadata: Metadata = {
-  title: "Resources — Yogesh Sahu",
+  title: "Resources",
   description:
     "Free resources for founders and builders — analytics, investors, playbooks, engineering tools and more. Free to explore, copy, download and use.",
   openGraph: {

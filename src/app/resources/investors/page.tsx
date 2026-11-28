@@ -4,7 +4,7 @@ import InvestorsSection from "@/components/resources/InvestorsSection";
 import investorsData from "@/data/investors.json";
 
 export const metadata: Metadata = {
-  title: "8,628+ Investor Directory — Yogesh Sahu",
+  title: "8,628+ Investor Directory",
   description:
     "A searchable directory of 8,600+ angels, VCs and funds with filtering, enrichment scores and a data dashboard. Built for founders raising in India and beyond.",
   openGraph: {

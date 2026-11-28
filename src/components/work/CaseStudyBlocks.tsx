@@ -42,8 +42,8 @@ function StatsBlockView({ block }: { block: StatBlock }) {
           style={{ borderColor: TONE_BORDER[item.tone ?? 'navy'] }}
         >
           <p
-            className="text-[10px] font-bold uppercase tracking-[0.12em]"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+            className="text-[13px] font-bold"
+            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             {item.label}
           </p>
@@ -55,8 +55,8 @@ function StatsBlockView({ block }: { block: StatBlock }) {
           </p>
           {item.sub && (
             <p
-              className="text-[10px]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              className="text-[13px]"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
             >
               {item.sub}
             </p>
@@ -75,8 +75,8 @@ function FlowBlockView({ block }: { block: FlowBlock }) {
     >
       {block.title && (
         <p
-          className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em]"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+          className="mb-3 text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
         >
           {block.title}
         </p>
@@ -87,9 +87,9 @@ function FlowBlockView({ block }: { block: FlowBlock }) {
             {row.map((node, ni) => (
               <div key={ni} className="flex items-center gap-2">
                 <div
-                  className="rounded-md border px-3 py-2 text-[12px]"
+                  className="rounded-md border px-3 py-2 text-[13px]"
                   style={{
-                    fontFamily: "var(--font-mono)",
+                    fontFamily: "var(--font-sans)",
                     borderColor: TONE_BORDER[node.tone ?? 'light'],
                     background: "var(--ys-surface)",
                     color: "var(--ys-text)",
@@ -98,7 +98,7 @@ function FlowBlockView({ block }: { block: FlowBlock }) {
                   <span className="font-bold">{node.label}</span>
                   {node.sublabel && (
                     <span
-                      className="ml-2 text-[10px]"
+                      className="ml-2 text-[13px]"
                       style={{ color: "var(--ys-text-soft)" }}
                     >
                       {node.sublabel}
@@ -111,7 +111,7 @@ function FlowBlockView({ block }: { block: FlowBlock }) {
                     className="text-[14px]"
                     style={{ color: "var(--ys-text-soft)" }}
                   >
-                    →
+                   
                   </span>
                 )}
               </div>
@@ -126,17 +126,17 @@ function FlowBlockView({ block }: { block: FlowBlock }) {
 function TableBlockView({ block }: { block: TableBlock }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-[12px]">
+      <table className="w-full text-[13px]">
         <thead>
           <tr>
             {block.headers.map((h, i) => (
               <th
                 key={i}
-                className={`border-b px-3 py-2 text-[10px] font-bold uppercase tracking-[0.1em] ${
+                className={`border-b px-3 py-2 text-[13px] font-bold ${
                   h.align === "right" ? "text-right" : "text-left"
                 }`}
                 style={{
-                  fontFamily: "var(--font-mono)",
+                  fontFamily: "var(--font-sans)",
                   color: "var(--ys-text-soft)",
                   borderColor: "var(--ys-border)",
                 }}
@@ -154,7 +154,7 @@ function TableBlockView({ block }: { block: TableBlock }) {
                   key={ci}
                   className={`border-b px-3 py-2 ${
                     block.headers[ci]?.align === "right" ? "text-right" : "text-left"
-                  } ${cell.mono ? "font-mono" : ""} ${cell.bold ? "font-bold" : ""}`}
+                  } ${cell.mono ? "font-sans" : ""} ${cell.bold ? "font-bold" : ""}`}
                   style={{
                     borderColor: "var(--ys-border)",
                     color:
@@ -163,7 +163,7 @@ function TableBlockView({ block }: { block: TableBlock }) {
                         : cell.tone === "red"
                         ? "#c0392b"
                         : "var(--ys-text)",
-                    fontFamily: cell.mono ? "var(--font-mono)" : "var(--font-body)",
+                    fontFamily: cell.mono ? "var(--font-sans)" : "var(--font-body)",
                   }}
                 >
                   {cell.value}
@@ -202,8 +202,8 @@ function CalloutBlockView({ block }: { block: CalloutBlock }) {
     >
       {block.title && (
         <p
-          className="mb-1 text-[10px] font-bold uppercase tracking-[0.12em]"
-          style={{ fontFamily: "var(--font-mono)", color: accent }}
+          className="mb-1 text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: accent }}
         >
           {block.title}
         </p>
@@ -224,7 +224,7 @@ function ProseBlockView({ block }: { block: ProseBlock }) {
     <div>
       {block.heading && (
         <h3
-          className="mb-2 text-[14px] font-bold uppercase tracking-[0.08em]"
+          className="mb-2 text-[14px] font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           {block.heading}
@@ -249,9 +249,9 @@ function TagsBlockView({ block }: { block: TagsBlock }) {
       {block.items.map((tag, i) => (
         <span
           key={i}
-          className="rounded border px-2 py-0.5 text-[10px]"
+          className="rounded border px-2 py-0.5 text-[13px]"
           style={{
-            fontFamily: "var(--font-mono)",
+            fontFamily: "var(--font-sans)",
             borderColor: TONE_BORDER[tag.tone ?? 'light'] === 'var(--ys-border)' ? "var(--ys-border)" : TONE_BORDER[tag.tone ?? 'light'],
             color: "var(--ys-text-soft)",
           }}
@@ -271,15 +271,15 @@ export default function CaseStudyBlocks({ sections }: { sections: CaseStudySecti
         <section key={si} className="mb-12">
           {(section.number || section.eyebrow) && (
             <p
-              className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em]"
-              style={{ fontFamily: "var(--font-mono)", color: "var(--ys-accent)" }}
+              className="mb-2 text-[13px] font-bold"
+              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
             >
               {section.number ? `${section.number}  ` : ""}
               {section.eyebrow}
             </p>
           )}
           <h2
-            className="mb-5 text-[22px] font-bold uppercase tracking-[0.02em]"
+            className="mb-5 text-[22px] font-bold"
             style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
           >
             {section.title}
