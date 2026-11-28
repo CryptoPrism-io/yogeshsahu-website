@@ -1,18 +1,19 @@
 # Yogesh Sahu
 
-> Founder, AI-native builder, and fractional CTO. I build and ship AI-native B2B and B2C products end-to-end — six production-grade apps in six months, not MVPs. Built AI infrastructure for Times of India, Barclays, and Isha Foundation. Co-founded two companies: CryptoPrism (crypto intelligence) and Trinetry Infotech (AI-native software + fractional CTO consulting).
+> Forward Deployed Engineer and LLM Training & Evaluation Lead. Neurodivergent (ADHD): hyperfocus, fast pattern-finding and quick context-switching are how I do my best work. At Turing (Nov 2025 – Nov 2026) I led org-wide packaging and delivery of LLM-training work for frontier AI-lab and AI-research clients: 10,000+ tasks across engagements worth $30M+, plus the evaluation and QA tooling behind them. Before that: Times of India, Barclays, and founder of CryptoPrism. Open to remote, part-time, async contracts.
 
 This is the machine-readable overview of yogeshsahu.xyz for AI agents and crawlers.
 
 ## Key facts
 
 - **Name:** Yogesh Sahu
-- **Role:** Founder · AI-Native Builder · CTO
+- **Role:** Forward Deployed Engineer · LLM Training & Evaluation Lead
+- **Now:** Engineering Manager, LLM Training Delivery — Turing (remote, Nov 2025 – Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
 - **Companies:** CryptoPrism (founder & CTO), Trinetry Infotech Pvt Ltd (managing director)
 - **Career:** Times of India (Chief Technological Architect), Barclays (ML Engineer, Fraud Analytics), Isha Foundation, MSc FinTech — University of Strathclyde
 - **Focus:** AI integration, fintech architecture, data pipelines, solution architecture, product engineering, cognitive AI, edtech
 - **Stack:** Python, TypeScript/React, FastAPI, Firebase, BigQuery, PostgreSQL, Redis, Binance API, GitHub Actions, Cloud Run
-- **Open to:** Architecture mandates · 5-day diagnostic · fractional CTO
+- **Open to:** Remote, part-time contracts — FDE, delivery lead, evaluation lead, expert reviewer
 
 ## Site sections
 

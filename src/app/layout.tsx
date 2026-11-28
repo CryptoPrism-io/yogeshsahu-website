@@ -1,3 +1,4 @@
+import { PROFILE } from "@/data/profile";
 import type { Metadata } from "next";
 import { JetBrains_Mono, Newsreader, Sora, Work_Sans } from "next/font/google";
 import { LazyMotion, domAnimation } from "framer-motion";
@@ -30,14 +31,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Yogesh Sahu — Fractional CTO & Solutions Architect",
-  description:
-    "Hands-On Chief Solutions Architect / Fractional CTO for AI, fintech, and data-heavy products. Discovery through delivery.",
+  title: PROFILE.pageTitle,
+  description: PROFILE.metaDescription,
   metadataBase: new URL("https://yogeshsahu.xyz"),
   openGraph: {
-    title: "Yogesh Sahu — Fractional CTO & Solutions Architect",
-    description:
-      "I scope, architect, code, and lead client-facing AI, fintech, and data-heavy engagements from discovery through delivery.",
+    title: PROFILE.pageTitle,
+    description: PROFILE.metaDescription,
     url: "https://yogeshsahu.xyz",
     siteName: "yogeshsahu.xyz",
     type: "website",
@@ -45,9 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yogesh Sahu — Fractional CTO & Solutions Architect",
-    description:
-      "Hands-on architecture, AI, fintech, and data-heavy product leadership.",
+    title: PROFILE.pageTitle,
+    description: PROFILE.metaDescription,
   },
   robots: {
     index: true,
@@ -68,10 +66,10 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Yogesh Sahu",
-    jobTitle: "Fractional CTO & Chief Solutions Architect",
+    jobTitle: "Forward Deployed Engineer & LLM Training and Evaluation Lead",
     url: "https://yogeshsahu.xyz",
     sameAs: [
-      "https://linkedin.com/in/yogeshsahu-",
+      PROFILE.links.linkedin,
       "https://github.com/CryptoPrism-io",
     ],
     worksFor: {
@@ -79,6 +77,10 @@ export default function RootLayout({
       name: "Trinetry Infotech Pvt Ltd",
     },
     knowsAbout: [
+      "LLM Training & Evaluation",
+      "RL Environments",
+      "Coding-Agent Evaluation",
+      "Forward Deployed Engineering",
       "AI Integration",
       "FinTech Architecture",
       "Data Pipelines",

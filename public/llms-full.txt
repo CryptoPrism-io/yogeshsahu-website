@@ -1,6 +1,6 @@
 # Yogesh Sahu — Full Site Content
 
-> Founder, AI-native builder, and fractional CTO. I build and ship AI-native B2B and B2C products end-to-end — six production-grade apps in six months, not MVPs. Built AI infrastructure for Times of India, Barclays, and Isha Foundation. Co-founded CryptoPrism and Trinetry Infotech.
+> Forward Deployed Engineer and LLM Training & Evaluation Lead. Neurodivergent (ADHD): hyperfocus, fast pattern-finding and quick context-switching are how I do my best work. At Turing (Nov 2025 – Nov 2026) I led org-wide packaging and delivery of LLM-training work for frontier AI-lab and AI-research clients: 10,000+ tasks across engagements worth $30M+, plus the evaluation and QA tooling behind them. Before that: Times of India, Barclays, and founder of CryptoPrism. Open to remote, part-time, async contracts.
 
 This file is the full-content version of yogeshsahu.xyz for AI agents and LLM crawlers.
 
@@ -9,7 +9,8 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 ## Who I am
 
 - **Name:** Yogesh Sahu
-- **Role:** Founder · AI-Native Builder · CTO
+- **Role:** Forward Deployed Engineer · LLM Training & Evaluation Lead
+- **Now:** Engineering Manager, LLM Training Delivery — Turing (remote, Nov 2025 – Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
 - **Companies:** CryptoPrism (founder & CTO), Trinetry Infotech Pvt Ltd (managing director)
 - **Experience:** Times of India (Chief Technological Architect — built AI Bharatverse), Barclays (ML Engineer, Fraud Analytics — ML pipelines for credit-card fraud detection), Isha Foundation (shipped Kari & Lost Shrines — 50K+ downloads, 2M+ social reach), University of Strathclyde (MSc FinTech, dissertation topper 82/100 — AML false positives 87% → 59%)
 - **First company:** Gamerz Nation at 22 — 7 franchises, $100K+ revenue in year one
@@ -17,7 +18,8 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 ## What I do
 
 - Ship AI-native B2B and B2C products end-to-end — six production-grade apps in six months
-- Act as a hands-on chief solutions architect / fractional CTO for teams moving faster than their systems
+- Forward deployed engineering and LLM training delivery: from client ask to shipped, verified deliverable
+- Evaluation and QA leadership: RL environments, coding-agent evaluation, rubric/verifier design, grader audits, task hardening, LLM-as-judge
 - Focus areas: AI integration, fintech architecture, data pipelines, solution architecture, product engineering, cognitive AI, edtech
 - Offer: 5-day architecture diagnostic (USD 999) → a 90-day execution plan
 
