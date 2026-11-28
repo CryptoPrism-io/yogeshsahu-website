@@ -15,8 +15,8 @@ type NavItem =
 const NAV_ITEMS: NavItem[] = [
   { id: "work", label: "Work", type: "link", href: "/work" },
   { id: "experience", label: "Experience", type: "window", windowId: "experience" },
+  { id: "projects", label: "Projects", type: "window", windowId: "projects" },
   { id: "capabilities", label: "Capabilities", type: "window", windowId: "capability-graph" },
-  { id: "terminal", label: "Terminal", type: "window", windowId: "terminal" },
   { id: "log", label: "Log", type: "link", href: "/log" },
 ];
 

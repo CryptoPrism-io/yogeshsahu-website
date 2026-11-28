@@ -17,6 +17,8 @@ export interface ProofLink {
   label: string;
   href: string;
   note: string;
+  /** Headline number for the proof, e.g. "10,000+". */
+  stat?: string;
   openWindow?: string;
 }
 
@@ -60,110 +62,76 @@ export const CAPABILITIES: Record<CapabilityId, CapabilityConfig> = {
     proofs: [
       {
         label: "Grading at scale",
+        stat: "50,000+",
         href: "/projects/grading-at-scale",
         note: "Audited 1,000+ task packages and 50,000+ grading criteria for weak or leaky graders.",
       },
       {
-        label: "Hardening RL tasks",
-        href: "/projects/rl-task-hardening",
-        note: "Made too-easy tasks measure real skill; second reviewer on hidden grading checks.",
+        label: "10 delivered tasks",
+        stat: "1/40",
+        href: "/work/tasks",
+        note: "Hard tasks from a ~5,000-task delivery; a frontier model fully passed 1 of 40 runs.",
       },
       {
-        label: "Delivery engine",
-        href: "/projects/llm-delivery-engine",
-        note: "10,000+ LLM-training tasks across $30M+ of engagements, proposal to final package.",
+        label: "Hardening RL tasks",
+        stat: "2×",
+        href: "/projects/rl-task-hardening",
+        note: "Made too-easy tasks measure real skill; second reviewer on hidden grading checks.",
       },
     ],
   },
   finance: {
-    name: "Finance",
-    title: "FinTech and market systems under real operating pressure",
+    name: "FinTech & Data",
+    title: "Data platforms and ML for markets and money",
     summary:
-      "This node covers financial systems, market context, pricing logic, signal design, and data products built for actual trading and analytical workflows.",
-    skills: ["FinTech", "Quant Systems", "Pricing Logic", "Market Data", "Decision Tools"],
+      "Pipelines, APIs and models for financial data: on-chain analytics at a billion datapoints a day, ML trading signals, and fraud ML at a bank.",
+    skills: ["Market Data Pipelines", "BigQuery", "Time-Series ML", "Fraud ML", "Trading Signals"],
     subdomains: [
-      { id: "markets", label: "Markets", detail: "Live market context, trading surfaces, and financial product logic." },
-      { id: "pricing", label: "Pricing", detail: "Modeling decisions, valuation framing, and risk-aware system behavior." },
-      { id: "signals", label: "Signals", detail: "Indicators, screening, and analytical workflows for operator decisions." },
+      { id: "markets", label: "Markets", detail: "Market and on-chain data products used for real trading decisions." },
+      { id: "pricing", label: "Risk", detail: "Fraud detection ML on large card-transaction datasets at Barclays." },
+      { id: "signals", label: "Signals", detail: "Forecasting and sentiment signals wired into live trading." },
     ],
     color: "var(--ys-accent)",
     proofs: [
-      {
-        label: "On-chain Analytics",
-        href: "/projects/cryptoprism-onchain",
-        note: "1B+ datapoints/day across 100+ coins via BigQuery pipeline.",
-      },
-      {
-        label: "CryptoPrism API",
-        href: "/projects/cryptoprism-api",
-        note: "FastAPI microservices for analytics and trading endpoints.",
-      },
-      {
-        label: "TimesFM Bot",
-        href: "/projects/timesfm-trading-bot",
-        note: "ML-powered trading signals across 100 coins.",
-      },
+      { label: "On-chain Analytics", stat: "1B+/day", href: "/projects/cryptoprism-onchain", note: "Datapoints across 100+ assets through a BigQuery pipeline." },
+      { label: "TimesFM 100-coin bot", stat: "100", href: "/projects/timesfm-trading-bot", note: "Coins with Google TimesFM forecasts turned into live signals." },
+      { label: "CryptoPrism API", stat: "<50ms", href: "/projects/cryptoprism-api", note: "p99 latency on FastAPI analytics and trading endpoints." },
     ],
   },
   leadership: {
-    name: "Leadership",
-    title: "Discovery, influence, and delivery ownership without waiting for formal authority",
+    name: "Delivery Leadership",
+    title: "Turning a client ask into a shipped, verified deliverable",
     summary:
-      "This is the consulting and operator layer: framing the problem, aligning stakeholders, leading discovery, and keeping execution commercially credible.",
-    skills: ["Discovery", "SOW Thinking", "Stakeholder Alignment", "Execution Clarity", "Influence"],
+      "Scoping, standards and QA gates that let many people ship to one bar: at Turing, at Times of India, and in my own companies.",
+    skills: ["Scoping & Proposals", "Packaging Standards", "QA Gates", "Team Leadership", "Stakeholder Management"],
     subdomains: [
-      { id: "discovery", label: "Discovery", detail: "Problem framing, discovery sessions, and engagement definition." },
-      { id: "alignment", label: "Align", detail: "Cross-functional trust, expectation management, and direction setting." },
-      { id: "delivery", label: "Delivery", detail: "Execution pressure, sequencing, and keeping delivery commercially credible." },
+      { id: "discovery", label: "Scope", detail: "From proposal to a plan the client and the team both sign up to." },
+      { id: "alignment", label: "Standards", detail: "One packaging bar and clear handoffs across teams." },
+      { id: "delivery", label: "Ship", detail: "Delivery at volume without the quality bar slipping." },
     ],
     color: "var(--ys-highlight)",
     proofs: [
-      {
-        label: "Kari Mobile Game",
-        href: "https://apps.apple.com/app/kari-and-the-lost-shrines",
-        note: "Shipped on minimal budget through vision alignment and fast execution.",
-      },
-      {
-        label: "CryptoPrism Platform",
-        href: "https://cryptoprism.io",
-        note: "Product direction, delivery judgment, and ongoing system ownership.",
-      },
-      {
-        label: "Open Profile",
-        href: "",
-        openWindow: "about",
-        note: "Leadership context, consulting fit, and working style.",
-      },
+      { label: "Delivery engine", stat: "$30M+", href: "/projects/llm-delivery-engine", note: "Engagements delivered at Turing, proposal to final package." },
+      { label: "AI Bharatverse", stat: "6 mo", href: "/projects/ai-bharatverse", note: "Concept to launch for Times of India as Chief Technological Architect." },
+      { label: "Kari and the Lost Shrines", stat: "50K+", href: "/projects/kari", note: "Downloads for a mobile game shipped at Isha Foundation." },
     ],
   },
   technology: {
-    name: "Technology",
-    title: "Hands-on architecture, AI-native systems, and production-grade execution",
+    name: "Applied AI Engineering",
+    title: "Hands-on AI products, from agent pipeline to production",
     summary:
-      "This node is the technical core: architecture decisions, AI integration, APIs, data pipelines, and the ability to stay close to code while leading the system.",
-    skills: ["Architecture", "AI Systems", "FastAPI", "PostgreSQL", "Cloud Data"],
+      "Python and TypeScript, LLM agents, RAG and cloud infrastructure. I still write the code: these are products I built end to end.",
+    skills: ["Python", "TypeScript / React", "LangChain & Agents", "RAG", "FastAPI", "GCP & AWS"],
     subdomains: [
-      { id: "ai", label: "AI", detail: "Applied AI flows, orchestration, and product-level integration." },
-      { id: "data", label: "Data", detail: "Pipelines, schemas, movement, and analytical system design." },
-      { id: "systems", label: "Systems", detail: "Architecture, APIs, reliability, and production execution." },
+      { id: "ai", label: "Agents", detail: "Multi-agent LLM pipelines inside real products." },
+      { id: "data", label: "Data", detail: "Pipelines, schemas and storage that the products run on." },
+      { id: "systems", label: "Systems", detail: "APIs, deployment and reliability on GCP and AWS." },
     ],
     color: "#4a7da5",
     proofs: [
-      {
-        label: "Pratyaksha",
-        href: "/projects/pratyaksha",
-        note: "4-agent AI journaling pipeline in production.",
-      },
-      {
-        label: "News Engine",
-        href: "/projects/cryptoprism-news-fetcher",
-        note: "AI-aware content and signal pipeline feeding spot trading.",
-      },
-      {
-        label: "AI Bharatverse",
-        href: "/projects/ai-bharatverse",
-        note: "Interactive AI platform for Indian history. Built for Times of India.",
-      },
+      { label: "Pratyaksha", stat: "4 agents", href: "/projects/pratyaksha", note: "AI journaling app on a 4-agent LLM pipeline." },
+      { label: "GyanMarg", stat: "Live", href: "/projects/gyanmarg", note: "EdTech platform with real-time sync and AI study tools." },
+      { label: "AI Bharatverse", stat: "Shipped", href: "/projects/ai-bharatverse", note: "Interactive AI history platform, shipped end to end." },
     ],
   },
 };

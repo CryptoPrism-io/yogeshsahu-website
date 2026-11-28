@@ -6,6 +6,11 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { rhythmDelays } from "@/lib/motion";
 import { trackEvent } from "@/lib/analytics";
 import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
+import { EXPERIENCE } from "@/data/experience";
+import { projects } from "@/lib/projects";
+
+const LANDING_PROJECT_IDS = ["cryptoprism-onchain", "pratyaksha", "gyanmarg", "ai-bharatverse", "timesfm-trading-bot", "kari"];
+const LANDING_PROJECTS = LANDING_PROJECT_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 
 const EASE = "cubic-bezier(.16,.84,.44,1)";
 const MONO = "var(--font-mono)";
@@ -58,6 +63,25 @@ function CountUp({ proof, delay }: { proof: (typeof PROFILE.proofs)[number]; del
   }, [proof, delay]);
   // Final value is the server-rendered text, so no-JS and screenshots read correctly.
   return <span ref={ref}>{formatProof(proof)}</span>;
+}
+
+function SectionRule({ delay, title, action, onAction }: { delay: number; title: string; action: string; onAction: () => void }) {
+  return (
+    <>
+      <div style={{ ...RULE(delay), marginTop: 22 }} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "14px 0 10px" }}>
+        <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--ys-text)" }}>{title}</span>
+        <button
+          type="button"
+          onClick={onAction}
+          className="focus-ring"
+          style={{ all: "unset", cursor: "pointer", fontFamily: MONO, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ys-accent-strong)" }}
+        >
+          {action}
+        </button>
+      </div>
+    </>
+  );
 }
 
 export default function LaunchDeck({ onOpen }: { onOpen: (id: string) => void }) {
@@ -304,31 +328,44 @@ export default function LaunchDeck({ onOpen }: { onOpen: (id: string) => void })
           </a>
         </div>
 
-        {/* before turing + secondary routes */}
-        <div style={{ ...RULE(R[9]), marginTop: 20 }} />
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            gap: 16,
-            flexWrap: "wrap",
-            paddingTop: 14,
-            animation: `ip-fade .6s ease ${R[9]}s both`,
-          }}
-        >
-          <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5, color: "var(--ys-text-soft)", maxWidth: "62ch" }}>
-            {PROFILE.beforeTuring}
-          </p>
-          <span style={{ display: "inline-flex", gap: 14, ...mono(10, "0.12em", "var(--ys-text-soft)") }}>
-            <button type="button" onClick={() => onOpen("experience")} className="focus-ring" style={{ all: "unset", cursor: "pointer", ...mono(10, "0.12em", "var(--ys-accent-strong)") }}>
-              Experience →
-            </button>
-            <Link href="/work/tasks" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>
-              10 delivered tasks →
+        {/* experience — compact, newest first */}
+        <SectionRule delay={R[9]} title="Experience" action="Full timeline →" onAction={() => onOpen("experience")} />
+        <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {EXPERIENCE.filter((e) => !e.company.includes("Business School")).map((e) => (
+            <li
+              key={e.company + e.period}
+              style={{ display: "grid", gridTemplateColumns: "150px 1fr", gap: 16, padding: "9px 0", borderTop: "1px solid var(--ys-surface-muted)" }}
+            >
+              <span style={mono(10, "0.08em", "var(--ys-text-soft)")}>{e.period}</span>
+              <span style={{ fontSize: 14, color: "var(--ys-text)" }}>
+                <b style={{ fontFamily: HEAD, fontWeight: 600 }}>{e.role}</b>
+                <span style={{ color: "var(--ys-text-soft)" }}> · {e.company}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        {/* projects — product work, with links */}
+        <SectionRule delay={R[9]} title="Projects" action="All projects →" onAction={() => onOpen("projects")} />
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 14 }}>
+          {LANDING_PROJECTS.map((p) => (
+            <Link key={p.id} href={`/projects/${p.id}`} className="ip-lift focus-ring" style={{ textDecoration: "none", display: "block" }}>
+              <span style={{ position: "relative", display: "block", aspectRatio: "16 / 9", background: "var(--ys-surface-muted)", border: "1px solid var(--ys-border)", overflow: "hidden" }}>
+                {p.image && <Image src={p.image} alt="" fill sizes="260px" style={{ objectFit: "cover" }} />}
+              </span>
+              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginTop: 8 }}>
+                <span style={{ fontFamily: HEAD, fontWeight: 600, fontSize: 14, color: "var(--ys-text)" }}>{p.name}</span>
+                <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 13, color: "var(--ys-accent)", whiteSpace: "nowrap" }}>{p.stat}</span>
+              </span>
+              <span style={{ display: "block", ...mono(9, "0.08em", "var(--ys-text-soft)"), marginTop: 2 }}>{p.statLabel}</span>
             </Link>
-          </span>
+          ))}
         </div>
+        <p style={{ margin: "18px 0 0", ...mono(10, "0.12em", "var(--ys-text-soft)") }}>
+          <Link href="/work/tasks" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>10 delivered LLM-training tasks →</Link>
+          <span style={{ color: "#c9ad97" }}> · </span>
+          <Link href="/log" style={{ color: "var(--ys-accent-strong)", textDecoration: "none" }}>Log →</Link>
+        </p>
       </article>
     </section>
   );

@@ -8,7 +8,8 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { featuredProjects } from "@/lib/projects";
+import { featuredProjects, projects } from "@/lib/projects";
+import { EXPERIENCE } from "@/data/experience";
 import MobileNav from "@/components/layout/MobileNav";
 import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
@@ -115,96 +116,6 @@ function SectionHead({ kicker, title }: { kicker: string; title: string }) {
   );
 }
 
-/* ── merged ventures + track record (each fact appears once) ──────────── */
-const VENTURES: { name: string; role: string; metric: string; metricColor: string; body: string }[] = [
-  {
-    name: "CryptoPrism",
-    role: "Founder & CTO",
-    metric: "1B+ / day",
-    metricColor: "var(--ys-highlight)",
-    body: "On-chain analytics over 1B+ datapoints a day across 100+ assets: FastAPI on Cloud Run, BigQuery pipelines, TimesFM ML signals.",
-  },
-  {
-    name: "Trinetry Infotech",
-    role: "Founder & Lead Engineer",
-    metric: "Agentic AI",
-    metricColor: "var(--ys-accent)",
-    body: "AI SaaS products with agent pipelines (Pratyaksha, GyanMarg) and an agentic ERP/CRM that automates SME invoicing and outreach.",
-  },
-];
-
-const TRACK: { k: string; v: string; d: string }[] = [
-  { k: "Kari · Isha Foundation", v: "50K+", d: "Mobile game, 50,000+ downloads, 4.5★." },
-  { k: "Gamerz Nation", v: "100K+", d: "First startup at 22 — 7 franchises, 100K+ first-year revenue." },
-  { k: "Times of India", v: "Chief Architect", d: "Built AI Bharatverse — interactive AI history platform." },
-  { k: "Barclays", v: "ML · Fraud", d: "ML pipelines for credit-card fraud detection at scale." },
-  { k: "Strathclyde", v: "MSc FinTech", d: "Merit, dissertation topper (82/100). AML false positives 87% → 59%." },
-];
-
-function VenturesSection() {
-  return (
-    <Reveal margin="-40px">
-      <section id="mobile-ventures">
-        <SectionHead kicker="Before Turing" title="Ventures & track record" />
-
-      {VENTURES.map((v) => (
-        <div
-          key={v.name}
-          className="border-t px-[22px] pb-6 pt-5"
-          style={{ borderColor: "var(--ys-surface-muted)" }}
-        >
-          <div className="flex items-baseline justify-between">
-            <span style={mono(11, "0.14em", "var(--ys-text)")}>{v.name}</span>
-            <span style={mono(9.5, "0.12em", "var(--ys-text-soft)")}>{v.role}</span>
-          </div>
-          <div
-            style={{
-              fontFamily: HEAD,
-              fontWeight: 700,
-              fontSize: "clamp(34px,10.5vw,46px)",
-              color: v.metricColor,
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-              margin: "10px 0 12px",
-            }}
-          >
-            {v.metric}
-          </div>
-          <p style={{ fontFamily: BODY, fontSize: 14, lineHeight: 1.55, color: "var(--ys-text)" }}>{v.body}</p>
-        </div>
-      ))}
-
-      {/* track record — one line each, no cards */}
-      <div className="border-t px-[22px] pb-2 pt-6" style={{ borderColor: "var(--ys-surface-muted)" }}>
-        <div style={mono(9.5, "0.2em", "var(--ys-text-soft)")}>Track Record</div>
-      </div>
-      {TRACK.map((t) => (
-        <div
-          key={t.k}
-          className="px-[22px] py-[15px]"
-          style={{ borderTop: "1px solid var(--ys-surface-muted)" }}
-        >
-          <div className="flex items-baseline justify-between gap-4">
-            <span
-              className="text-[14px] font-bold"
-              style={{ fontFamily: HEAD, color: "var(--ys-text)", letterSpacing: "-0.01em" }}
-            >
-              {t.k}
-            </span>
-            <span className="shrink-0" style={mono(10, "0.1em", "var(--ys-accent)")}>
-              {t.v}
-            </span>
-          </div>
-          <p className="mt-1 text-[12.5px]" style={{ fontFamily: BODY, lineHeight: 1.5, color: "var(--ys-text-soft)" }}>
-            {t.d}
-          </p>
-        </div>
-      ))}
-    </section>
-    </Reveal>
-  );
-}
-
 /* ── selected work — 3 featured projects as editorial rows ────────────── */
 function SelectedWork() {
   const reel = featuredProjects.slice(0, 3);
@@ -262,14 +173,6 @@ function SelectedWork() {
         <span style={mono(12, "0.14em", "var(--ys-surface)")}>See 10 delivered tasks</span>
         <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
       </Link>
-      <Link
-        href="/work"
-        className="focus-ring flex items-center justify-between border-t px-[22px] py-[19px]"
-        style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
-      >
-        <span style={mono(12, "0.14em", "var(--ys-surface)")}>See all case studies</span>
-        <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
-      </Link>
 
       {/* writing + resources cross-links */}
       <div className="border-t" style={{ borderColor: "var(--ys-surface-muted)" }}>
@@ -308,6 +211,57 @@ function SelectedWork() {
         </Link>
       </div>
     </section>
+    </Reveal>
+  );
+}
+
+/* ── product projects, with images ───────────────────────────────────── */
+const PRODUCT_IDS = ["cryptoprism-onchain", "pratyaksha", "gyanmarg", "ai-bharatverse", "timesfm-trading-bot", "kari"];
+const PRODUCTS = PRODUCT_IDS.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+
+function ProjectsSection() {
+  return (
+    <Reveal margin="-40px">
+      <section id="mobile-projects">
+        <SectionHead kicker="Built end to end" title="Projects" />
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 px-[22px] pb-6">
+          {PRODUCTS.map((p) => (
+            <Link key={p.id} href={`/projects/${p.id}`} className="block">
+              <span className="relative block aspect-video overflow-hidden" style={{ background: "var(--ys-surface-muted)", border: "1px solid var(--ys-border)" }}>
+                {p.image && <Image src={p.image} alt="" fill sizes="170px" className="object-cover" />}
+              </span>
+              <span className="mt-2 block text-[14px] font-bold leading-tight" style={{ fontFamily: HEAD, color: "var(--ys-text)" }}>{p.name}</span>
+              <span className="mt-0.5 block" style={mono(9, "0.06em", "var(--ys-accent)")}>{p.stat} {p.statLabel}</span>
+            </Link>
+          ))}
+        </div>
+        <Link
+          href="/work"
+          className="focus-ring flex items-center justify-between border-t px-[22px] py-[19px]"
+          style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
+        >
+          <span style={mono(12, "0.14em", "var(--ys-surface)")}>See all case studies</span>
+          <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
+        </Link>
+      </section>
+    </Reveal>
+  );
+}
+
+/* ── experience, shared with the desktop window ──────────────────────── */
+function ExperienceSection() {
+  return (
+    <Reveal margin="-40px">
+      <section id="mobile-experience">
+        <SectionHead kicker="Newest first" title="Experience" />
+        {EXPERIENCE.map((e) => (
+          <div key={e.company + e.period} className="border-t px-[22px] py-[15px]" style={{ borderColor: "var(--ys-surface-muted)" }}>
+            <div style={mono(9.5, "0.1em", "var(--ys-text-soft)")}>{e.period}</div>
+            <div className="mt-1 text-[15px] font-bold leading-snug" style={{ fontFamily: HEAD, color: "var(--ys-text)" }}>{e.role}</div>
+            <div className="text-[13.5px]" style={{ fontFamily: BODY, color: "var(--ys-accent-strong)" }}>{e.company}</div>
+          </div>
+        ))}
+      </section>
     </Reveal>
   );
 }
@@ -672,8 +626,9 @@ export default function MobileHome() {
 
         {/* ============ CONTENT ============ */}
         <SelectedWork />
+        <ProjectsSection />
+        <ExperienceSection />
         <HireSection />
-        <VenturesSection />
         <DiagnosticSection />
       </div>
 
