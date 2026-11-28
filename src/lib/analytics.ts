@@ -2,6 +2,7 @@
 
 type EventName =
   | "diagnostic_click"
+  | "hire_click"
   | "project_open"
   | "dock_open"
   | "contact_click"

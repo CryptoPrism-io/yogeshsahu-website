@@ -1,25 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Award, Briefcase, Mail, PenLine, User } from "lucide-react";
-import AboutWindow from "./AboutWindow";
+import { Award, Handshake, Mail } from "lucide-react";
 import DiagnosticWindow from "./DiagnosticWindow";
 import ContactWindow from "./ContactWindow";
 import CredentialsWindow from "./CredentialsWindow";
-import ExperienceWindow from "./ExperienceWindow";
+import WorkWithMe from "./WorkWithMe";
 
-type TabId = "about" | "offer" | "credentials" | "experience" | "contact";
+type TabId = "hire" | "credentials" | "contact";
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: "about", label: "About", icon: <User size={13} strokeWidth={1.8} /> },
-  { id: "offer", label: "Work With Me", icon: <PenLine size={13} strokeWidth={1.8} /> },
+  { id: "hire", label: "Work with me", icon: <Handshake size={13} strokeWidth={1.8} /> },
   { id: "credentials", label: "Credentials", icon: <Award size={13} strokeWidth={1.8} /> },
-  { id: "experience", label: "Experience", icon: <Briefcase size={13} strokeWidth={1.8} /> },
   { id: "contact", label: "Contact", icon: <Mail size={13} strokeWidth={1.8} /> },
 ];
 
 export default function EngageWindow() {
-  const [tab, setTab] = useState<TabId>("about");
+  const [tab, setTab] = useState<TabId>("hire");
 
   return (
     <div className="flex h-full flex-col">
@@ -28,7 +25,7 @@ export default function EngageWindow() {
         className="flex flex-shrink-0 items-center gap-1 border-b px-3 pt-3"
         style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface)" }}
         role="tablist"
-        aria-label="About and contact"
+        aria-label="Work with me"
       >
         {TABS.map((t) => {
           const active = tab === t.id;
@@ -55,10 +52,21 @@ export default function EngageWindow() {
 
       {/* tab content */}
       <div className="flex-1 overflow-y-auto">
-        {tab === "about" && <AboutWindow hideHeader />}
-        {tab === "offer" && <DiagnosticWindow onStart={() => setTab("contact")} />}
+        {tab === "hire" && (
+          <>
+            <WorkWithMe />
+            <div className="border-t" style={{ borderColor: "var(--ys-border)" }}>
+              <p
+                className="px-[30px] pt-6 text-[10px] uppercase tracking-[0.16em]"
+                style={{ fontFamily: "var(--font-mono)", color: "var(--ys-text-soft)" }}
+              >
+                Also available: a fixed-scope architecture diagnostic
+              </p>
+              <DiagnosticWindow onStart={() => setTab("contact")} />
+            </div>
+          </>
+        )}
         {tab === "credentials" && <CredentialsWindow />}
-        {tab === "experience" && <ExperienceWindow />}
         {tab === "contact" && <ContactWindow />}
       </div>
     </div>
