@@ -60,19 +60,21 @@ export default function WorkWithMe({ compact = false }: { compact?: boolean }) {
         <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--ys-highlight)" }} />
         {AVAILABILITY_LINE}
       </p>
-      <h2
-        style={{
-          margin: "0 0 22px",
-          fontFamily: HEAD,
-          fontWeight: 700,
-          fontSize: compact ? 28 : 34,
-          lineHeight: 1.05,
-          letterSpacing: "-0.02em",
-          color: "var(--ys-text)",
-        }}
-      >
-        Work with me
-      </h2>
+      {!compact && (
+        <h2
+          style={{
+            margin: "0 0 22px",
+            fontFamily: HEAD,
+            fontWeight: 700,
+            fontSize: 34,
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+            color: "var(--ys-text)",
+          }}
+        >
+          Work with me
+        </h2>
+      )}
 
       <div style={{ display: "grid", gridTemplateColumns: compact ? "1fr" : "1.3fr 1fr", gap: 26 }}>
         <section>
@@ -107,7 +109,7 @@ export default function WorkWithMe({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: compact ? "1fr 1fr" : "repeat(4, auto)", gap: 8, marginTop: 26, justifyContent: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: compact ? "repeat(3, 1fr)" : "repeat(4, auto)", gap: 8, marginTop: 26, justifyContent: "start" }}>
         {actions.map((a) => (
           <a
             key={a.label}

@@ -1,50 +1,40 @@
 "use client";
 
-import { CURRENT_MONTH_YEAR } from "@/lib/availability";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import {
   useEffect,
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode,
-  type RefObject,
 } from "react";
 import { featuredProjects } from "@/lib/projects";
 import MobileNav from "@/components/layout/MobileNav";
 import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
+import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
+import WorkWithMePanel from "@/components/windows/WorkWithMe";
 
 const MONO = "var(--font-mono)";
 const HEAD = "var(--font-headline)";
 const BODY = "var(--font-body)";
 const SERIF = "var(--font-serif-display)";
 const EASE = "cubic-bezier(.16,.84,.44,1)";
-const REVEAL = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 } };
-const REVEAL_T = { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const };
 
-/* ── count-up, ported from the desktop identity panel ────────────────── */
+/* ── count-up for the three proofs; server text is the final value ──── */
 const easeOutExpo = (x: number) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
 
-function useCountUp(target: number, suffix: string, dur: number, delay: number) {
-  const ref = useRef<HTMLDivElement>(null);
+function ProofNumber({ proof, delay }: { proof: (typeof PROFILE.proofs)[number]; delay: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      el.textContent = target + suffix;
-      return;
-    }
+    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const id = setTimeout(() => {
       const start = performance.now();
       const step = (now: number) => {
-        const p = Math.min(1, (now - start) / dur);
-        el.textContent = Math.round(easeOutExpo(p) * target) + suffix;
+        const p = Math.min(1, (now - start) / 1000);
+        el.textContent = formatProof(proof, Math.round(easeOutExpo(p) * proof.value));
         if (p < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
@@ -53,45 +43,8 @@ function useCountUp(target: number, suffix: string, dur: number, delay: number) 
       clearTimeout(id);
       cancelAnimationFrame(raf);
     };
-  }, [target, suffix, dur, delay]);
-  return ref;
-}
-
-/* ── typewriter CTA ─────────────────────────────────────────────────── */
-const CTA_PHRASES = ["Let's Talk", "Work With Me", "Deep Dive", "Connect Now"];
-
-function useTypewriter(phrases: string[], typeMs = 60, holdMs = 1300, deleteMs = 30) {
-  const [text, setText] = useState("");
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [phase, setPhase] = useState<"typing" | "holding" | "deleting">("typing");
-
-  useEffect(() => {
-    const phrase = phrases[phraseIdx];
-    let timer: ReturnType<typeof setTimeout>;
-
-    if (phase === "typing") {
-      if (text.length < phrase.length) {
-        timer = setTimeout(() => setText(phrase.slice(0, text.length + 1)), typeMs);
-      } else {
-        timer = setTimeout(() => setPhase("holding"), holdMs);
-      }
-    } else if (phase === "holding") {
-      timer = setTimeout(() => setPhase("deleting"), holdMs);
-    } else {
-      if (text.length > 0) {
-        timer = setTimeout(() => setText(phrase.slice(0, text.length - 1)), deleteMs);
-      } else {
-        timer = setTimeout(() => {
-          setPhraseIdx((i) => (i + 1) % phrases.length);
-          setPhase("typing");
-        }, 200);
-      }
-    }
-
-    return () => clearTimeout(timer);
-  }, [text, phraseIdx, phase, phrases, typeMs, holdMs, deleteMs]);
-
-  return text;
+  }, [proof, delay]);
+  return <span ref={ref}>{formatProof(proof)}</span>;
 }
 
 /* ── live IST clock, ported from the desktop deck ────────────────────── */
@@ -130,40 +83,8 @@ function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ── rotating pitch — four angles on who I am, then the diagnostic CTA ── */
-const PITCH: { lead: string; em: string }[] = [
-  {
-    lead: "I build and ship AI-native B2B & B2C products end-to-end — six production-grade apps in six months,",
-    em: "not MVPs.",
-  },
-  {
-    lead: "Two companies founded, products in market. When I consult I bring founder-level ownership —",
-    em: "not slide decks.",
-  },
-  {
-    lead: "A 72-petabyte pipeline you can query in plain language — 1B+ datapoints a day across",
-    em: "100+ coins.",
-  },
-  {
-    lead: "Times of India · Barclays · Isha · Strathclyde — enterprise rigor at",
-    em: "founder speed.",
-  },
-];
-const PITCH_MS = 3900;
-
-function RotatingPitch() {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (reduce || paused) return;
-    const id = setInterval(() => setI((p) => (p + 1) % PITCH.length), PITCH_MS);
-    return () => clearInterval(id);
-  }, [reduce, paused]);
-
-  const active = PITCH[i];
-
+/* ── opener: who I am, said once ───────────────────────────────────── */
+function Opener() {
   return (
     <div
       className="px-[22px] py-6"
@@ -173,59 +94,8 @@ function RotatingPitch() {
         borderBottom: "1px solid rgba(42,23,15,.2)",
         animation: `ip-fade .8s ease .36s both`,
       }}
-      onPointerDown={() => setPaused(true)}
-      onPointerUp={() => setPaused(false)}
-      onPointerLeave={() => setPaused(false)}
     >
-      <div style={{ minHeight: 108 }} className="flex items-start">
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={i}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.42, ease: [0.16, 0.84, 0.44, 1] }}
-            style={{ fontFamily: BODY, fontSize: 16.5, lineHeight: 1.5, color: "#fff8f1" }}
-          >
-            {active.lead}{" "}
-            <em
-              style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 18.5, color: "#ffd9c2" }}
-            >
-              {active.em}
-            </em>
-          </motion.p>
-        </AnimatePresence>
-      </div>
-
-      {/* progress segments — fill on the active statement, bright once seen */}
-      <div className="mt-[18px] flex gap-1.5" role="tablist" aria-label="About Yogesh">
-        {PITCH.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setI(idx)}
-            role="tab"
-            aria-selected={idx === i}
-            aria-label={`Statement ${idx + 1} of ${PITCH.length}`}
-            className="h-[4px] flex-1 overflow-hidden"
-            style={{ background: "rgba(255,248,241,.24)" }}
-          >
-            {idx < i && <span className="block h-full w-full" style={{ background: "rgba(255,248,241,.7)" }} />}
-            {idx === i &&
-              (reduce ? (
-                <span className="block h-full w-full" style={{ background: "#fff8f1" }} />
-              ) : (
-                <motion.span
-                  key={i}
-                  className="block h-full"
-                  style={{ background: "#fff8f1" }}
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: PITCH_MS / 1000, ease: "linear" }}
-                />
-              ))}
-          </button>
-        ))}
-      </div>
+      <p style={{ fontFamily: BODY, fontSize: 16.5, lineHeight: 1.55, color: "#fff8f1", margin: 0 }}>{PROFILE.opener}</p>
     </div>
   );
 }
@@ -250,21 +120,21 @@ const VENTURES: { name: string; role: string; metric: string; metricColor: strin
   {
     name: "CryptoPrism",
     role: "Founder & CTO",
-    metric: "72 PB+",
+    metric: "1B+ / day",
     metricColor: "var(--ys-highlight)",
-    body: "Full-stack crypto intelligence — on-chain analytics, ML trading signals via TimesFM, and a 72-petabyte pipeline queryable in plain language.",
+    body: "On-chain analytics over 1B+ datapoints a day across 100+ assets: FastAPI on Cloud Run, BigQuery pipelines, TimesFM ML signals.",
   },
   {
     name: "Trinetry Infotech",
-    role: "Managing Director",
+    role: "Founder & Lead Engineer",
     metric: "Agentic AI",
     metricColor: "var(--ys-accent)",
-    body: "Technology consultancy building AI-powered SaaS and fractional-CTO consulting — replacing manual SME workflows with agentic AI.",
+    body: "AI SaaS products with agent pipelines (Pratyaksha, GyanMarg) and an agentic ERP/CRM that automates SME invoicing and outreach.",
   },
 ];
 
 const TRACK: { k: string; v: string; d: string }[] = [
-  { k: "Kari · Isha Foundation", v: "2M+ reach", d: "50K+ downloads; 2M social reach in 2020." },
+  { k: "Kari · Isha Foundation", v: "50K+", d: "Mobile game, 50,000+ downloads, 4.5★." },
   { k: "Gamerz Nation", v: "100K+", d: "First startup at 22 — 7 franchises, 100K+ first-year revenue." },
   { k: "Times of India", v: "Chief Architect", d: "Built AI Bharatverse — interactive AI history platform." },
   { k: "Barclays", v: "ML · Fraud", d: "ML pipelines for credit-card fraud detection at scale." },
@@ -275,14 +145,7 @@ function VenturesSection() {
   return (
     <Reveal margin="-40px">
       <section id="mobile-ventures">
-        <SectionHead kicker="Founder · 2× Company" title="Ventures" />
-      <p
-        className="px-[22px] pb-2"
-        style={{ fontFamily: BODY, fontSize: 15, lineHeight: 1.6, color: "var(--ys-text-soft)" }}
-      >
-        Builder first. Two companies founded, products shipped to market — operating at the
-        intersection of AI, fintech, and data infrastructure.
-      </p>
+        <SectionHead kicker="Before Turing" title="Ventures & track record" />
 
       {VENTURES.map((v) => (
         <div
@@ -348,12 +211,12 @@ function SelectedWork() {
   return (
     <Reveal margin="-40px">
       <section id="mobile-work">
-        <SectionHead kicker="12 Case Studies · 3 Clusters" title="Selected Work" />
+        <SectionHead kicker="AI training & evaluation" title="Selected work" />
       <p
         className="px-[22px] pb-2"
         style={{ fontFamily: BODY, fontSize: 15, lineHeight: 1.6, color: "var(--ys-text-soft)" }}
       >
-        A few highlights. The full set lives in the Work hub.
+        Client names stay private. The methods and numbers are below.
       </p>
 
       {reel.map((p, idx) => (
@@ -396,7 +259,7 @@ function SelectedWork() {
         className="focus-ring flex items-center justify-between border-t px-[22px] py-[19px]"
         style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
       >
-        <span style={mono(12, "0.14em", "var(--ys-surface)")}>See all 12 case studies</span>
+        <span style={mono(12, "0.14em", "var(--ys-surface)")}>See all case studies</span>
         <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
       </Link>
 
@@ -460,11 +323,11 @@ const MANDATES: { label: string; body: string; color: string }[] = [
   },
 ];
 
-function WorkWithMe() {
+function DiagnosticSection() {
   return (
     <Reveal margin="-40px">
       <section id="mobile-diagnostic" className="scroll-mt-2">
-      <SectionHead kicker="Paid Entry Offer" title="Work With Me" />
+      <SectionHead kicker="Also available" title="Architecture diagnostic" />
       <div className="px-[22px]">
         <h3
           className="text-[1.7rem] font-black leading-[1.08]"
@@ -522,17 +385,15 @@ function WorkWithMe() {
       ))}
       </div>
 
-      <button
-        onClick={() => {
-          trackEvent("contact_click", { source: "work_with_me" });
-          scrollToId("mobile-contact");
-        }}
+      <a
+        href={MAILTO}
+        onClick={() => trackEvent("diagnostic_click", { source: "mobile_diagnostic" })}
         className="focus-ring flex w-full items-center justify-between border-t px-[22px] py-[19px]"
-        style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-highlight)", color: "#fff8f1", border: "none" }}
+        style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
       >
-        <span style={mono(13, "0.14em", "#fff8f1")}>Start a Diagnostic</span>
+        <span style={mono(12, "0.14em", "var(--ys-surface)")}>Ask about a diagnostic</span>
         <span style={{ fontSize: 16 }}>→</span>
-      </button>
+      </a>
     </section>
     </Reveal>
   );
@@ -540,133 +401,82 @@ function WorkWithMe() {
 
 /* ── contact ─────────────────────────────────────────────────────────── */
 const MAILTO =
-  "mailto:yogesh.sahu@cryptoprism.io?subject=5-day%20CTO%20Diagnostic&body=Hi%20Yogesh%2C%0A%0AI%20want%20to%20explore%20the%205-day%20CTO%20diagnostic.%20The%20main%20issue%20we%20are%20dealing%20with%20is%3A%20%0A%0ACompany%3A%20%0AStage%3A%20%0ACurrent%20pressure%3A%20";
+  "mailto:" + PROFILE.links.email + "?subject=5-day%20CTO%20Diagnostic&body=Hi%20Yogesh%2C%0A%0AI%20want%20to%20explore%20the%205-day%20CTO%20diagnostic.%20The%20main%20issue%20we%20are%20dealing%20with%20is%3A%20%0A%0ACompany%3A%20%0AStage%3A%20%0ACurrent%20pressure%3A%20";
 
-const CONTACT_LINKS: { label: string; content: string; href: string }[] = [
-  { label: "Email", content: "yogesh.sahu@cryptoprism.io", href: MAILTO },
-  { label: "LinkedIn", content: "linkedin.com/in/yogeshsahu-", href: "https://linkedin.com/in/yogeshsahu-" },
-  { label: "GitHub", content: "github.com/CryptoPrism-io", href: "https://github.com/CryptoPrism-io" },
-];
-
-function ContactSection() {
+function HireSection() {
   return (
-    <Reveal margin="-40px">
-      <section id="mobile-contact" className="scroll-mt-2">
-      <SectionHead kicker="Architecture Mandates" title="Contact" />
-      {CONTACT_LINKS.map((c) => (
-        <a
-          key={c.label}
-          href={c.href}
-          target={c.href.startsWith("http") ? "_blank" : undefined}
-          rel="noreferrer"
-          className="flex items-center justify-between border-t px-[22px] py-[15px] active:bg-[var(--ys-surface-strong)]"
-          style={{ borderColor: "var(--ys-surface-muted)" }}
-        >
-          <div>
-            <div style={mono(9, "0.14em", "var(--ys-text-soft)")}>{c.label}</div>
-            <div className="mt-1 text-[14px]" style={{ fontFamily: HEAD, color: "var(--ys-accent)" }}>
-              {c.content}
-            </div>
-          </div>
-          <ArrowUpRight size={16} style={{ color: "var(--ys-text-soft)" }} />
-        </a>
-      ))}
-
-      {/* availability */}
-      <div
-        className="border-t px-[22px] py-4"
-        style={{ borderColor: "var(--ys-surface-muted)" }}
-      >
-        <div className="flex items-start gap-3">
-          <span className="mt-[5px] inline-block h-2 w-2 shrink-0 rounded-full animate-heartbeat" style={{ background: "var(--ys-highlight)" }} />
-          <div>
-            <div style={mono(9, "0.14em", "var(--ys-text-soft)")}>Current Availability</div>
-            <div className="mt-1.5">
-              <span className="text-[13px] font-bold" style={{ fontFamily: HEAD, color: "var(--ys-text)" }}>
-                Open for {CURRENT_MONTH_YEAR} architecture mandates
-              </span>
-            </div>
-            <p className="mt-1" style={mono(10, "0.02em", "var(--ys-text-soft)")}>
-              Best fit: consulting, regulated, and fast-moving teams.
-            </p>
-          </div>
-        </div>
+    <section id="hire" className="scroll-mt-2">
+      <SectionHead kicker="Hire me" title="Work with me" />
+      <div className="px-[22px] pb-8">
+        <WorkWithMePanel compact />
       </div>
-
-      <a
-        href={MAILTO}
-        className="focus-ring flex items-center justify-between border-t px-[22px] py-[19px]"
-        style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
-      >
-        <span style={mono(12, "0.14em", "var(--ys-surface)")}>Start architecture diagnostic</span>
-        <span style={{ fontFamily: HEAD, fontSize: 18 }}>→</span>
-      </a>
     </section>
-    </Reveal>
   );
 }
 
-/* ── utility nav — off-page navigation strip ────────────────────────── */
+/* ── utility nav — four big targets ──────────────────────────────────── */
 function NavStrip() {
   const cell = "flex flex-col items-center justify-center gap-1 py-[15px] active:bg-[var(--ys-surface-strong)] active:scale-[0.95] transition-transform duration-75";
   const label: CSSProperties = mono(10.5, "0.14em", "var(--ys-text)");
   const sub: CSSProperties = mono(8, "0.1em", "var(--ys-text-soft)");
   return (
-    <div className="grid grid-cols-5" style={{ background: "var(--ys-surface-muted)", gap: 1 }}>
+    <div className="grid grid-cols-4" style={{ background: "var(--ys-surface-muted)", gap: 1 }}>
       <Link href="/work" className={cell} style={{ background: "var(--ys-surface)" }}>
         <span style={label}>Work</span>
-        <span style={sub}>12 studies</span>
+        <span style={sub}>Case studies</span>
       </Link>
+      <a href={PROFILE.links.resume} target="_blank" rel="noopener" onClick={() => trackEvent("cv_download", { source: "mobile_nav" })} className={cell} style={{ background: "var(--ys-surface)" }}>
+        <span style={label}>Resume</span>
+        <span style={sub}>PDF</span>
+      </a>
       <Link href="/log" className={cell} style={{ background: "var(--ys-surface)" }}>
         <span style={label}>Log</span>
-        <span style={sub}>15 posts</span>
+        <span style={sub}>Writing</span>
       </Link>
-      <Link href="/resources" className={cell} style={{ background: "var(--ys-surface)" }}>
-        <span style={label}>Resources</span>
-        <span style={sub}>Hub</span>
-      </Link>
-      <button onClick={() => { trackEvent("diagnostic_click", { source: "nav_strip" }); scrollToId("mobile-diagnostic"); }} className={cell} style={{ background: "var(--ys-surface)" }}>
-        <span style={label}>Work With Me</span>
-        <span style={sub}>Diagnostic</span>
-      </button>
-      <button onClick={() => { trackEvent("contact_click", { source: "nav_strip" }); scrollToId("mobile-contact"); }} className={cell} style={{ background: "var(--ys-surface)" }}>
-        <span style={label}>Contact</span>
-        <span style={sub}>Book call</span>
-      </button>
+      <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" className={cell} style={{ background: "var(--ys-surface)" }}>
+        <span style={label}>LinkedIn</span>
+        <span style={sub}>Profile</span>
+      </a>
     </div>
   );
 }
 
-/* ── metric cell ─────────────────────────────────────────────────────── */
-function Metric({ mref, zero, label }: { mref: RefObject<HTMLDivElement>; zero: string; label: ReactNode }) {
-  return (
-    <div className="px-4 py-5" style={{ background: "var(--ys-surface)" }}>
-      <div
-        ref={mref}
-        style={{
-          fontFamily: HEAD,
-          fontWeight: 700,
-          fontSize: "clamp(24px,7.5vw,30px)",
-          color: "var(--ys-accent)",
-          lineHeight: 1.1,
-          letterSpacing: "-0.02em",
-        }}
-      >
-        {zero}
-      </div>
-      <div className="mt-2" style={mono(8.5, "0.06em", "var(--ys-text-soft)")}>
-        {label}
-      </div>
-    </div>
-  );
+/* ── sticky Hire me: shows once the main button scrolls away ────────── */
+function useShowSticky() {
+  const ctaRef = useRef<HTMLButtonElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const cta = ctaRef.current;
+    const hire = document.getElementById("hire");
+    if (!cta || !hire) return;
+    const seen = { cta: true, hire: false };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === cta) seen.cta = e.isIntersecting || e.boundingClientRect.top > 0;
+        if (e.target === hire) seen.hire = e.isIntersecting;
+      }
+      setShow(!seen.cta && !seen.hire);
+    });
+    io.observe(cta);
+    io.observe(hire);
+    return () => io.disconnect();
+  }, []);
+  return { ctaRef, show };
+}
+
+function hireNow(source: string) {
+  trackEvent("hire_click", { source });
+  scrollToId("hire");
 }
 
 export default function MobileHome() {
   const clock = useClock();
-  const apps = useCountUp(6, "+", 900, 350);
-  const loc = useCountUp(2, "M+", 950, 430);
-  const dp = useCountUp(1, "B+", 1000, 510);
-  const ctaText = useTypewriter(CTA_PHRASES);
+  const { ctaRef, show } = useShowSticky();
+
+  // Deep link from the resume / profiles: /#hire lands on the hire section.
+  useEffect(() => {
+    if (window.location.hash === "#hire") setTimeout(() => scrollToId("hire"), 300);
+  }, []);
 
   return (
     <div className="fixed inset-0 overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
@@ -725,10 +535,14 @@ export default function MobileHome() {
           <div className="px-[22px] pb-[30px] pt-[26px]">
             <div className="flex items-start justify-between gap-4">
               <div style={{ animation: `ip-rise .8s ${EASE} .05s both` }}>
-                <p style={{ ...mono(10.5, "0.2em", "rgba(255,248,241,.72)"), lineHeight: 1.75 }}>
-                  INDEX № 01
+                <p style={{ ...mono(10.5, "0.18em", "#fff8f1"), lineHeight: 1.75, fontWeight: 600 }}>
+                  Forward Deployed
                   <br />
-                  PORTFOLIO — 2026
+                  Engineer
+                  <br />
+                  <span style={{ color: "rgba(255,248,241,.78)", fontWeight: 400 }}>LLM Training &amp;
+                  <br />
+                  Evaluation Lead</span>
                 </p>
                 <div className="mt-3 h-px w-[52px]" style={{ background: "rgba(255,248,241,.42)" }} />
               </div>
@@ -797,85 +611,62 @@ export default function MobileHome() {
             </h1>
             <p
               className="mt-5"
-              style={{ ...mono(11, "0.16em", "rgba(255,248,241,.84)"), animation: `ip-fade .8s ease .3s both` }}
+              style={{ ...mono(10.5, "0.14em", "rgba(255,248,241,.84)"), animation: `ip-fade .8s ease .3s both` }}
             >
-              —&nbsp; Founder · AI-Native Builder · CTO
-            </p>
-            <p
-              className="mt-3"
-              style={{ ...mono(10, "0.14em", "rgba(255,248,241,.74)"), animation: `ip-fade .8s ease .36s both` }}
-            >
-              Built for <span style={{ color: "#ffd9c2" }}>Times of India</span> · <span style={{ color: "#ffd9c2" }}>Barclays</span> · <span style={{ color: "#ffd9c2" }}>Isha Foundation</span> — I can do the same for you.
-            </p>
-            {/* brand badges */}
-            <div
-              className="mt-3 flex flex-wrap gap-2"
-              style={{ animation: `ip-fade .8s ease .4s both` }}
-            >
-              {["Times of India", "Barclays", "Isha Foundation"].map((b) => (
-                <span
-                  key={b}
-                  className="text-[8.5px] uppercase tracking-[0.08em]"
-                  style={{
-                    fontFamily: MONO,
-                    color: "rgba(255,248,241,.9)",
-                    border: "1px solid rgba(255,248,241,.16)",
-                    padding: "2px 7px",
-                    lineHeight: 1.3,
-                  }}
-                >
-                  {b}
+              {PROFILE.credibility.map((c, i) => (
+                <span key={c}>
+                  {i > 0 && " · "}
+                  <span style={{ color: "#ffd9c2" }}>{c}</span>
                 </span>
               ))}
-            </div>
+            </p>
           </div>
 
-          {/* rotating pitch */}
-          <RotatingPitch />
+          <Opener />
         </div>
       </header>
 
       {/* ============ METRICS + CTA + NAV ============ */}
       <div className="mx-auto max-w-[480px]" style={{ background: "var(--ys-surface)" }}>
         <div className="grid grid-cols-3" style={{ gap: 1, background: "var(--ys-surface-muted)" }}>
-          <Metric mref={apps as RefObject<HTMLDivElement>} zero="0+" label="Apps shipped" />
-          <Metric mref={loc as RefObject<HTMLDivElement>} zero="0M+" label="Lines of code" />
-          <Metric mref={dp as RefObject<HTMLDivElement>} zero="0B+" label={<>Datapoints&nbsp;/&nbsp;day</>} />
+          {PROFILE.proofs.map((p, i) => (
+            <div key={p.label} className="px-3 py-5" style={{ background: "var(--ys-surface)" }}>
+              <div
+                style={{
+                  fontFamily: HEAD,
+                  fontWeight: 700,
+                  fontSize: "clamp(20px,6.2vw,28px)",
+                  color: "var(--ys-accent)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                <ProofNumber proof={p} delay={350 + i * 80} />
+              </div>
+              <div className="mt-2" style={mono(8.5, "0.06em", "var(--ys-text-soft)")}>
+                {p.label}
+              </div>
+            </div>
+          ))}
         </div>
 
         <button
-          onClick={() => {
-            trackEvent("diagnostic_click", { source: "mobile_home" });
-            scrollToId("mobile-diagnostic");
-          }}
+          ref={ctaRef}
+          onClick={() => hireNow("mobile_home")}
           className="focus-ring flex w-full items-center justify-between px-[22px] py-[19px]"
           style={{ background: "var(--ys-highlight)", color: "#fff8f1", border: "none" }}
-          aria-label="Let's talk, work with me, deep dive, or connect now"
         >
-          <span style={mono(13, "0.16em", "#fff8f1")}>
-            {ctaText}
-            <span
-              style={{
-                display: "inline-block",
-                width: 7,
-                height: 13,
-                marginLeft: 3,
-                verticalAlign: "-2px",
-                background: "#fff8f1",
-                animation: "ip-pulse 0.9s step-end infinite",
-              }}
-            />
-          </span>
+          <span style={mono(13, "0.16em", "#fff8f1")}>Hire me</span>
           <span style={{ fontSize: 16 }}>→</span>
         </button>
 
         <NavStrip />
 
         {/* ============ CONTENT ============ */}
-        <VenturesSection />
         <SelectedWork />
-        <WorkWithMe />
-        <ContactSection />
+        <HireSection />
+        <VenturesSection />
+        <DiagnosticSection />
       </div>
 
       {/* ============ FOOTER ============ */}
@@ -890,9 +681,26 @@ export default function MobileHome() {
         >
           © 2026 YOGESH SAHU
           <br />
-          OPEN TO ARCHITECTURE MANDATES
+          {AVAILABILITY_LINE.toUpperCase()}
         </div>
       </footer>
+
+      {show && (
+        <button
+          onClick={() => hireNow("mobile_sticky")}
+          className="focus-ring fixed inset-x-3 z-50 flex items-center justify-between rounded-[4px] px-5 py-4"
+          style={{
+            bottom: "max(12px, env(safe-area-inset-bottom))",
+            background: "var(--ys-highlight)",
+            color: "#fff8f1",
+            border: "none",
+            boxShadow: "0 12px 30px -10px rgba(42,23,15,.55)",
+          }}
+        >
+          <span style={mono(13, "0.16em", "#fff8f1")}>Hire me</span>
+          <span style={{ fontSize: 16 }}>→</span>
+        </button>
+      )}
     </div>
   );
 }
