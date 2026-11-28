@@ -1,7 +1,7 @@
 "use client";
 // Terminal with coffee, matrix, weather, and secret commands
 
-import { CURRENT_MONTH_YEAR } from "@/lib/availability";
+import { AVAILABILITY_LINE, PROFILE } from "@/data/profile";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import MatrixRain from "./MatrixRain";
 import CoffeeTimer from "./CoffeeTimer";
@@ -21,13 +21,14 @@ const createCommands = (onOpenWindow?: (id: string) => void): Record<string, Com
   help: {
     text: [
       "Available commands:",
-      "  whoami     - Operator profile",
-      "  diagnostic - Entry offer",
-      "  skills     - Core stack",
+      "  hire       - Work with me (opens the hire window)",
+      "  whoami     - Who I am now",
+      "  about      - Short story",
       "  experience - Work timeline",
-      "  projects   - Featured outcomes (opens projects window)",
-      "  contact    - Reach out links (opens contact window)",
-      "  mandate    - Engagement format",
+      "  skills     - Core stack",
+      "  projects   - Where the case studies live",
+      "  contact    - Reach out links",
+      "  diagnostic - Fixed-scope architecture diagnostic",
       "  clear      - Reset terminal",
       "",
       "  matrix     - Enter the matrix",
@@ -38,20 +39,39 @@ const createCommands = (onOpenWindow?: (id: string) => void): Record<string, Com
   },
   whoami: {
     text: [
-      "Yogesh Sahu",
+      PROFILE.name,
       "-------------",
-      "Role:     Founder & Director, CryptoPrism / Trinetry Infotech",
-      "Also:     Chief Solutions Architect / Fractional CTO",
-      "Focus:    Discovery, architecture, hands-on delivery, client trust",
-      "Offer:    Architecture diagnostic -> ongoing leadership",
-      `Status:   Open for ${CURRENT_MONTH_YEAR} mandates`,
+      "Role:     Forward Deployed Engineer · LLM Training & Evaluation Lead",
+      "Last:     Engineering Manager, LLM Training Delivery @ Turing (Nov 2025 - Nov 2026)",
+      "Proof:    10,000+ LLM-training tasks · $30M+ engagements · 50,000+ grading criteria audited",
+      "Brain:    ADHD — hyperfocus, fast pattern-finding, quick context-switching",
+      `Status:   ${AVAILABILITY_LINE}`,
+      "Next:     type 'hire'",
     ].join("\n"),
+  },
+  about: {
+    text: [
+      "I turn what a client asks for into a shipped, verified deliverable.",
+      "",
+      "At Turing I led org-wide packaging and delivery of LLM-training work for",
+      "frontier AI-lab and AI-research clients, and built the evaluation and QA",
+      "tooling behind it: grader audits, RL task hardening, second review on",
+      "hidden grading checks.",
+      "",
+      "Before: Times of India (AI Bharatverse), Barclays (fraud ML),",
+      "founder of CryptoPrism (1B+ datapoints/day).",
+    ].join("\n"),
+  },
+  hire: {
+    text: "Opening Work with me...",
+    action: "openWindow",
+    windowId: "contact",
   },
   skills: {
     text: [
-      "Infrastructure: GCP | PostgreSQL | BigQuery | Redis",
-      "Product:        Next.js | React | TypeScript | FastAPI",
-      "Finance/AI:     TimesFM | NLP | Quant workflows",
+      "LLM training & eval: RL environments | coding-agent eval | rubrics & verifiers | LLM-as-judge",
+      "Applied AI:          Python | FastAPI | TypeScript | React | Next.js | LangChain | RAG",
+      "Cloud & data:        GCP (Cloud Run, BigQuery) | AWS | PostgreSQL | Docker | CI/CD",
     ].join("\n"),
   },
   diagnostic: {
@@ -66,32 +86,26 @@ const createCommands = (onOpenWindow?: (id: string) => void): Record<string, Com
   },
   experience: {
     text: [
-      "2025-now   CryptoPrism     Founder & Director",
-      "2024-2025  Times Internet  Chief Tech Architect",
-      "2023-2024  Barclays        Credit Card Product & AI/ML",
-      "2022-2023  Strathclyde     MSc FinTech",
-      "2020-2021  Isha Foundation Product Lead",
-      "2018-2020  Gamerz Nation   Founder & CEO",
-      "2016-2018  Ubisoft         QA Lead",
+      "Nov 2025-Nov 2026  Turing           Eng Manager, LLM Training Delivery",
+      "Nov 2025-now       Trinetry         Founder & Lead Engineer",
+      "Apr-Sep 2025       Times of India   Chief Technological Architect",
+      "Apr 2024-now       CryptoPrism      Founder & CTO",
+      "Sep 2023-Mar 2024  Barclays         ML Engineer, Fraud Analytics",
+      "2022-2023          Strathclyde      MSc FinTech (Merit)",
+      "2020-2021          Isha Foundation  Project Manager",
+      "2017-2019          Gamerz Nation    Co-Founder",
+      "2016-2017          Ubisoft          Feature Specialist",
     ].join("\n"),
   },
   projects: {
-    text: "Opening projects window...",
-    action: "openWindow",
-    windowId: "resources",
+    text: "Case studies live at /work — start with 'AI training & evaluation'.",
   },
   contact: {
-    text: "Opening contact window...",
-    action: "openWindow",
-    windowId: "contact",
-  },
-  mandate: {
     text: [
-      "Engagement flow:",
-      "  1) Architecture diagnostic",
-      "  2) Discovery + architecture + delivery review",
-      "  3) 90-day plan and next-step recommendation",
-      "Response time: 24-48 hours",
+      `Email:    ${PROFILE.links.email}`,
+      `LinkedIn: ${PROFILE.links.linkedin}`,
+      `GitHub:   ${PROFILE.links.github}`,
+      "Or type 'hire'.",
     ].join("\n"),
   },
   matrix: {
