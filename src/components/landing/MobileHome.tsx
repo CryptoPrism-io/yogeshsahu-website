@@ -214,105 +214,7 @@ function ExperienceSection() {
   );
 }
 
-/* ── work with me — condensed diagnostic ─────────────────────────────── */
-const MANDATES: { label: string; body: string; color: string }[] = [
-  {
-    label: "AI Integration",
-    body: "Move from level-zero experimentation to product and enterprise rollout without overbuilding the stack.",
-    color: "var(--ys-accent-strong)",
-  },
-  {
-    label: "Architecture Clarity",
-    body: "Make the technical tradeoffs obvious so product pressure turns into execution instead of confusion.",
-    color: "var(--ys-highlight)",
-  },
-  {
-    label: "Stakeholder Alignment",
-    body: "Bring product, engineering, and leadership onto one execution path even when authority is fragmented.",
-    color: "var(--ys-text)",
-  },
-];
-
-function DiagnosticSection() {
-  return (
-    <Reveal margin="-40px">
-      <section id="mobile-diagnostic" className="scroll-mt-2">
-      <SectionHead kicker="Also available" title="Architecture diagnostic" />
-      <div className="px-[22px]">
-        <h3
-          className="text-[1.7rem] font-black leading-[1.08]"
-          style={{ fontFamily: HEAD, color: "var(--ys-text)" }}
-        >
-          Solutions architecture for teams moving faster than their systems.
-        </h3>
-        <p className="mt-3 text-[14.5px]" style={{ fontFamily: BODY, lineHeight: 1.6, color: "var(--ys-text-soft)" }}>
-          A hands-on chief solutions architect who shapes the work before it&apos;s built. The goal is a next
-          90 days that&apos;s executable, scoped, and commercially credible.
-        </p>
-
-        {/* entry offer facts */}
-        <div
-          className="mt-5 flex items-stretch"
-          style={{ border: "1px solid var(--ys-border)", background: "var(--ys-surface-strong)" }}
-        >
-          {[
-            { v: "5 days", l: "fixed scope" },
-            { v: "USD 999", l: "flat fee" },
-            { v: "90-day", l: "execution plan" },
-          ].map((f, idx) => (
-            <div
-              key={f.l}
-              className="flex-1 px-3 py-4"
-              style={idx > 0 ? { borderLeft: "1px solid var(--ys-border)" } : undefined}
-            >
-              <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 18, color: "var(--ys-text)" }}>{f.v}</div>
-              <div className="mt-1" style={mono(8.5, "0.08em", "var(--ys-text-soft)")}>
-                {f.l}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* mandate types */}
-      <div className="mt-6">
-        {MANDATES.map((m) => (
-          <div
-            key={m.label}
-            className="border-t px-[22px] py-[15px]"
-            style={{ borderColor: "var(--ys-surface-muted)" }}
-          >
-            <div className="flex items-start gap-3">
-              <span className="mt-[5px] h-2 w-2 shrink-0 rounded-full" style={{ background: m.color }} />
-              <div>
-                <div style={mono(9.5, "0.18em", m.color)}>{m.label}</div>
-                <p className="mt-1 text-[13.5px]" style={{ fontFamily: BODY, lineHeight: 1.55, color: "var(--ys-text)" }}>
-                  {m.body}
-                </p>
-              </div>
-            </div>
-</div>
-      ))}
-      </div>
-
-      <a
-        href={MAILTO}
-        onClick={() => trackEvent("diagnostic_click", { source: "mobile_diagnostic" })}
-        className="focus-ring flex w-full items-center justify-between border-t px-[22px] py-[19px]"
-        style={{ borderColor: "var(--ys-surface-muted)", background: "var(--ys-text)", color: "var(--ys-surface)" }}
-      >
-        <span style={mono(12, "0.14em", "var(--ys-surface)")}>Ask about a diagnostic</span>
-        <span style={{ fontSize: 16 }}></span>
-      </a>
-    </section>
-    </Reveal>
-  );
-}
-
 /* ── contact ─────────────────────────────────────────────────────────── */
-const MAILTO =
-  "mailto:" + PROFILE.links.email + "?subject=5-day%20CTO%20Diagnostic&body=Hi%20Yogesh%2C%0A%0AI%20want%20to%20explore%20the%205-day%20CTO%20diagnostic.%20The%20main%20issue%20we%20are%20dealing%20with%20is%3A%20%0A%0ACompany%3A%20%0AStage%3A%20%0ACurrent%20pressure%3A%20";
-
 function HireSection() {
   return (
     <section id="hire" className="scroll-mt-2">
@@ -465,7 +367,6 @@ export default function MobileHome() {
         <ProjectsSection />
         <ExperienceSection />
         <HireSection />
-        <DiagnosticSection />
       </div>
 
       {/* ============ FOOTER ============ */}

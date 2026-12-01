@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Award, Handshake, Mail } from "lucide-react";
-import DiagnosticWindow from "./DiagnosticWindow";
 import ContactWindow from "./ContactWindow";
 import CredentialsWindow from "./CredentialsWindow";
 import WorkWithMe from "./WorkWithMe";
@@ -53,18 +52,7 @@ export default function EngageWindow() {
       {/* tab content */}
       <div className="flex-1 overflow-y-auto">
         {tab === "hire" && (
-          <>
-            <WorkWithMe />
-            <div className="border-t" style={{ borderColor: "var(--ys-border)" }}>
-              <p
-                className="px-[30px] pt-6 text-[13px]"
-                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-              >
-                Also available: a fixed-scope architecture diagnostic
-              </p>
-              <DiagnosticWindow onStart={() => setTab("contact")} />
-            </div>
-          </>
+          <WorkWithMe />
         )}
         {tab === "credentials" && <CredentialsWindow />}
         {tab === "contact" && <ContactWindow />}

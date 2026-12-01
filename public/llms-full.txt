@@ -21,7 +21,6 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 - Forward deployed engineering and LLM training delivery: from client ask to shipped, verified deliverable
 - Evaluation and QA leadership: RL environments, coding-agent evaluation, rubric/verifier design, grader audits, task hardening, LLM-as-judge
 - Focus areas: AI integration, fintech architecture, data pipelines, solution architecture, product engineering, cognitive AI, edtech
-- Offer: 5-day architecture diagnostic (USD 999) → a 90-day execution plan
 
 ## Core projects
 
