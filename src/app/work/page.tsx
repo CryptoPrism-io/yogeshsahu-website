@@ -26,9 +26,11 @@ export default function WorkPage() {
       <WorkPageHeader />
 
       <div className="mx-auto max-w-[1180px] px-5 pb-[100px] md:px-10">
-        {CLUSTER_ORDER.map((id) => (
+        {CLUSTER_ORDER.map((id, i) => (
           <ClusterSection
             key={id}
+            n={i + 1}
+            of={CLUSTER_ORDER.length}
             cluster={CLUSTERS[id]}
             projects={getProjectsByCluster(id)}
           />

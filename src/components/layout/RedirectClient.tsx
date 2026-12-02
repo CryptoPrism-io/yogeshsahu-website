@@ -41,8 +41,7 @@ export default function RedirectClient({
         )}
         <Link
           href={to}
-          className="inline-block px-6 py-3 text-[13px] transition-opacity hover:opacity-80"
-          style={{ fontFamily: "var(--font-sans)", fontWeight: 600, background: "var(--ys-highlight)", color: "var(--ys-surface)" }}
+          className="btn"
         >
           Go
         </Link>

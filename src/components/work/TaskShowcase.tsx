@@ -13,33 +13,13 @@ const SETTING_LABEL: Record<ShowcaseTask["setting"], string> = {
 
 function ScoreBar({ scores }: { scores: readonly number[] }) {
   return (
-    <div className="flex items-end gap-1" aria-label={`Model scores on 4 attempts: ${scores.join(", ")}`}>
+    <span className="bars" role="img" aria-label={`Model scores on 4 attempts: ${scores.join(", ")}`}>
       {scores.map((s, i) => (
-        <span
-          key={i}
-          title={`Attempt ${i + 1}: ${s.toFixed(2)}`}
-          style={{
-            width: 10,
-            height: 28,
-            background: "var(--ys-surface-muted)",
-            position: "relative",
-            display: "inline-block",
-          }}
-        >
-          <span
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: `${Math.max(s * 100, 4)}%`,
-              background: s === 1 ? "var(--ys-highlight)" : "var(--ys-accent)",
-              opacity: s === 0 ? 0.35 : 1,
-            }}
-          />
+        <span key={i} title={`Attempt ${i + 1}: ${s.toFixed(2)}`} className={s === 1 ? "bar bar--pass" : "bar"}>
+          <span className="bar__fill" style={{ height: `${Math.max(s * 100, 4)}%`, opacity: s === 0 ? 0.35 : 1 }} />
         </span>
       ))}
-    </div>
+    </span>
   );
 }
 
@@ -54,7 +34,7 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={`${t.id}-panel`}
-        className="entry grid w-full items-center gap-x-5 gap-y-2 py-5 text-left md:grid-cols-[40px_1fr_170px_120px]"
+        className="entry task-row grid w-full items-center gap-x-5 gap-y-2 py-5 text-left md:grid-cols-[40px_1fr_170px_120px]"
         style={{ background: "none", border: "none", cursor: "pointer" }}
       >
         <span aria-hidden className="hidden md:block" style={{ fontFamily: BODY, fontSize: 12, color: "var(--ys-text-soft)" }}>
@@ -121,6 +101,10 @@ const label = {
 export default function TaskShowcase() {
   return (
     <div style={{ borderBottom: "1px solid var(--ys-border)" }}>
+      <p className="legend">
+        <span>One bar per run. The height is the run score.</span>
+        <span className="mono">pass = 1.0 exactly</span>
+      </p>
       {SHOWCASE_TASKS.map((t, i) => (
         <TaskRow key={t.id} t={t} n={i + 1} />
       ))}

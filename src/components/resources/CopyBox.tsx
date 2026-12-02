@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 /**
@@ -32,47 +31,18 @@ export default function CopyBox({
   };
 
   return (
-    <div
-      className="overflow-hidden rounded-xl border"
-      style={{ borderColor: "var(--color-rule)", background: "var(--color-paper-muted)" }}
-    >
-      <div
-        className="flex items-center justify-between gap-3 border-b px-4 py-2"
-        style={{ borderColor: "var(--color-rule)" }}
-      >
-        <span
-          className="text-[13px] font-bold"
-          style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
-        >
-          {label}
-        </span>
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[13px] font-sans font-semibold transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-          style={
-            copied
-              ? {
-                  borderColor: "color-mix(in oklch, var(--color-accent) 40%, transparent)",
-                  color: "var(--color-accent-strong)",
-                  background: "color-mix(in oklch, var(--color-accent) 10%, transparent)",
-                }
-              : {
-                  borderColor: "var(--color-rule)",
-                  color: "var(--color-ink-2)",
-                  background: "var(--color-paper)",
-                }
-          }
-        >
-          {copied ? <Check size={11} /> : <Copy size={11} />}
+    <div style={{ borderTop: "1px solid var(--ink)" }}>
+      <div className="flex items-center justify-between gap-3 py-2">
+        <span className="text-[14px] font-semibold">{label}</span>
+        <button type="button" onClick={handleCopy} className="btn btn--ghost btn--sm" aria-live="polite">
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
       <pre
         tabIndex={0}
-        className="overflow-x-auto p-4 text-[13px] leading-[1.7]"
+        className="mono m-0 overflow-x-auto p-4 leading-[1.7]"
         style={{
-          fontFamily: "var(--font-sans)",
-          color: "var(--color-ink)",
+          background: "var(--color-paper-muted)",
           maxHeight: maxHeight ?? undefined,
           overflowY: maxHeight ? "auto" : undefined,
         }}

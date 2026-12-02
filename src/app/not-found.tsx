@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <TitleStrip id="404" />
+      <TitleStrip id="404" state="fail" />
       <main id="main-content" tabIndex={-1} className="page lost">
         <h1 className="lost__title">Task not found.</h1>
         <p className="check lost__result mono" data-state="fail">

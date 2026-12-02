@@ -1,15 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Wrench, ExternalLink, Filter } from "lucide-react";
+import { ExternalLink, Filter } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import {
   toolkit,
   TOOLKIT_CATEGORIES,
   PRICING_LABELS,
-  PRICING_COLORS,
   type ToolkitCategory,
   type Pricing,
 } from "@/data/toolkit";
@@ -119,39 +117,9 @@ export default function ToolkitList() {
         </div>
       </div>
 
-      {/* Hero banner */}
-      {activeCategory === "all" && activePricing === "all" && (
-        <div
-          className="flex items-center gap-3 rounded-xl border px-5 py-4"
-          style={{
-            borderColor: "var(--color-rule)",
-            background: "var(--color-paper-2)",
-          }}
-        >
-          <Wrench size={18} style={{ color: "var(--color-accent)" }} />
-          <div>
-            <p
-              className="mb-1 text-[13px] font-sans"
-              style={{ color: "var(--color-accent-strong)" }}
-            >
-              Founder & Engineer Toolkit
-            </p>
-            <p
-              className="text-[13.5px] leading-[1.5]"
-              style={{ color: "var(--color-ink-2)" }}
-            >
-              The tools I actually use every day, engineering, design,
-              productivity, finance, and AI. Filter by category or pricing.
-              Each entry has a one-liner on why it's in the stack.
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Toolkit grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2" style={{ borderTop: "1px solid var(--ink)" }}>
         {filtered.map((item) => {
-          const pricing = PRICING_COLORS[item.pricing];
           return (
             <Link
               key={item.name}
@@ -159,19 +127,16 @@ export default function ToolkitList() {
               onClick={() => trackEvent("toolkit_link", { tool: item.name })}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-xl border px-5 py-4 transition-[transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-16px_rgba(207,79,39,0.25)]"
-              style={{
-                background: "var(--color-paper-2)",
-                borderColor: "var(--color-rule)",
-              }}
+              className="entry group block py-5"
+              style={{ borderBottom: "1px solid var(--line-strong)" }}
             >
               <div className="mb-2 flex items-start justify-between gap-3">
                 <h2
-                  className="font-bold leading-[1.2]"
+                  className="entry__title font-semibold leading-[1.2]"
                   style={{
                     fontFamily: "var(--font-headline)",
                     color: "var(--color-ink)",
-                    fontSize: 16,
+                    fontSize: 19,
                     letterSpacing: "-0.01em",
                   }}
                 >
@@ -184,19 +149,14 @@ export default function ToolkitList() {
                 />
               </div>
               <p
-                className="mb-3 text-[12.5px] leading-[1.5]"
+                className="mb-3 text-[15px] leading-[1.5]"
                 style={{ color: "var(--color-ink-2)" }}
               >
                 {item.oneLiner}
               </p>
               <div className="flex items-center gap-2">
                 <span
-                  className="rounded px-2 py-0.5 text-[13px] font-sans"
-                  style={{
-                    background: pricing.bg,
-                    color: pricing.text,
-                    border: `1px solid ${pricing.border}`,
-                  }}
+                  className="text-[13px] font-semibold"
                 >
                   {PRICING_LABELS[item.pricing]}
                 </span>
@@ -216,8 +176,7 @@ export default function ToolkitList() {
 
       {filtered.length === 0 && (
         <div
-          className="rounded-2xl border border-dashed py-12 text-center"
-          style={{ borderColor: "var(--color-rule)" }}
+          className="py-12"
         >
           <p
             className="text-[13px] font-sans"

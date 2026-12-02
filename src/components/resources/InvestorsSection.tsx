@@ -40,7 +40,7 @@ export default function InvestorsSection() {
             setDashboardFilters(null);
             setInvestorView("list");
           }}
-          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-sans font-semibold transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ${
+          className={`flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-sans font-semibold transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ${
             investorView === "list"
               ? "border-[var(--color-accent)] text-[var(--color-accent-strong)] bg-[color-mix(in oklch, var(--color-accent) 6%, transparent)]"
               : "border-[var(--color-rule)] text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"
@@ -51,7 +51,7 @@ export default function InvestorsSection() {
         </button>
         <button
           onClick={handleShowDashboard}
-          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-sans font-semibold transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ${
+          className={`flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-sans font-semibold transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] ${
             investorView === "dashboard"
               ? "border-[var(--color-accent)] text-[var(--color-accent-strong)] bg-[color-mix(in oklch, var(--color-accent) 6%, transparent)]"
               : "border-[var(--color-rule)] text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"

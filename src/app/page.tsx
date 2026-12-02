@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckBox, CheckStatus } from "@/components/grader/Check";
+import ClaimLine from "@/components/grader/Claim";
 import Rail from "@/components/grader/Rail";
 import SiteFooter from "@/components/site/SiteFooter";
+import Cover from "@/components/work/Cover";
 import { CLUSTERS, CLUSTER_ORDER } from "@/data/clusters";
 import { EXPERIENCE } from "@/data/experience";
 import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
@@ -37,17 +39,12 @@ const claim = (id: string) => RUBRIC.find((c) => c.id === id)!;
 /** First sentence of a longer description, for one-line rows. */
 const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s+[A-Z]|$)/)?.[0] ?? text;
 
-/** The claim line that opens a section. The rubric driver keeps it in step with the rail. */
 function Claim({ id }: { id: string }) {
   const n = RUBRIC.findIndex((c) => c.id === id) + 1;
   return (
-    <p className="sec__claim check" data-check={id} data-live data-state="pass">
-      <CheckBox />
-      <span>
-        Check {n} of {RUBRIC.length}: {claim(id).claim.toLowerCase()}
-      </span>
-      <CheckStatus state="pass" />
-    </p>
+    <ClaimLine id={id}>
+      Check {n} of {RUBRIC.length}: {claim(id).claim.toLowerCase()}
+    </ClaimLine>
   );
 }
 
@@ -64,16 +61,7 @@ function SectionHead({ id, title, lede }: { id: string; title: string; lede?: st
 function Tile({ p }: { p: Project }) {
   const body = (
     <>
-      <span className="tile__cover">
-        {p.image ? (
-          <Image src={p.image} alt="" width={600} height={400} sizes="(min-width: 1024px) 22vw, 46vw" loading="lazy" />
-        ) : (
-          <span className="tile__type" aria-hidden="true">
-            <b>{p.stat}</b>
-            <span>{p.statLabel}</span>
-          </span>
-        )}
-      </span>
+      <Cover p={p} width={600} height={400} sizes="(min-width: 1024px) 22vw, 46vw" />
       <span className="tile__name">{p.name}</span>
       <span className="tile__stat">
         {p.stat} {p.statLabel}

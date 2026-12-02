@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ResourcePageHeader from "@/components/resources/ResourcePageHeader";
-import InvestorsSection from "@/components/resources/InvestorsSection";
+import InvestorsLazy from "@/components/resources/InvestorsLazy";
 import investorsData from "@/data/investors.json";
 
 export const metadata: Metadata = {
@@ -22,10 +22,10 @@ export default function InvestorsPage() {
     <div className="space-y-8 pb-12">
       <ResourcePageHeader
         eyebrow="Resources / Investors"
-        title={`${investorsData.length.toLocaleString()}+ Investors`}
-        description="Find angels, VCs and funds relevant to what you're building, search, filter, enrich and export."
+        title={`${investorsData.length.toLocaleString("en-US")}+ investors`}
+        description="Find angels, VCs and funds relevant to what you're building. Search, filter, enrich and export."
       />
-      <InvestorsSection />
+      <InvestorsLazy />
     </div>
   );
 }

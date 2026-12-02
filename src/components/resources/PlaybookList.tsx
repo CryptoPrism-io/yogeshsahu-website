@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { BookOpen, Filter } from "lucide-react";
+import { Filter } from "lucide-react";
 import PlaybookCard from "./PlaybookCard";
 import {
   founderPlaybooks,
@@ -85,52 +84,21 @@ export default function PlaybookList() {
         })}
       </div>
 
-      {/* Hero banner */}
-      {activeCategory === "all" && (
-        <div
-          className="flex items-center gap-3 rounded-xl border px-5 py-4"
-          style={{
-            borderColor: "var(--color-rule)",
-            background: "var(--color-paper-2)",
-          }}
-        >
-          <BookOpen size={18} style={{ color: "var(--color-accent)" }} />
-          <div>
-            <p
-              className="mb-1 text-[13px] font-sans"
-              style={{ color: "var(--color-accent-strong)" }}
-            >
-              Founder & Builder Playbooks
-            </p>
-            <p
-              className="text-[13.5px] leading-[1.5]"
-              style={{ color: "var(--color-ink-2)" }}
-            >
-              Operating, fundraising, sales, hiring and mental health, playbooks
-              written from the mistakes I actually made. No theory. Just what
-              worked, what didn&apos;t, and why.
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Playbook list */}
-      <div className="space-y-3">
+      <div style={{ borderBottom: "1px solid var(--ink)" }}>
         {filtered.map((playbook) => (
-          <AnimatePresence key={playbook.slug}>
-            <PlaybookCard
-              playbook={playbook}
-              onOpen={handleToggle}
-              isExpanded={openSlug === playbook.slug}
-            />
-          </AnimatePresence>
+          <PlaybookCard
+            key={playbook.slug}
+            playbook={playbook}
+            onOpen={handleToggle}
+            isExpanded={openSlug === playbook.slug}
+          />
         ))}
       </div>
 
       {filtered.length === 0 && (
         <div
-          className="rounded-2xl border border-dashed py-12 text-center"
-          style={{ borderColor: "var(--color-rule)" }}
+          className="py-12"
         >
           <p
             className="text-[13px] font-sans"

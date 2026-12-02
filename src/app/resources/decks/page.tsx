@@ -1,48 +1,21 @@
 import type { Metadata } from "next";
-import { Sparkles } from "lucide-react";
+import ResourcePageHeader from "@/components/resources/ResourcePageHeader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/resources/decks" },
   title: "Decks & Templates",
-  description:
-    "Pitch deck templates, sample decks, data room checklists and one-pager structures. Being prepared for Q3 2026.",
+  description: "Pitch deck templates, sample decks, a data room checklist and a one-pager structure. In preparation.",
 };
 
 export default function DecksPage() {
   return (
     <div className="space-y-8 pb-12">
-      <div
-        className="flex flex-col items-center justify-center rounded-2xl border border-dashed py-20 px-6 text-center"
-        style={{ borderColor: "var(--color-rule)" }}
-      >
-        <div
-          className="border px-4 py-2 text-[13px] font-mono mb-4"
-          style={{
-            borderColor: "var(--color-rule)",
-            color: "var(--color-accent-strong)",
-            background: "color-mix(in oklch, var(--color-accent) 6%, transparent)",
-          }}
-        >
-          <Sparkles size={14} className="inline mr-2" />
-          Q3 2026
-        </div>
-        <h1
-          className="text-3xl font-semibold mb-2"
-          style={{
-            fontFamily: "var(--font-headline)",
-            color: "var(--color-ink)",
-          }}
-        >
-          Pitch Decks & Templates
-        </h1>
-        <p
-          className="text-sm max-w-md"
-          style={{ color: "var(--color-ink-2)" }}
-        >
-          Slide-by-slide pitch deck templates, sample decks, data room
-          checklist, and one-pager structure. Being prepared for Q3 2026.
-        </p>
-      </div>
+      <ResourcePageHeader
+        eyebrow="Resources / Decks & Templates"
+        title="Pitch decks and templates"
+        description="Slide-by-slide pitch deck templates, sample decks, a data room checklist and a one-pager structure."
+      />
+      <p className="slab m-0 max-w-[60ch]">In preparation. Nothing to download yet.</p>
     </div>
   );
 }

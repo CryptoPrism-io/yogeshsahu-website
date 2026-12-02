@@ -43,17 +43,9 @@ export default function FoundersRedirectPage() {
           We renamed and expanded the hub. Founder content and builder content
           now live together under Resources.
         </p>
-        <Link
-          href="/resources"
-          className="inline-block px-6 py-3 text-[13px] transition-opacity hover:opacity-80"
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontWeight: 600,
-            background: "var(--ys-highlight)",
-            color: "var(--ys-surface)",
-          }}
-        >
+        <Link href="/resources" className="btn">
           Go to Resources
+          <span className="btn__arrow" aria-hidden="true">&rarr;</span>
         </Link>
       </div>
     </PageShell>

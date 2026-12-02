@@ -37,6 +37,15 @@ export interface Project {
   internalHref?: string;
 }
 
+/** A stat is a number ("28", "10,000+", "<50ms") or a word ("Daily", "Signal"). Words are never shown as figures. */
+export const hasNumber = (stat: string) => /\d/.test(stat);
+
+/** Whole-number stats small enough to draw one box per unit ("28" FX pairs). 0 for everything else. */
+export function unitCount(stat: string) {
+  const n = /^\d+$/.test(stat) ? Number(stat) : 0;
+  return n <= 40 ? n : 0;
+}
+
 export const projects: Project[] = [
   {
     id: 'llm-delivery-engine',

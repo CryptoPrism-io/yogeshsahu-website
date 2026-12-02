@@ -1,41 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Users, ExternalLink, Filter } from "lucide-react";
+import { ExternalLink, Filter } from "lucide-react";
 import {
   community,
   COMMUNITY_TYPE_LABELS,
   COMMUNITY_TYPE_ORDER,
   type CommunityItem,
 } from "@/data/community";
-
-const TYPE_COLORS: Record<
-  CommunityItem["type"],
-  { bg: string; text: string; border: string }
-> = {
-  community: {
-    bg: "transparent",
-    text: "var(--color-accent-strong)",
-    border: "var(--line-strong)",
-  },
-  podcast: {
-    bg: "transparent",
-    text: "var(--ink)",
-    border: "var(--line-strong)",
-  },
-  book: {
-    bg: "transparent",
-    text: "var(--color-accent-strong)",
-    border: "var(--line-strong)",
-  },
-  conference: {
-    bg: "transparent",
-    text: "var(--ink)",
-    border: "var(--line-strong)",
-  },
-};
 
 export default function CommunityList({
   audience = "all",
@@ -114,34 +87,6 @@ export default function CommunityList({
         })}
       </div>
 
-      {/* Hero banner */}
-      {activeType === "all" && (
-        <div
-          className="flex items-center gap-3 rounded-xl border px-5 py-4"
-          style={{
-            borderColor: "var(--color-rule)",
-            background: "var(--color-paper-2)",
-          }}
-        >
-          <Users size={18} style={{ color: "var(--color-accent)" }} />
-          <div>
-            <p
-              className="mb-1 text-[13px] font-sans"
-              style={{ color: "var(--color-accent-strong)" }}
-            >
-              Community & Reading
-            </p>
-            <p
-              className="text-[14px] leading-[1.55]"
-              style={{ color: "var(--color-ink-2)" }}
-            >
-              Communities, podcasts, books, and conferences I actually
-              recommend, for founders and builders.
-            </p>
-          </div>
-        </div>
-      )}
-
       {/* Group by type when showing all */}
       {activeType === "all" ? (
         <div className="space-y-8">
@@ -151,11 +96,8 @@ export default function CommunityList({
             return (
               <div key={type}>
                 <h2
-                  className="mb-3 text-[13px] font-bold"
-                  style={{
-                    fontFamily: "var(--font-headline)",
-                    color: "var(--color-ink)",
-                  }}
+                  className="h3"
+                  style={{ marginBottom: 16 }}
                 >
                   {COMMUNITY_TYPE_LABELS[type]}
                   <span
@@ -165,7 +107,7 @@ export default function CommunityList({
                     {items.length}
                   </span>
                 </h2>
-                <div className="space-y-2">
+                <div style={{ borderTop: "1px solid var(--ink)" }}>
                   {items.map((item) => (
                     <CommunityRow key={`${type}-${item.name}`} item={item} />
                   ))}
@@ -175,7 +117,7 @@ export default function CommunityList({
           })}
         </div>
       ) : (
-        <div className="space-y-2">
+        <div style={{ borderTop: "1px solid var(--ink)" }}>
           {filtered.map((item) => (
             <CommunityRow key={`${activeType}-${item.name}`} item={item} />
           ))}
@@ -186,42 +128,26 @@ export default function CommunityList({
 }
 
 function CommunityRow({ item }: { item: CommunityItem }) {
-  const colors = TYPE_COLORS[item.type];
   const isExternal = item.url !== "#";
   return (
-    <motion.div
-      whileHover={{ y: -2, boxShadow: "0 8px 20px -12px rgba(207,79,39,0.2)" }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-    >
       <Link
         href={item.url}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="group flex items-start justify-between gap-4 rounded-xl border px-4 py-3"
-        style={{
-          background: "var(--color-paper-2)",
-          borderColor: "var(--color-rule)",
-        }}
+        className="entry group flex items-start justify-between gap-4 py-4"
+        style={{ borderBottom: "1px solid var(--line-strong)" }}
       >
       <div className="flex-1">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <h3
-            className="text-[14px] font-bold"
-            style={{
-              fontFamily: "var(--font-headline)",
-              color: "var(--color-ink)",
-              letterSpacing: "-0.01em",
-            }}
+            className="entry__title text-[19px] font-semibold"
+            style={{ letterSpacing: "-0.01em" }}
           >
             {item.name}
           </h3>
           <span
-            className="rounded px-1.5 py-0.5 text-[13px] font-sans"
-            style={{
-              background: colors.bg,
-              color: colors.text,
-              border: `1px solid ${colors.border}`,
-            }}
+            className="text-[13px]"
+            style={{ color: "var(--muted)" }}
           >
             {item.type}
           </span>
@@ -247,6 +173,5 @@ function CommunityRow({ item }: { item: CommunityItem }) {
         style={{ color: "var(--color-ink-2)" }}
       />
     </Link>
-    </motion.div>
   );
 }

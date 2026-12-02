@@ -77,7 +77,7 @@ export default async function ProjectPage({
           {project.name}
         </h1>
         <p
-          className="mb-6 max-w-[60ch] text-[15px] leading-[1.8]"
+          className="mb-8 max-w-[52ch] text-[20px] leading-[1.5]"
           style={{
             fontFamily: "var(--font-body)",
             color: "var(--ys-text-soft)",
@@ -87,15 +87,10 @@ export default async function ProjectPage({
         </p>
         <div className="mb-14 flex flex-wrap items-center gap-3.5">
           <div
-            className="border px-[22px] py-4"
-            style={{
-              borderColor: "var(--ys-hairline)",
-              background: "var(--ys-surface-strong)",
-              minWidth: 150,
-            }}
+            className="mr-4"
           >
             <p
-              className="text-[26px] font-bold tabular-nums leading-none"
+              className="text-[36px] font-semibold tabular-nums leading-none"
               style={{
                 fontFamily: "var(--font-headline)",
                 color: "var(--ys-accent-strong)",
@@ -179,28 +174,16 @@ export default async function ProjectPage({
           >
             Deep Dives
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="flex flex-wrap gap-3">
             {project.reports.map((report) => (
               <a
                 key={report.href}
                 href={report.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border px-4 py-3 text-center transition-colors hover:opacity-80"
-                style={{
-                  borderColor: "var(--ys-btn-teal-border)",
-                  background: "var(--ys-btn-teal-bg)",
-                }}
+                className="btn btn--ghost"
               >
-                <p
-                  className="text-[13px] font-bold"
-                  style={{
-                    fontFamily: "var(--font-headline)",
-                    color: "var(--ys-highlight)",
-                  }}
-                >
-                  {report.label}
-                </p>
+                {report.label}
               </a>
             ))}
           </div>

@@ -109,6 +109,14 @@ A generic model given "AI evaluation engineer portfolio" lands on dark terminal 
 - The nav is fixed. It steps aside while reading down and returns on scroll up or keyboard focus.
 - Name is set in sentence case at line-height 1.0, because the "g" of Yogesh sits over the "h" of Sahu.
 - Selected work shows six projects; the Projects grid shows the rest, so no project is listed twice.
-- Inner pages are restyled by remapping the old `--ys-*` and `--color-*` token names in `globals.css`. Their components still carry inline styles and some framer-motion (`/log`, `/resources`), wrapped in `LegacyMotion`.
+- Inner pages are restyled by remapping the old `--ys-*` and `--color-*` token names in `globals.css`. Their components still carry inline styles and some framer-motion (`/log` only, wrapped in `LegacyMotion`).
 - Idle motion is the running check only. `shoot.mjs` reports `idleMotion: false` because the box is under its pixel threshold; that is the decision above, not a miss.
 - `src/data/investors.json` keeps its dashes: it is third-party directory data and the grep-guard baseline pins its lines.
+
+## Build notes, pass 2 (2 Dec 2026)
+
+- The title strip on inner pages is a check. Its id is `main-content`, so the same driver grades it against `<main>`: running on load, pass when the reader reaches the end. It is sticky under the nav so the tick is seen. The 404 strip is pinned to fail.
+- The driver takes its checks from every `[data-check]` on the page, not from the rail. `/work` has one claim line per cluster. A check holds "running" for 700 ms before it may pass, and never un-passes.
+- Projects with no screenshot get a drawn cover (`components/work/Cover.tsx`): the stat when it is a number, one box per unit when the count is 40 or less, the title alone when the stat is a word. No word is shown as a figure.
+- `/resources` is rule-separated rows and pill buttons. The hub reads its counts on the server, and the investor directory loads through `InvestorsLazy`, so the 8,600-row JSON is off every initial route. framer-motion is gone from `/resources`.
+- After a navigation, nav links ignore hover until the pointer moves (`html.hover-hold`).

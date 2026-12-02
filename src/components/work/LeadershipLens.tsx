@@ -17,22 +17,16 @@ export default function LeadershipLens({ lens }: { lens: LensData }) {
     <Reveal>
       <section
         aria-label="Leadership lens"
-        className="mb-12 w-full rounded-lg border px-5 py-6 sm:px-7 sm:py-8"
-      style={{
-        borderColor: "var(--ys-border)",
-        background: "var(--ys-surface-strong)",
-      }}
+        className="mb-12 w-full pt-6"
+        style={{ borderTop: "1px solid var(--ink)" }}
     >
       <p
-        className="mb-5 text-[13px] font-bold"
-        style={{
-          fontFamily: "var(--font-sans)",
-          color: "var(--ys-accent-strong)",
-        }}
+        className="h3"
+        style={{ marginBottom: 24 }}
       >
         Leadership lens
       </p>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2">
         {SLOTS.map((slot) => (
           <div key={slot.key}>
             <p
@@ -45,7 +39,7 @@ export default function LeadershipLens({ lens }: { lens: LensData }) {
               {slot.label}
             </p>
             <p
-              className="text-[13.5px] leading-[1.7]"
+              className="max-w-[52ch] text-[17px] leading-[1.55]"
               style={{
                 fontFamily: "var(--font-body)",
                 color: "var(--ys-text)",

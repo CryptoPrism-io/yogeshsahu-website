@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
 import type { FounderPlaybook } from "@/data/founder-playbooks";
 import { getPlaybook } from "@/data/founder-playbooks";
@@ -11,34 +10,6 @@ interface PlaybookCardProps {
   onOpen: (slug: string) => void;
   isExpanded: boolean;
 }
-
-const categoryAccent: Record<string, { bg: string; text: string; border: string }> = {
-  operating: {
-    bg: "transparent",
-    text: "var(--color-accent-strong)",
-    border: "var(--line-strong)",
-  },
-  hiring: {
-    bg: "transparent",
-    text: "var(--ink)",
-    border: "var(--line-strong)",
-  },
-  fundraising: {
-    bg: "transparent",
-    text: "var(--color-accent-strong)",
-    border: "var(--line-strong)",
-  },
-  sales: {
-    bg: "transparent",
-    text: "var(--color-accent)",
-    border: "var(--line-strong)",
-  },
-  "mental-health": {
-    bg: "transparent",
-    text: "var(--ink)",
-    border: "var(--line-strong)",
-  },
-};
 
 const categoryLabel: Record<string, string> = {
   operating: "Operating",
@@ -53,35 +24,22 @@ export default function PlaybookCard({
   onOpen,
   isExpanded,
 }: PlaybookCardProps) {
-  const accent = categoryAccent[playbook.category] ?? categoryAccent.operating;
-
   return (
-    <motion.article
-      layout
-      initial={false}
-      className="overflow-hidden rounded-2xl border"
-      style={{
-        background: "var(--color-paper-2)",
-        borderColor: "var(--color-rule)",
-      }}
-    >
+    <article id={playbook.slug} className="scroll-mt-28" style={{ borderTop: "1px solid var(--ink)" }}>
       <button
         onClick={() => {
           trackEvent("playbook_open", { playbook: playbook.slug });
           onOpen(playbook.slug);
         }}
-        className="group w-full px-6 py-5 text-left transition-colors hover:bg-[var(--ys-accent-wash)]"
+        aria-expanded={isExpanded}
+        className="entry task-row w-full py-5 text-left"
+        style={{ background: "none", border: "none", cursor: "pointer" }}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             <div className="mb-3 flex items-center gap-2">
               <span
-                className="rounded px-2 py-0.5 text-[13px] font-sans"
-                style={{
-                  background: accent.bg,
-                  color: accent.text,
-                  border: `1px solid ${accent.border}`,
-                }}
+                className="text-[13px] font-semibold"
               >
                 {categoryLabel[playbook.category]}
               </span>
@@ -94,11 +52,11 @@ export default function PlaybookCard({
               </span>
             </div>
             <h2
-              className="mb-2 font-bold leading-[1.2]"
+              className="entry__title mb-2 font-semibold leading-[1.2]"
               style={{
                 fontFamily: "var(--font-headline)",
                 color: "var(--color-ink)",
-                fontSize: 20,
+                fontSize: 22,
                 letterSpacing: "-0.01em",
               }}
             >
@@ -112,6 +70,7 @@ export default function PlaybookCard({
             </p>
           </div>
           <span
+            aria-hidden="true"
             className="shrink-0 text-lg transition-transform"
             style={{
               color: isExpanded ? "var(--color-accent)" : "var(--color-ink-2)",
@@ -125,14 +84,7 @@ export default function PlaybookCard({
       </button>
 
       {isExpanded && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="border-t px-6 py-5"
-          style={{ borderColor: "var(--color-rule)" }}
-        >
+        <div className="max-w-[68ch] pb-6">
           <div
             className="prose prose-sm max-w-none"
             style={{ color: "var(--color-ink)" }}
@@ -147,8 +99,8 @@ export default function PlaybookCard({
               </p>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
-    </motion.article>
+    </article>
   );
 }

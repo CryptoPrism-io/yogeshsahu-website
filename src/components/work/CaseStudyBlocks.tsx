@@ -224,7 +224,7 @@ function ProseBlockView({ block }: { block: ProseBlock }) {
     <div>
       {block.heading && (
         <h3
-          className="mb-2 text-[14px] font-bold"
+          className="mb-2 text-[20px] font-semibold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
         >
           {block.heading}
@@ -233,7 +233,7 @@ function ProseBlockView({ block }: { block: ProseBlock }) {
       {paragraphs.map((p, i) => (
         <p
           key={i}
-          className="mb-3 text-[14px] leading-[1.8]"
+          className="mb-4 max-w-[68ch] text-[18px] leading-[1.6]"
           style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
         >
           {p}
@@ -266,7 +266,7 @@ function TagsBlockView({ block }: { block: TagsBlock }) {
 export default function CaseStudyBlocks({ sections }: { sections: CaseStudySection[] }) {
   return (
     <Reveal>
-      <div className="mx-auto max-w-4xl px-5 pb-16">
+      <div className="mx-auto max-w-[1100px] px-5 pb-16">
         {sections.map((section, si) => (
         <section key={si} className="mb-12">
           {(section.number || section.eyebrow) && (
@@ -279,7 +279,7 @@ export default function CaseStudyBlocks({ sections }: { sections: CaseStudySecti
             </p>
           )}
           <h2
-            className="mb-5 text-[22px] font-bold"
+            className="mb-5 text-[28px] font-semibold"
             style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
           >
             {section.title}
