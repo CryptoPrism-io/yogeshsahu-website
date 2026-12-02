@@ -1,30 +1,14 @@
 import { PROFILE } from "@/data/profile";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Sora, Work_Sans } from "next/font/google";
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import Script from "next/script";
+import { CheckBox } from "@/components/grader/Check";
+import Motion from "@/components/site/Motion";
+import SiteNav from "@/components/site/SiteNav";
+import { jetbrainsMono, switzer } from "./fonts";
 import "./globals.css";
 
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-headline",
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
-
 export const metadata: Metadata = {
-  title: { default: PROFILE.pageTitle, template: "%s — Yogesh Sahu" },
+  title: { default: PROFILE.pageTitle, template: "%s | Yogesh Sahu" },
   description: PROFILE.metaDescription,
   metadataBase: new URL("https://yogeshsahu.xyz"),
   openGraph: {
@@ -46,62 +30,70 @@ export const metadata: Metadata = {
     follow: true,
   },
   other: {
-    'llms-txt': 'https://yogeshsahu.xyz/llms.txt',
+    "llms-txt": "https://yogeshsahu.xyz/llms.txt",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#cc6842",
+  themeColor: "#c75f3a",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Yogesh Sahu",
-    jobTitle: "Forward Deployed Engineer & LLM Training and Evaluation Lead",
-    url: "https://yogeshsahu.xyz",
-    sameAs: [
-      PROFILE.links.linkedin,
-      "https://github.com/CryptoPrism-io",
-    ],
-    worksFor: {
-      "@type": "Organization",
-      name: "Trinetry Infotech Pvt Ltd",
-    },
-    knowsAbout: [
-      "LLM Training & Evaluation",
-      "RL Environments",
-      "Coding-Agent Evaluation",
-      "Forward Deployed Engineering",
-      "AI Integration",
-      "FinTech Architecture",
-      "Data Pipelines",
-      "Solution Architecture",
-      "Product Engineering",
-      "Cognitive AI",
-      "EdTech",
-    ],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "University of Strathclyde",
-    },
-  };
+// Runs before first paint. Hidden-until-revealed styles only apply when JS and motion are on,
+// and are dropped again if the engine has not booted after 4 s.
+const flags = `(function(){var c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('motion');setTimeout(function(){if(!c.contains('is-booted'))c.remove('motion')},4000)}})()`;
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yogesh Sahu",
+  jobTitle: "Forward Deployed Engineer & LLM Training and Evaluation Lead",
+  url: "https://yogeshsahu.xyz",
+  sameAs: [PROFILE.links.linkedin, PROFILE.links.github],
+  worksFor: {
+    "@type": "Organization",
+    name: "Trinetry Infotech Pvt Ltd",
+  },
+  knowsAbout: [
+    "LLM Training & Evaluation",
+    "RL Environments",
+    "Coding-Agent Evaluation",
+    "Forward Deployed Engineering",
+    "AI Integration",
+    "FinTech Architecture",
+    "Data Pipelines",
+    "Solution Architecture",
+    "Product Engineering",
+    "Cognitive AI",
+    "EdTech",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Strathclyde",
+  },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${sora.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="antialiased overflow-x-clip">
+    <html lang="en" className={`${switzer.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: flags }} />
+      </head>
+      <body>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
+        <div id="curtain" aria-hidden="true">
+          <div className="curtain__panel" />
+          <span className="curtain__status check mono">
+            <CheckBox />
+            running
+          </span>
+        </div>
+        <SiteNav />
+        {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {/* Plausible (self-hosted, cookieless) analytics */}
         {process.env.NEXT_PUBLIC_PLAUSIBLE_SITE && process.env.NEXT_PUBLIC_PLAUSIBLE_HOST && (
@@ -114,9 +106,7 @@ export default function RootLayout({
             data-file-downloads
           />
         )}
-        <LazyMotion features={domAnimation}>
-          <MotionConfig reducedMotion="user">{children}</MotionConfig>
-        </LazyMotion>
+        <Motion />
       </body>
     </html>
   );

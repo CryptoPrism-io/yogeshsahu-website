@@ -144,7 +144,7 @@ export const projects: Project[] = [
     image: '/images/projects/timesfm-trading-bot/01-tier1-wide-swing.webp',
     gallery: {
       layout: 'wide',
-      intro: "Five reports from the actual c3 OOS validation run (Apr 1–19, 2026) plus a live PnL snapshot. All numbers are pulled from the bot's Postgres state, no synthetic data.",
+      intro: "Five reports from the actual c3 OOS validation run (Apr 1-19, 2026) plus a live PnL snapshot. All numbers are pulled from the bot's Postgres state, no synthetic data.",
       images: [
         { src: '/images/projects/timesfm-trading-bot/01-tier1-wide-swing.webp', caption: 'Tier 1, Wide Swing config. DEPLOY verdict. $+1,148 net P&L · 65.0% win rate · 2.16 profit factor · -3.0% max drawdown across 226 trades.' },
         { src: '/images/projects/timesfm-trading-bot/02-tier2-long-only.webp', caption: 'Tier 2, Long-only config (calibrated after T2 short-side losses). DEPLOY. $+412 · 65.4% win · 2.02 PF · 81 trades dominated by ZEC and TAO.' },
@@ -512,6 +512,11 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter(p => p.featured);
+
+/** Where a project's card links: an internal page, a static deep-dive file, or its case page. */
+export function projectHref(p: Project): string {
+  return p.internalHref ?? p.htmlHref ?? `/projects/${p.id}`;
+}
 
 export function getProjectsByCluster(cluster: ClusterId): Project[] {
   return projects.filter((p) => p.cluster === cluster);
