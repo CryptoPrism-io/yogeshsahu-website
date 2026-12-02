@@ -6,6 +6,8 @@ import StaggeredBody from "@/components/ui/StaggeredBody";
 import { getPost, getAllPostSlugs, posts } from "@/data/posts";
 import PageShell from "@/components/site/PageShell";
 
+const KIND_LABEL = { thinking: "Thinking", journal: "Journal", review: "Review" } as const;
+
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
 }
@@ -72,7 +74,7 @@ export default async function LogPostPage({
               color: "var(--ys-surface)",
             }}
           >
-            {post.kind === "journal" ? "Journal" : "Thinking"}
+            {KIND_LABEL[post.kind]}
           </span>
           {post.mood && (
             <span

@@ -105,6 +105,7 @@ A generic model given "AI evaluation engineer portfolio" lands on dark terminal 
 - The rail is a paper column on every home section, field bands included. The pass green fails contrast on terracotta, so the rail never sits on the field. On the field itself (hero facts, the runs band) a passed check is ink, not green.
 - One driver, `src/motion/rubric.ts`: `reach` is the furthest point the reader has scrolled to. It grades the rail, the claim line at the top of each section, the count and the footer verdict. A check never un-passes on scroll up.
 - The server renders every check as passed. That is the reduced-motion and no-JS state. With motion on, the driver resets them at boot and replays.
+- On desktop the rail stays beside the hire footer, so the page ends on the rail showing 5 of 5 passed. The footer also carries the verdict line, which is what phones see above the bottom bar.
 - The nav is fixed. It steps aside while reading down and returns on scroll up or keyboard focus.
 - Name is set in sentence case at line-height 1.0, because the "g" of Yogesh sits over the "h" of Sahu.
 - Selected work shows six projects; the Projects grid shows the rest, so no project is listed twice.
