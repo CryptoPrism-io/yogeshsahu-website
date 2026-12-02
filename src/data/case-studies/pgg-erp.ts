@@ -69,7 +69,7 @@ export const pggErp: CaseStudyContent = {
             {
               label: 'PDF Engine',
               value: 'A4',
-              sub: 'Pixel-perfect invoices',
+              sub: 'Print-ready invoices',
               tone: 'purple',
             },
           ],
@@ -187,7 +187,7 @@ export const pggErp: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'Every sales invoice can be downloaded as a pixel-perfect A4 PDF, generated server-side using Puppeteer (headless Chromium). The PDF template is a dedicated EJS file (views/invoice-pdf.ejs) with no navigation chrome, purely formatted for print.',
+          body: 'Every sales invoice can be downloaded as a print-ready A4 PDF, generated server-side using Puppeteer (headless Chromium). The PDF template is a dedicated EJS file (views/invoice-pdf.ejs) with no navigation chrome, purely formatted for print.',
         },
         {
           type: 'table',
@@ -419,7 +419,7 @@ export const pggErp: CaseStudyContent = {
             [
               { value: 'PDF', bold: true },
               { value: 'Puppeteer (Chromium)' },
-              { value: 'Pixel-perfect HTML to PDF rendering' },
+              { value: 'Exact HTML to PDF rendering' },
             ],
             [
               { value: 'Auth', bold: true },

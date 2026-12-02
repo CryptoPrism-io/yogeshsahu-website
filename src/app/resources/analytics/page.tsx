@@ -1,13 +1,11 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft } from "lucide-react";
 import AnalyticsOffer from "@/components/resources/AnalyticsOffer";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/resources/analytics" },
   title: "AI Product Analyst",
   description:
-    "A lightweight AI product analyst for founders. One tracking snippet → ask questions about your product → get a weekly memo with the single highest-value experiment to run next. Live experiment, looking for 3 design partners.",
+    "An AI product analyst for founders. Add one tracking snippet, ask questions, get a weekly memo with one experiment to run next.",
   openGraph: {
     images: ["/og.png"],
     title: "AI Product Analyst | Yogesh Sahu",
@@ -19,14 +17,7 @@ export const metadata: Metadata = {
 
 export default function AnalyticsPage() {
   return (
-    <div className="space-y-8 pb-12">
-      <Link
-        href="/resources"
-        className="draw draw--rest gap-1.5 text-[14px]"
-      >
-        <ArrowLeft size={12} />
-        Back to Resources
-      </Link>
+    <div className="pb-12">
       <AnalyticsOffer />
     </div>
   );

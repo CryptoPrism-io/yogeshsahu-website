@@ -258,7 +258,7 @@ export const trinetryErp: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Beyond CRUD',
-          body: 'AI agents make decisions autonomously, not just responding to queries, but proactively taking action on business events without human intervention. The system moves from a tool operators use to a system that operates alongside them.',
+          body: 'AI agents make decisions on their own. They act on business events without waiting for a person to ask. The system moves from a tool operators use to a system that operates alongside them.',
         },
         {
           type: 'prose',

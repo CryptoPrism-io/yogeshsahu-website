@@ -8,7 +8,7 @@ export const PROFILE = {
   tagline: "Forward Deployed Engineer, LLM Training & Evaluation Lead",
   pageTitle: "Yogesh Sahu: Forward Deployed Engineer & LLM Evaluation Lead",
   metaDescription:
-    "Forward deployed engineer and LLM training & evaluation lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs at Turing. Open to remote, part-time contracts.",
+    "Forward deployed engineer and LLM training and evaluation lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs. Open to part-time remote contracts.",
   opener:
     "ADHD brain, used on purpose: hyperfocus, fast pattern-finding and quick context-switching. At Turing I led delivery of 10,000+ LLM-training tasks for frontier AI labs, and built the evaluation and QA tooling behind them.",
   credibility: ["Turing", "Times of India", "Barclays"],

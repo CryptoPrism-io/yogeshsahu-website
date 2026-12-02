@@ -167,7 +167,7 @@ export const pggCrm: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'The quoting engine turns rate cards into pixel-perfect PDF quotes in seconds. With 18 rate cards loaded into the system, the sales team selects products, adjusts quantities, and the pricing engine computes totals with applicable margins. Puppeteer renders the final quote as a professional PDF ready for email attachment.',
+          body: 'The quoting engine turns rate cards into print-ready PDF quotes in seconds. With 18 rate cards loaded into the system, the sales team selects products, adjusts quantities, and the pricing engine computes totals with applicable margins. Puppeteer renders the final quote as a professional PDF ready for email attachment.',
         },
         {
           type: 'stats',
@@ -182,7 +182,7 @@ export const pggCrm: CaseStudyContent = {
             {
               label: 'PDF Engine',
               value: 'Puppeteer',
-              sub: 'Pixel-perfect rendering',
+              sub: 'Print-ready rendering',
               tone: 'blue',
             },
             {
@@ -516,7 +516,7 @@ export const pggCrm: CaseStudyContent = {
             [
               { value: 'PDF', bold: true },
               { value: 'Puppeteer', mono: true },
-              { value: 'Headless Chrome for pixel-perfect PDF rendering' },
+              { value: 'Headless Chrome for print-ready PDF rendering' },
             ],
             [
               { value: 'Email', bold: true },
