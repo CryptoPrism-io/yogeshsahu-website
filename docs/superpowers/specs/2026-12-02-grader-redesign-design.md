@@ -1,0 +1,101 @@
+# yogeshsahu.xyz: design (redesign/grader, 2 Dec 2026)
+
+## Brief
+
+- Subject: Yogesh Sahu, Forward Deployed Engineer and LLM Training & Evaluation Lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs at Turing; built the evaluation and QA tooling behind them. Founder (CryptoPrism, Trinetry), ex Times of India, Barclays. ADHD used on purpose.
+- Audience: hiring managers and founders at AI labs and AI-first companies; contract clients.
+- Job: get hired (part-time remote contracts), in one visit. Resume, email, LinkedIn within one click on every page.
+- Source of truth for facts: `src/data/profile.ts`, `src/data/experience.ts`, `src/data/task-showcase.ts`, case studies, resume. No new numbers.
+- Hard rules (owner): no Turing client or internal names (run `sh scripts/grep-guard.sh`); rounded numbers only, only the existing ones; no invented metrics, logos or testimonials; plain language, short sentences; no em or en dashes in visible copy; /investors, /resources, /founders keep working.
+
+## Concepts
+
+| | Idea | Anchor | Signature | O / F / Fe / P |
+|---|---|---|---|---|
+| **A. The grader (material)** | The site is graded as you read it. Every section is a check with a plain claim and its evidence; a rubric rail ticks each check as you finish it. | He writes the graders that decide whether a model solved a task (50,000+ criteria audited; 1 of 40 frontier runs passed). | Scroll-driven rubric rail: checks stamp to "pass" as each section is read. The 40-run strip on the tasks section. | 4 / 5 / 4 / 2 |
+| B. Hyperfocus (process) | Only the band you are reading is sharp; the rest of the page sits out of focus, and sections switch like contexts. | ADHD-as-strength opener. | A focus band that follows scroll. | 4 / 4 / 3 / 3 |
+| C. Workspaces (formal) | Keep the desktop OS; each context is a separate workspace you swipe between. | The current site. | Workspace swipe. | 2 / 3 / 4 / 4 |
+
+Pick **A**. It is the only one nobody else could use, it produces layout, motion, type and copy rules, and it carries to the 404 ("Task not found. 0 of 1 checks passed."). Steal from C: inner pages keep a window-like title bar (task id + close), so the original desktop idea survives as chrome. Steal from B for idle state only: the active rail check breathes.
+
+## Concept card
+
+```
+Idea:        You are reading a graded run: each section makes one claim and shows its evidence.
+Metaphor:    an evaluation run: tasks, checks, pass/fail, a rubric.
+Signature:   the rubric rail (desktop: fixed left column; phone: thin bottom bar). One scroll-progress
+             driver maps to every check: pending → running → pass. Recipe: patterns.md driver module
+             + motion.md stamp. Second beat: 40-cell run strip, 1 cell passes (tasks section).
+Emotion:     first 3 seconds feel exact and confident, a little dry-witted.
+Motion verb: "stamp": things arrive with a short, firm settle (quick in, tiny overshoot-free stop),
+             like a check mark being written. Nothing floats or drifts.
+Screenshot:  the hero on the terracotta field: huge name, three facts stamped PASS beside the rail.
+```
+
+## Palette (field colour kept; grotesk, not serif, so it avoids the cream+terracotta editorial tell)
+
+| Role | Hex | Use |
+|---|---|---|
+| field | `#c75f3a` | hero and chapter bands (terracotta, the owner's colour) |
+| ink | `#170e09` | all text on field and paper; the rail; buttons |
+| paper | `#f1ebe2` | reading sections |
+| muted | `#5f4d40` | secondary text (AA on paper; on field use ink at full) |
+| line | `rgba(23,14,9,.14)` | hairlines, rail track |
+| pass | `#1c6b4f` | ONLY for passed checks and the availability dot |
+| curtain | `#170e09` | page transition, focus ring on field is paper |
+
+## Type
+
+- **Switzer** (Fontshare, variable 300–800) for everything. Display 600, tracking -0.04em at ≥96px, -0.02em at 40–64px, leading 0.92–1.0. Body 17px / 1.55. UI 14px 500.
+- **JetBrains Mono** 400/500 only for check output: status words (pass, pending), run counts, dates. Never for labels or eyebrows.
+- Scale (fluid): display clamp(64px, 13vw, 208px); h2 clamp(36px, 5vw, 72px); h3 24px; body 17px; ui 14px; check 13px mono.
+- No tracked capitals anywhere. Sentence case.
+
+## Grid, shape, motion
+
+- Desktop: 12 columns, 24px gutter, 64px margins; the rail takes columns 1–2 on reading sections. Phone: 4 columns, 16px margins.
+- Section rhythm varies: field hero (100svh) → paper index → field strip → paper timeline → paper grid → ink footer.
+- Radius: 0 everywhere except buttons and the photo (999px pill buttons, 4px photo).
+- Ease: one family, `cubic-bezier(.2,.7,.1,1)`; small 220ms, medium 420ms, large 700ms; stagger 40ms.
+- Motion: transform/opacity/clip-path only. One clock (GSAP ticker). Reduced motion: no scrub, everything visible, checks shown in final state.
+- Native scroll (no Lenis): recruiters skim; scroll must feel like the OS.
+
+## Sections (home)
+
+```
+1 HERO (field, 100svh)
+ YS.                                Work  Tasks  Log  Resume   [Hire me]
+ Forward Deployed Engineer, LLM Training & Evaluation Lead
+ YOGESH                                                       [photo]
+ SAHU
+ ADHD brain, used on purpose: ... (opener, 2 lines)
+ ✓ 10,000+ LLM-training tasks delivered            pass
+ ✓ $30M+ in client engagements                     pass
+ ✓ 50,000+ grading criteria audited                pass
+ ● Open to part-time remote contracts, Dec 2026
+
+2 SELECTED WORK (paper)  rail | index list: name, one-line outcome, stat; hover = preview card slides in
+3 THE 40 RUNS (field band) "Ten tasks built to be hard. A frontier model fully passed 1 of 40 runs."
+  [40 cells, one passes]   → See ten delivered tasks
+4 EXPERIENCE (paper)  rail | log-style rows: dates (mono) · role at org · one line
+5 PROJECTS (paper)    rail | grid by cluster, image when real, otherwise typographic cover
+6 HIRE (ink)  "Work with me" huge; what I do / how I work / open to; email big; resume, LinkedIn, GitHub
+```
+
+Inner pages (work, projects/[slug], work/tasks, log, resources): paper ground, a title bar strip (task id + "Close" back to home) as the surviving window chrome, same rail on long pages. 404: "Task not found. 0 of 1 checks passed." with links home, work, log.
+
+## Interaction (one treatment per role)
+
+- Primary buttons (Hire me, CTAs): ink pill; hover floods paper from left (clip-path) with ink text; arrow travels.
+- Text links / nav: underline draws left to right (scaleX).
+- Index rows: row rule thickens, title slides 8px, preview card stamps in.
+- Rail checks: pending (hollow) → running (half, breathing at idle) → pass (filled, "pass" types in).
+
+## Genericness test
+
+A generic model given "AI evaluation engineer portfolio" lands on dark terminal + green checks. Changed: terracotta field and paper instead of black, ink stamps instead of green glow (green only for pass words), grotesk display instead of mono everywhere, and the windows survive as inner-page chrome.
+
+## Decisions
+
+- Desktop-OS home (dock, draggable windows) retires from the home page; the window title bar survives on inner pages. Old components stay in `src/components/{desktop,windows}` unused until the owner approves deletion.
+- Idle motion: only the running rail check breathes. Everything else is still by choice.
