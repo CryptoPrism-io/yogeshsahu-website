@@ -5,16 +5,16 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
   cluster: 'A',
   archetype: 'Founder-Operator',
   oneLineTagline:
-    'From 66K news articles to daily predictions for 1,000 coins — an end-to-end ML system that reads crypto news, engineers 50 features across 10 tables, and produces ranked trading signals every day.',
+    'From 66K news articles to daily predictions for 1,000 coins, an end-to-end ML system that reads crypto news, engineers 50 features across 10 tables, and produces ranked trading signals every day.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-cryptoprism-ml-signals.html',
 
   leadershipLens: {
-    call: 'Chose to build a fully automated end-to-end ML signal pipeline — from news ingestion through FinBERT NLP, feature engineering, and LightGBM inference — rather than buying a third-party signal feed or limiting scope to price-based indicators alone.',
-    bet: 'Bet that separating the training database (cp_backtest, years of history) from the inference database (dbcp, live snapshots) was the correct architecture, and that fixing this dual-DB wiring would unlock the majority of predictive signal — committing to the refactor before any performance evidence.',
+    call: 'Chose to build a fully automated end-to-end ML signal pipeline, from news ingestion through FinBERT NLP, feature engineering, and LightGBM inference, rather than buying a third-party signal feed or limiting scope to price-based indicators alone.',
+    bet: 'Bet that separating the training database (cp_backtest, years of history) from the inference database (dbcp, live snapshots) was the correct architecture, and that fixing this dual-DB wiring would unlock the majority of predictive signal, committing to the refactor before any performance evidence.',
     tradeoff:
-      'Accepted a slower, heavier pipeline (FinBERT NLP is GPU-bound, BTC residual decomposition runs on hourly OHLCV for 250 coins) in exchange for a model that can see independent alpha — coins that move for their own reasons, not just because Bitcoin moved.',
+      'Accepted a slower, heavier pipeline (FinBERT NLP is GPU-bound, BTC residual decomposition runs on hourly OHLCV for 250 coins) in exchange for a model that can see independent alpha, coins that move for their own reasons, not just because Bitcoin moved.',
     outcome:
-      'IC climbed from -0.007 (broken, worse than random) to +0.129 (above the 0.10 target), Sharpe 7.69, 60.7% accuracy on unseen data, max drawdown -3.0% — with 10 GitHub Actions workflows producing daily signals for 1,000 coins without human intervention.',
+      'IC climbed from -0.007 (broken, worse than random) to +0.129 (above the 0.10 target), Sharpe 7.69, 60.7% accuracy on unseen data, max drawdown -3.0%, with 10 GitHub Actions workflows producing daily signals for 1,000 coins without human intervention.',
     coordinated:
       'Sole engineer-of-record across the full stack: news API integrations (44 sources), FinBERT sentiment pipeline, 10 FE tables, dual-PostgreSQL architecture, 6-model ensemble, and all GitHub Actions scheduling.',
     nextStep:
@@ -32,7 +32,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'Crypto markets move on news and price patterns. With 1,000 coins trading 24/7, manual analysis is impossible. A bullish CoinDesk headline about Solana, a volume spike on Arbitrum, a regulatory mention of XRP — these signals are scattered across dozens of sources, mixed with noise, and stale within hours.',
+          body: 'Crypto markets move on news and price patterns. With 1,000 coins trading 24/7, manual analysis is impossible. A bullish CoinDesk headline about Solana, a volume spike on Arbitrum, a regulatory mention of XRP, these signals are scattered across dozens of sources, mixed with noise, and stale within hours.',
         },
         {
           type: 'prose',
@@ -87,12 +87,12 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'The system spans three PostgreSQL databases on the same server, each serving a distinct purpose. This separation was not just organizational — it was the key architectural insight that unlocked model performance.',
+          body: 'The system spans three PostgreSQL databases on the same server, each serving a distinct purpose. This separation was not just organizational, it was the key architectural insight that unlocked model performance.',
         },
         {
           type: 'prose',
           heading: 'Database Roles',
-          body: 'PRODUCTION — dbcp: Today\'s signals, news sentiment, Fear & Greed index, and the model\'s latest predictions. Trading bots read from here. Only holds recent snapshots — the live dashboard.\n\nHISTORICAL — cp_backtest: Years of daily FE tables — millions of rows. The training ground. All 10 feature engineering tables live here with full history for backtesting and model training.\n\nHOURLY — cp_backtest_h: Hourly OHLCV for 250 coins with 30-day rolling windows. Powers the BTC residual decomposition and hourly neural network models that need fine-grained price data.',
+          body: 'PRODUCTION, dbcp: Today\'s signals, news sentiment, Fear & Greed index, and the model\'s latest predictions. Trading bots read from here. Only holds recent snapshots, the live dashboard.\n\nHISTORICAL, cp_backtest: Years of daily FE tables, millions of rows. The training ground. All 10 feature engineering tables live here with full history for backtesting and model training.\n\nHOURLY, cp_backtest_h: Hourly OHLCV for 250 coins with 30-day rolling windows. Powers the BTC residual decomposition and hourly neural network models that need fine-grained price data.',
         },
         {
           type: 'stats',
@@ -127,7 +127,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
         {
           type: 'callout',
           title: 'Why Three Databases?',
-          body: 'The live database (dbcp) only has snapshots — it knows what happened today, not what happened two years ago. The model needs history to learn, so it reads from cp_backtest during training. When we discovered the model was only reading from dbcp (the "blind training" bug), all the historical features were empty. Connecting it to cp_backtest was the single biggest improvement in the entire project.',
+          body: 'The live database (dbcp) only has snapshots, it knows what happened today, not what happened two years ago. The model needs history to learn, so it reads from cp_backtest during training. When we discovered the model was only reading from dbcp (the "blind training" bug), all the historical features were empty. Connecting it to cp_backtest was the single biggest improvement in the entire project.',
         },
       ],
     },
@@ -208,7 +208,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
           type: 'callout',
           tone: 'blue',
           title: 'The Key Insight',
-          body: "No single table is very predictive on its own. The model's power comes from combining all of them — 50 signals per coin per day. A coin might look great on momentum but terrible on risk-adjusted ratios. The model weighs all trade-offs simultaneously across 1,000 coins every day.",
+          body: "No single table is very predictive on its own. The model's power comes from combining all of them, 50 signals per coin per day. A coin might look great on momentum but terrible on risk-adjusted ratios. The model weighs all trade-offs simultaneously across 1,000 coins every day.",
         },
       ],
     },
@@ -227,23 +227,23 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Phase 1 — Collecting the News (Sep 2025)',
+          heading: 'Phase 1: Collecting the News (Sep 2025)',
           body: 'Built a program connecting to CoinDesk and CryptoCompare that downloads every article published. Runs every hour on GitHub Actions, storing title, body, source, and category in PostgreSQL. By February 2026: 66,000+ articles from 44 sources across 182 categories.',
         },
         {
           type: 'prose',
-          heading: 'Phase 2 — Teaching It to Read (Feb 2026)',
-          body: 'Added FinBERT — a language model trained on financial text. It reads each article and scores it as positive, negative, or neutral. Scores are grouped by coin and averaged into daily "news signals": Is the news about Bitcoin bullish today? Is article volume spiking for Ethereum? Are there regulatory stories about Solana?',
+          heading: 'Phase 2: Teaching It to Read (Feb 2026)',
+          body: 'Added FinBERT, a language model trained on financial text. It reads each article and scores it as positive, negative, or neutral. Scores are grouped by coin and averaged into daily "news signals": Is the news about Bitcoin bullish today? Is article volume spiking for Ethereum? Are there regulatory stories about Solana?',
         },
         {
           type: 'prose',
-          heading: 'Phase 3 — The Big Fix: Dual-DB Bug (Apr 8)',
-          body: 'Discovered the model had been "blind" — a database wiring bug meant it could only see 1 out of 54 available signals during training. The fix: connected training pipeline to cp_backtest (years of history) while keeping real-time news on dbcp. This dual-database approach unlocked all 34 price features overnight. IC jumped from -0.007 to +0.081.',
+          heading: 'Phase 3: The Big Fix: Dual-DB Bug (Apr 8)',
+          body: 'Discovered the model had been "blind", a database wiring bug meant it could only see 1 out of 54 available signals during training. The fix: connected training pipeline to cp_backtest (years of history) while keeping real-time news on dbcp. This dual-database approach unlocked all 34 price features overnight. IC jumped from -0.007 to +0.081.',
         },
         {
           type: 'prose',
-          heading: 'Phase 4 — Making It Smarter (Apr 9–11)',
-          body: 'Added BTC residual decomposition (stripping Bitcoin\'s influence), cross-coin percentile ranks, market breadth and dispersion metrics. Went from 34 features to 50. Model hit IC +0.129 and Sharpe 7.69 — exceeding our 0.10 IC target.',
+          heading: 'Phase 4: Making It Smarter (Apr 9-11)',
+          body: 'Added BTC residual decomposition (stripping Bitcoin\'s influence), cross-coin percentile ranks, market breadth and dispersion metrics. Went from 34 features to 50. Model hit IC +0.129 and Sharpe 7.69, exceeding our 0.10 IC target.',
         },
       ],
     },
@@ -258,7 +258,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: "In crypto, when Bitcoin goes up 5%, most altcoins go up too. If you are trying to predict which coins will outperform, you first need to strip out this \"following Bitcoin\" effect. Otherwise the model just learns \"buy everything when BTC is up\" — which is not useful.",
+          body: "In crypto, when Bitcoin goes up 5%, most altcoins go up too. If you are trying to predict which coins will outperform, you first need to strip out this \"following Bitcoin\" effect. Otherwise the model just learns \"buy everything when BTC is up\", which is not useful.",
         },
         {
           type: 'flow',
@@ -275,12 +275,12 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'How It Works',
-          body: "For each coin, we run a 30-day rolling regression against Bitcoin's returns. This gives us a beta (how much the coin follows BTC) and a residual (whatever is left — the coin's own independent movement).",
+          body: "For each coin, we run a 30-day rolling regression against Bitcoin's returns. This gives us a beta (how much the coin follows BTC) and a residual (whatever is left, the coin's own independent movement).",
         },
         {
           type: 'callout',
           title: 'Example',
-          body: "Ethereum went up 8% and Bitcoin went up 5%. If ETH's beta is 1.2, we'd expect a 6% move (1.2 × 5%) just from following BTC. The residual is the extra 2% — that's Ethereum's own alpha. Our model predicts these residuals, not raw price moves.",
+          body: "Ethereum went up 8% and Bitcoin went up 5%. If ETH's beta is 1.2, we'd expect a 6% move (1.2 × 5%) just from following BTC. The residual is the extra 2%, that's Ethereum's own alpha. Our model predicts these residuals, not raw price moves.",
         },
         {
           type: 'prose',
@@ -300,7 +300,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'We measure prediction quality with IC (Information Coefficient) — how well the model\'s rankings correlate with actual outcomes (0 = random, 0.05 = useful in tradfi, 0.10+ = strong for daily crypto) — and Sharpe Ratio (risk-adjusted return; above 2 is very good, above 5 is exceptional).',
+          body: 'We measure prediction quality with IC (Information Coefficient), how well the model\'s rankings correlate with actual outcomes (0 = random, 0.05 = useful in tradfi, 0.10+ = strong for daily crypto), and Sharpe Ratio (risk-adjusted return; above 2 is very good, above 5 is exceptional).',
         },
         {
           type: 'table',
@@ -319,7 +319,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
               { value: '1', mono: true },
               { value: '-0.007', mono: true, tone: 'red' },
               { value: '-2.16', mono: true, tone: 'red' },
-              { value: 'Worse than random — the "blind" bug' },
+              { value: 'Worse than random: the "blind" bug' },
             ],
             [
               { value: 'After dual-DB fix' },
@@ -334,7 +334,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
               { value: 'Apr 9', mono: true },
               { value: '53', mono: true },
               { value: '+0.086', mono: true, tone: 'green' },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: 'Slight gain, many features cold-starting' },
             ],
             [
@@ -396,7 +396,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'The entire system runs on autopilot via GitHub Actions — cloud servers that execute code on a schedule. Ten workflows, zero manual intervention.',
+          body: 'The entire system runs on autopilot via GitHub Actions, cloud servers that execute code on a schedule. Ten workflows, zero manual intervention.',
         },
         {
           type: 'table',
@@ -409,7 +409,7 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
             [
               { value: 'Every hour', mono: true, bold: true },
               { value: 'News Fetch' },
-              { value: 'Downloads 30–60 new articles from CryptoCompare, stores in database' },
+              { value: 'Downloads 30-60 new articles from CryptoCompare, stores in database' },
             ],
             [
               { value: '00:00 UTC', mono: true, bold: true },
@@ -464,22 +464,22 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          heading: 'Lesson 1 — Data Plumbing > Model Complexity',
-          body: 'The single biggest improvement came from fixing a database routing bug — not from using fancier AI. A simple model with good data beats a complex model with broken data every time. IC jumped from -0.007 to +0.081 overnight.',
+          heading: 'Lesson 1: Data Plumbing > Model Complexity',
+          body: 'The single biggest improvement came from fixing a database routing bug, not from using fancier AI. A simple model with good data beats a complex model with broken data every time. IC jumped from -0.007 to +0.081 overnight.',
         },
         {
           type: 'prose',
-          heading: 'Lesson 2 — Context Is Everything',
+          heading: 'Lesson 2: Context Is Everything',
           body: 'A coin going up 5% tells you nothing until you know what the rest of the market did. Cross-coin features (ranks, breadth, dispersion) turned an unstable model into a generalizing one. Collapsed the gap between validation and test performance.',
         },
         {
           type: 'prose',
-          heading: 'Lesson 3 — Strip the Market, Find the Alpha',
-          body: 'Most crypto movement is just "following Bitcoin." By removing that with BTC residual decomposition, we let the model focus on each coin\'s unique story — which is where the actual prediction signal lives.',
+          heading: 'Lesson 3: Strip the Market, Find the Alpha',
+          body: 'Most crypto movement is just "following Bitcoin." By removing that with BTC residual decomposition, we let the model focus on each coin\'s unique story, which is where the actual prediction signal lives.',
         },
         {
           type: 'prose',
-          heading: 'Lesson 4 — Automate Everything',
+          heading: 'Lesson 4: Automate Everything',
           body: 'Ten GitHub Actions workflows run the entire pipeline without human intervention. News fetching, sentiment scoring, feature generation, model retraining, and daily predictions all happen automatically, every day, on schedule.',
         },
       ],
@@ -512,17 +512,17 @@ export const cryptoprismNewsFetcher: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Data Layer — 3 PostgreSQL Databases',
+          heading: 'Data Layer: 3 PostgreSQL Databases',
           body: 'dbcp (production), cp_backtest (historical), cp_backtest_h (hourly). Dual-DB architecture separates inference from training.',
         },
         {
           type: 'prose',
-          heading: 'ML Layer — LightGBM + Ensemble',
+          heading: 'ML Layer: LightGBM + Ensemble',
           body: 'Gradient boosting for daily signals. 6-model ensemble (LightGBM, XGBoost, Ridge, LSTM, TCN, market regime) for hourly predictions.',
         },
         {
           type: 'prose',
-          heading: 'NLP Layer — FinBERT Sentiment',
+          heading: 'NLP Layer: FinBERT Sentiment',
           body: 'Financial domain-specific BERT model. Scores each article as positive/negative/neutral. Aggregated by coin into daily news signals.',
         },
       ],

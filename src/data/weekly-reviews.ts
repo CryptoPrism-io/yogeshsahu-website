@@ -2,25 +2,25 @@ import type { Post } from "./posts";
 
 // AUTO-GENERATED weekly reviews.
 // The `weekly-review` GitHub Actions workflow appends a new entry here every
-// Friday. Do NOT edit by hand — the bot owns this file.
+// Friday. Do NOT edit by hand, the bot owns this file.
 export const WEEKLY_REVIEWS: Omit<Post, "kind">[] = [
   {
     slug: "week-01-auto-pilot",
-    title: "Week 01 — the portfolio starts writing itself",
+    title: "Week 01: the portfolio starts writing itself",
     date: "2026-08-07",
     tags: ["Review", "Build"],
     excerpt:
-      "The first auto-generated weekly review — what shipped across the fleet, what broke, and what's next.",
+      "The first auto-generated weekly review, what shipped across the fleet, what broke, and what's next.",
     readTime: 2,
     body: `This is the first entry in the Weekly Review series. Every Friday, an automated pipeline pulls the last seven days of activity from the CryptoPrism repos, composes a summary, and publishes it here.
 
-If this post reads like a changelog, that's the point. A portfolio should show the work, and the work should speak for itself — week after week, without a human having to remember to write it down.
+If this post reads like a changelog, that's the point. A portfolio should show the work, and the work should speak for itself, week after week, without a human having to remember to write it down.
 
 Check back next Friday.`,
   },
   {
     slug: "week-31-review",
-    title: "Week 31 — Plausible analytics rollout and UI polish",
+    title: "Week 31: Plausible analytics rollout and UI polish",
     date: "2026-08-07",
     tags: ["Review"],
     excerpt: "Integrated Plausible self‑hosted analytics across multiple sites and shipped UI tweaks and bug fixes.",
@@ -49,7 +49,7 @@ Next week we’ll focus on finalizing the Plausible analytics rollout and polish
   },
   {
     slug: "week-32-review",
-    title: "Week 32 — Data Validation & Infrastructure",
+    title: "Week 32: Data Validation & Infrastructure",
     date: "2026-08-14",
     tags: ["Review"],
     excerpt: "This week's review covers data validation, infrastructure, and website updates for CryptoPrism and personal projects.",
@@ -87,19 +87,19 @@ Reflection: A hopeful outlook on growth and learning this week.`,
   },
   {
     slug: "week-32-review",
-    title: "Week 32 — Database updates and site tweaks",
+    title: "Week 32: Database updates and site tweaks",
     date: "2026-08-17",
     tags: ["Review"],
     excerpt: "Automated banners, PR merges for CP-020 and CP-018, and a website fix",
     readTime: 3,
-    body: `The week was mostly about database work and minor site fixes. In CryptoPrism-DB-Monitor, I automated banner date updates for the next week—seven commits, all boilerplate. CryptoPrism-DB-D saw more activity: merged PRs for final promotion recommendations, MVRV validation, and a PIT-safe DMV rebuild. The website repo merged a master branch and fixed a push error. Open work includes one pending pull in CP-DB-D. Next week, I’ll resolve that pull and expand on the DMV validations.
+    body: `The week was mostly about database work and minor site fixes. In CryptoPrism-DB-Monitor, I automated banner date updates for the next week, seven commits, all boilerplate. CryptoPrism-DB-D saw more activity: merged PRs for final promotion recommendations, MVRV validation, and a PIT-safe DMV rebuild. The website repo merged a master branch and fixed a push error. Open work includes one pending pull in CP-DB-D. Next week, I’ll resolve that pull and expand on the DMV validations.
 
 
 Reflection: Gratitude for the progress, even in the small wins, kept the mood hopeful.`,
   },
   {
     slug: "week-33-review",
-    title: "Week 33 — Site Updates and Docs",
+    title: "Week 33: Site Updates and Docs",
     date: "2026-08-21",
     tags: ["Review"],
     excerpt: "This week's review includes website redesigns, automated updates, and documentation merges.",
@@ -133,7 +133,7 @@ Next week, I'll be focusing on the open PR for pratyaksha.`,
   },
   {
     slug: "week-34-review",
-    title: "Week 34 — Website Tweaks and Maintenance",
+    title: "Week 34: Website Tweaks and Maintenance",
     date: "2026-08-28",
     tags: ["Review"],
     excerpt: "This week involved website updates and routine maintenance across our projects.",
@@ -161,7 +161,7 @@ Next week, we'll be looking at further website optimizations.`,
   },
   {
     slug: "week-35-review",
-    title: "Week 35 — Maintenance and Upkeep",
+    title: "Week 35: Maintenance and Upkeep",
     date: "2026-09-04",
     tags: ["Review"],
     excerpt: "A look at the past week's GitHub activity, focused on maintenance and automated tasks.",
@@ -186,7 +186,7 @@ Next week, I'll be looking at some performance tuning for the database monitor.`
   },
   {
     slug: "week-36-review",
-    title: "Week 36 — Maintenance and Infrastructure Deployment",
+    title: "Week 36: Maintenance and Infrastructure Deployment",
     date: "2026-09-11",
     tags: ["Review"],
     excerpt: "This week saw automated maintenance for our monitoring and news fetching systems, alongside a significant infrastructure deployment for our outreach CRM.",
@@ -211,7 +211,7 @@ Next week, we'll be focusing on enhancing data processing pipelines.`,
   },
   {
     slug: "week-37-review",
-    title: "Week 37 — Keeping the data pipeline current",
+    title: "Week 37: Keeping the data pipeline current",
     date: "2026-09-18",
     tags: ["Review"],
     excerpt: "This week was mostly routine maintenance: daily banner updates and scheduled news ingestion across the CryptoPrism repositories.",
@@ -236,7 +236,7 @@ Next week, I’ll continue monitoring the automated pipeline and address anythin
   },
   {
     slug: "week-38-review",
-    title: "Week 38 — Pipeline Maintenance",
+    title: "Week 38: Pipeline Maintenance",
     date: "2026-09-25",
     tags: ["Review"],
     excerpt: "This week's CryptoPrism review covers automated pipeline maintenance and data fetching.",
@@ -258,12 +258,12 @@ Next week, we'll be looking at performance optimizations.`,
   },
   {
     slug: "week-39-review",
-    title: "Week 39 — Automation and maintenance keep the pipeline humming",
+    title: "Week 39: Automation and maintenance keep the pipeline humming",
     date: "2026-10-02",
     tags: ["Review"],
     excerpt: "Routine automation updates and keep‑alive commits kept the CryptoPrism services running smoothly this week.",
     readTime: 1,
-    body: `This week I focused on tightening up automation — updating banner dates, scheduling hourly news fetches, and keeping services alive with simple keep‑alive commits.
+    body: `This week I focused on tightening up automation, updating banner dates, scheduling hourly news fetches, and keeping services alive with simple keep‑alive commits.
 
 Shipped: CryptoPrism-DB-Monitor updated the banner date each day from Sep 26 to Oct 2, 2026; CryptoPrism-News-Fetcher executed hourly news fetches between Sep 25 and Oct 1, 2026; the other repos received keep‑alive commits.
 
@@ -273,22 +273,22 @@ Next week I’ll keep the automation pipeline stable and begin integrating addit
   },
   {
     slug: "week-41-review",
-    title: "Week 41 — Moving two apps off Firebase and onto AWS",
+    title: "Week 41: Moving two apps off Firebase and onto AWS",
     date: "2026-10-16",
     tags: ["Review"],
     excerpt: "A quiet commit week on the surface, but two merged PRs moved pratyaksha and Polymind fully onto AWS.",
     readTime: 2,
-    body: `Week 41 was mostly an infrastructure week. The commit counts look quiet — a lot of them are bot-generated — but the real work happened in two merged PRs that moved two products off Firebase and onto AWS. Everything else ran itself, which is honestly the point of the automation.
+    body: `Week 41 was mostly an infrastructure week. The commit counts look quiet, a lot of them are bot-generated, but the real work happened in two merged PRs that moved two products off Firebase and onto AWS. Everything else ran itself, which is honestly the point of the automation.
 
 Shipped
 
-pratyaksha — Merged PR #25: frontend hosting moved from Firebase to S3 + CloudFront. Same content, faster edge delivery, and one less vendor to manage.
+pratyaksha, Merged PR #25: frontend hosting moved from Firebase to S3 + CloudFront. Same content, faster edge delivery, and one less vendor to manage.
 
-gyanmarg — Merged PR #28: Polymind user data moved to DynamoDB and hosting to CloudFront. This closes out the storage side of the AWS migration for that app.
+gyanmarg, Merged PR #28: Polymind user data moved to DynamoDB and hosting to CloudFront. This closes out the storage side of the AWS migration for that app.
 
-CryptoPrism-DB-Monitor — 7 automated commits keeping the banner dates current. Boring by design.
+CryptoPrism-DB-Monitor, 7 automated commits keeping the banner dates current. Boring by design.
 
-CryptoPrism-News-Fetcher — 5 automated hourly fetches through the week. The pipeline did its job without me touching it.
+CryptoPrism-News-Fetcher, 5 automated hourly fetches through the week. The pipeline did its job without me touching it.
 
 In progress
 
@@ -298,7 +298,7 @@ Next week: finish the migration cleanup, kill the Firebase billing, and write up
   },
   {
     slug: "week-42-review",
-    title: "Week 42 — Reliability and QA fixes",
+    title: "Week 42: Reliability and QA fixes",
     date: "2026-10-23",
     tags: ["Review"],
     excerpt: "This week I focused on making backfills, QA checks, and scheduled workflows more dependable across CryptoPrism.",
@@ -323,7 +323,7 @@ Next week, I’ll focus on closing the remaining open PRs and checking that the 
   },
   {
     slug: "week-43-review",
-    title: "Week 43 — Keeping the data fresh",
+    title: "Week 43: Keeping the data fresh",
     date: "2026-10-30",
     tags: ["Review"],
     excerpt: "This week’s CryptoPrism activity was mostly automated upkeep: daily monitor banner updates and recurring news fetches.",
@@ -344,7 +344,7 @@ Next week, I’ll keep the data pipelines running and look for opportunities to 
   },
   {
     slug: "week-44-review",
-    title: "Week 44 — Faster pages, leaner backfills",
+    title: "Week 44: Faster pages, leaner backfills",
     date: "2026-11-06",
     tags: ["Review"],
     excerpt: "This week I reduced product-page image weight and tightened memory use in database backfills, alongside routine data-pipeline maintenance.",
@@ -353,11 +353,11 @@ Next week, I’ll keep the data pipelines running and look for opportunities to 
 
 Shipped
 
-puneglobalgroup-website — Merged responsive WebP images, lazy-loaded carousel slides, and a click-to-enlarge viewer. Product-page image weight went from 112MB to 0.9MB.
+puneglobalgroup-website, Merged responsive WebP images, lazy-loaded carousel slides, and a click-to-enlarge viewer. Product-page image weight went from 112MB to 0.9MB.
 
-CryptoPrism-DB-D — Merged bounded-memory execution for ratios, metrics, and core backfills.
+CryptoPrism-DB-D, Merged bounded-memory execution for ratios, metrics, and core backfills.
 
-CryptoPrism-DB-Monitor and CryptoPrism-News-Fetcher — Automated banner-date updates and news-fetch runs continued through the week.
+CryptoPrism-DB-Monitor and CryptoPrism-News-Fetcher, Automated banner-date updates and news-fetch runs continued through the week.
 
 In progress
 
@@ -367,7 +367,7 @@ Next week, I’ll keep working through the open website changes and watch how th
   },
   {
     slug: "week-45-review",
-    title: "Week 45 — Website polish and steady automation",
+    title: "Week 45: Website polish and steady automation",
     date: "2026-11-13",
     tags: ["Review"],
     excerpt: "This week I merged three website improvements and kept the news-fetch and database-monitor automations running.",
@@ -390,7 +390,7 @@ Next week, I’ll review those open changes and keep tightening the site and aut
   },
   {
     slug: "week-46-review",
-    title: "Week 46 — Pipeline upkeep and an indicator fix",
+    title: "Week 46: Pipeline upkeep and an indicator fix",
     date: "2026-11-20",
     tags: ["Review"],
     excerpt: "This week was mostly routine pipeline upkeep, plus a fix to keep indicator values within range.",

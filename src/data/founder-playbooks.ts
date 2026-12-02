@@ -24,26 +24,26 @@ export const founderPlaybooks: FounderPlaybook[] = [
     publishedDate: "2026-08-01",
     summary:
       "Twelve slides, one per idea, in the order investors actually read. Tested across 80+ pitch meetings from pre-seed to Series A.",
-    body: `The pitch deck I send to investors has twelve slides. Each slide does one job. The order is not arbitrary — it mirrors how an investor processes a deck in the first 90 seconds, then again in the second pass, then again in the meeting.
+    body: `The pitch deck I send to investors has twelve slides. Each slide does one job. The order is not arbitrary, it mirrors how an investor processes a deck in the first 90 seconds, then again in the second pass, then again in the meeting.
 
-1. Title — company name, one-line positioning, your name, your ask.
-2. Problem — the specific pain your customer has, in their words.
-3. Solution — what you built, in one sentence, with a screenshot.
-4. Why now — what changed in the market that makes this possible today.
-5. Market size — TAM, SAM, SOM with the math, not just the number.
-6. Business model — how you make money, unit economics, gross margin.
-7. Traction — the most impressive metric you have, with a chart.
-8. Customers — three named logos with quotes, or one deep case study.
-9. Competition — a 2x2 matrix, not a list. Show why your position is defensible.
-10. Team — three people max, with one-line credentials that matter for this problem.
-11. Roadmap — three quarters of what's next, with one sentence per quarter.
-12. Ask — round size, use of funds, lead investor you're talking to.
+1. Title, company name, one-line positioning, your name, your ask.
+2. Problem, the specific pain your customer has, in their words.
+3. Solution, what you built, in one sentence, with a screenshot.
+4. Why now, what changed in the market that makes this possible today.
+5. Market size, TAM, SAM, SOM with the math, not just the number.
+6. Business model, how you make money, unit economics, gross margin.
+7. Traction, the most impressive metric you have, with a chart.
+8. Customers, three named logos with quotes, or one deep case study.
+9. Competition, a 2x2 matrix, not a list. Show why your position is defensible.
+10. Team, three people max, with one-line credentials that matter for this problem.
+11. Roadmap, three quarters of what's next, with one sentence per quarter.
+12. Ask, round size, use of funds, lead investor you're talking to.
 
 The mistake I see most often: founders try to make every slide answer every question. They end up with thirty slides, none of them sharp. Investors don't read thirty slides. They read twelve. Make those twelve count.
 
 The second mistake: the "Team" slide is usually a CV dump. Don't list every job. List the one credential that makes you the right person to solve this problem. If you don't have one, say what you're looking for in a co-founder. That honesty reads better than filler.
 
-A twelve-slide deck should fit on twelve minutes of presentation, which means 60-90 seconds per slide. If a slide takes three minutes to explain, the slide is wrong — the visual is doing less than the verbal. Either simplify the visual or move the content to a backup slide.
+A twelve-slide deck should fit on twelve minutes of presentation, which means 60-90 seconds per slide. If a slide takes three minutes to explain, the slide is wrong, the visual is doing less than the verbal. Either simplify the visual or move the content to a backup slide.
 
 I've sent 80+ pitch decks using this structure. The response rate (replies + meetings booked) has been consistently 25-35% at the pre-seed stage, 15-20% at seed. Investors who reply say the same thing: "Clear, easy to scan, I knew what you wanted in two slides." That's the test.`,
   },
@@ -63,11 +63,11 @@ Section two: Blockers (10 minutes). Everyone shares one thing blocking their wor
 
 Section three: Priorities (10 minutes). Three to five things we're committing to ship next week. Each is named, owned, and dated. If something from this week's priorities didn't ship, it goes back on next week's list with an explanation. The point is accountability, not blame.
 
-Section four (5 minutes, if there's time): Async items. Things that don't need a meeting but need a quick sync. "Does everyone have feedback on the new pricing page? Speak now or forever hold your peace." This is where most meeting time gets wasted — people bring up small things that could've been in a Slack thread. The rule: if it can be a message, it should be a message.
+Section four (5 minutes, if there's time): Async items. Things that don't need a meeting but need a quick sync. "Does everyone have feedback on the new pricing page? Speak now or forever hold your peace." This is where most meeting time gets wasted, people bring up small things that could've been in a Slack thread. The rule: if it can be a message, it should be a message.
 
 The format that doesn't work: open agenda, "what's on your mind this week?" That sounds democratic and it is, which is the problem. Democracy is slow. A weekly review is a forcing function, not a town hall. The point is to ship, not to feel heard.
 
-The format that doesn't work, take two: status reports read aloud. If you have a status report, send it as a message. The meeting is for what doesn't fit in a message — alignment, decision-making, calling out risks.
+The format that doesn't work, take two: status reports read aloud. If you have a status report, send it as a message. The meeting is for what doesn't fit in a message, alignment, decision-making, calling out risks.
 
 I've run this format weekly for four years across teams of 4 to 14. The reviews take 25-35 minutes depending on the week. People leave knowing what they own, what's blocking them, and what the team is shipping. That's the test.`,
   },
@@ -83,9 +83,9 @@ I've run this format weekly for four years across teams of 4 to 14. The reviews 
 
 The signals that matter:
 
-1. Have they shipped something users actually use? Not "built" — shipped. Not "we deployed it" — users actually use it. The difference matters. A senior engineer at a big company may have "shipped" features that 12 people use. A junior engineer at a startup may have shipped a feature 12,000 people use. The latter has more signal.
+1. Have they shipped something users actually use? Not "built", shipped. Not "we deployed it", users actually use it. The difference matters. A senior engineer at a big company may have "shipped" features that 12 people use. A junior engineer at a startup may have shipped a feature 12,000 people use. The latter has more signal.
 
-2. Can they explain a complex system in five minutes? Not "give a tour of their codebase" — explain a complex system. The codebase is a proxy. The real test is whether they can think about systems at the right altitude. Five minutes is the time you have in a meeting. If they need twenty, they can't communicate with non-engineers.
+2. Can they explain a complex system in five minutes? Not "give a tour of their codebase", explain a complex system. The codebase is a proxy. The real test is whether they can think about systems at the right altitude. Five minutes is the time you have in a meeting. If they need twenty, they can't communicate with non-engineers.
 
 3. Do they ask about the problem, or about the stack? "What are you building?" is a stack question. "What problem are you solving for whom?" is a problem question. The second is the right one. Engineers who lead with the stack are optimizing for the wrong axis.
 
@@ -116,11 +116,11 @@ The minimum bar I won't compromise on: they have to have shipped something users
     publishedDate: "2026-08-01",
     summary:
       "Three years in, I couldn't tell anyone the full truth about how the company was going. Here's what I tried, what worked, and what didn't.",
-    body: `The most isolating part of running a company is that you can't tell anyone the full truth about how things are going. Not your team, not your investors, not your family, not your friends. Every audience gets a different version of reality — the version that lets them keep doing their job without panicking.
+    body: `The most isolating part of running a company is that you can't tell anyone the full truth about how things are going. Not your team, not your investors, not your family, not your friends. Every audience gets a different version of reality, the version that lets them keep doing their job without panicking.
 
-Three years into Trinetry, I was sitting with a number that was genuinely bad — not "we have to raise soon" bad, but "we might not make payroll in four months" bad — and I had a coffee with a friend who asked "how's the company going?" I said "good, busy, shipping." I lied. He didn't know. I didn't let him know.
+Three years into Trinetry, I was sitting with a number that was genuinely bad, not "we have to raise soon" bad, but "we might not make payroll in four months" bad, and I had a coffee with a friend who asked "how's the company going?" I said "good, busy, shipping." I lied. He didn't know. I didn't let him know.
 
-That gap between what you can say and what's actually true gets bigger over time. The team needs you to be confident. Investors need you to be on track. Family needs you to be okay. Friends need you to be the same person they remember. You are none of those things. You are the only person who knows the full truth. That is what founder loneliness actually is — not being alone, but being alone with information.
+That gap between what you can say and what's actually true gets bigger over time. The team needs you to be confident. Investors need you to be on track. Family needs you to be okay. Friends need you to be the same person they remember. You are none of those things. You are the only person who knows the full truth. That is what founder loneliness actually is, not being alone, but being alone with information.
 
 Five things that helped, in order of how much they helped:
 
@@ -128,9 +128,9 @@ Five things that helped, in order of how much they helped:
 
 2. Therapy with someone who'd worked with founders. Not generic therapy. The kind that knows the specific grief of having to choose between paying yourself and paying your team. I went weekly for two years. It cost me 4% of my annual income. Worth every rupee.
 
-3. A weekly walk with one person who could hold the full truth. For me, that was my co-founder's wife. She wasn't on the cap table, wasn't on payroll, but she'd been through the previous company and understood the stakes. I called her the "trusted witness" — her job was to listen and not solve.
+3. A weekly walk with one person who could hold the full truth. For me, that was my co-founder's wife. She wasn't on the cap table, wasn't on payroll, but she'd been through the previous company and understood the stakes. I called her the "trusted witness", her job was to listen and not solve.
 
-4. A physical practice that didn't optimise for anything. Running, swimming, climbing — something where the goal was the activity, not the outcome. I tried three "fitness routines optimised for executive performance" and they all felt like work. I do better with a sport where the score doesn't care what your company did this week.
+4. A physical practice that didn't optimise for anything. Running, swimming, climbing, something where the goal was the activity, not the outcome. I tried three "fitness routines optimised for executive performance" and they all felt like work. I do better with a sport where the score doesn't care what your company did this week.
 
 5. Writing about the hard parts. I kept a private journal for two years before I started /journal. The act of putting the worst thing on paper, even if no one reads it, moves it from rumination to articulation. Articulated fears are smaller than unarticulated ones.
 
@@ -150,31 +150,31 @@ If you're a founder reading this and you don't have your own version of the five
 
 The checks:
 
-1. LinkedIn profile — full picture, no gaps, endorsements from people the investor knows. Investors check this before the call. If your profile looks weak, the call is uphill.
+1. LinkedIn profile, full picture, no gaps, endorsements from people the investor knows. Investors check this before the call. If your profile looks weak, the call is uphill.
 
-2. Mutual connections — anyone in common from previous companies, schools, or investors. Mentioning them in the first five minutes changes the temperature of the room.
+2. Mutual connections, anyone in common from previous companies, schools, or investors. Mentioning them in the first five minutes changes the temperature of the room.
 
-3. Recent investments — what have they funded in the last 6 months? Are they writing checks at my stage? Are they leading or following? If they're not writing checks at my stage, this is research, not a real opportunity.
+3. Recent investments, what have they funded in the last 6 months? Are they writing checks at my stage? Are they leading or following? If they're not writing checks at my stage, this is research, not a real opportunity.
 
-4. Portfolio overlap — do they already fund a competitor? If yes, walk away or be very specific about how you differentiate. Don't pretend the overlap doesn't exist.
+4. Portfolio overlap, do they already fund a competitor? If yes, walk away or be very specific about how you differentiate. Don't pretend the overlap doesn't exist.
 
-5. Partner personality — public talks, podcasts, Twitter. What do they actually care about? Which pattern in their questions reveals a thesis?
+5. Partner personality, public talks, podcasts, Twitter. What do they actually care about? Which pattern in their questions reveals a thesis?
 
-6. Deck alignment — does my deck answer the questions they publicly say they care about? If the deck is generic, I customise for that meeting.
+6. Deck alignment, does my deck answer the questions they publicly say they care about? If the deck is generic, I customise for that meeting.
 
-7. Ask amount — am I asking for a number they can actually write? A pre-seed fund can't lead a $5M seed. Don't waste their time.
+7. Ask amount, am I asking for a number they can actually write? A pre-seed fund can't lead a $5M seed. Don't waste their time.
 
-8. Timing — are they actively investing right now? Some funds pause for 6 months between funds. Asking during the pause is research, not a real opportunity.
+8. Timing, are they actively investing right now? Some funds pause for 6 months between funds. Asking during the pause is research, not a real opportunity.
 
-9. Soft intro path — is there a warm path or do I have to go cold? Cold outreach has 5% response. Warm intro has 50%. The difference is one well-placed message.
+9. Soft intro path, is there a warm path or do I have to go cold? Cold outreach has 5% response. Warm intro has 50%. The difference is one well-placed message.
 
-10. Materials — is my deck current, my data room up to date, my one-pager readable? Investors will ask for materials after the call. If they're not ready, you lose momentum.
+10. Materials, is my deck current, my data room up to date, my one-pager readable? Investors will ask for materials after the call. If they're not ready, you lose momentum.
 
-11. One specific question — what is the one question I most want answered in this meeting? "Will you lead?" "Will you intro me to X?" "What would change your mind?" Pick one. Have it written down.
+11. One specific question, what is the one question I most want answered in this meeting? "Will you lead?" "Will you intro me to X?" "What would change your mind?" Pick one. Have it written down.
 
-12. Follow-up plan — what is the next step if the meeting goes well? Send the deck within 24 hours. Schedule the partner check. Whatever the natural next step is, have it ready to go before the meeting.
+12. Follow-up plan, what is the next step if the meeting goes well? Send the deck within 24 hours. Schedule the partner check. Whatever the natural next step is, have it ready to go before the meeting.
 
-The pattern across all twelve: they reduce the chance of being surprised. A fundraising meeting is two people testing fit. Surprises in either direction waste time — a polite "let me think about it" is usually a no, but you only know if you've done the research to know whether to push.
+The pattern across all twelve: they reduce the chance of being surprised. A fundraising meeting is two people testing fit. Surprises in either direction waste time, a polite "let me think about it" is usually a no, but you only know if you've done the research to know whether to push.
 
 Ninety minutes of prep, doubled close rate. The math is obvious. The discipline is rare.`,
   },
@@ -196,7 +196,7 @@ The signals that it's time to fire a customer:
 
 3. The customer is causing team morale damage. This is the hardest signal to measure, but it's the most important. Your team knows. They'll tell you if you ask.
 
-4. The customer is asking for terms that bend your standard contract — payment terms, custom SLAs, exception pricing. Once is a negotiation. Repeated is a pattern.
+4. The customer is asking for terms that bend your standard contract, payment terms, custom SLAs, exception pricing. Once is a negotiation. Repeated is a pattern.
 
 The conversation that closes the relationship:
 
@@ -211,7 +211,7 @@ The conversation that closes the relationship:
 What to do with the lessons:
 
 - Update your ICP. If a customer is wrong for you, your sales motion probably let them in. Fix the qualification.
-- Update your onboarding. Often, customers go wrong because they didn't get the right setup. The fix isn't to fire them — it's to onboard the next one better.
+- Update your onboarding. Often, customers go wrong because they didn't get the right setup. The fix isn't to fire them, it's to onboard the next one better.
 - Update your team. The engineers and support folks who lived through the bad customer have stories. Capture them. Use them in training.
 
 The cost of not firing a customer: the visible cost is revenue, but the hidden cost is the team's energy. Every hour spent on a bad customer is an hour not spent on the customers who'd actually compound. Fire fast, fire kindly, learn.`,
@@ -256,7 +256,7 @@ The output of a good interview is a transcript with specific stories, specific n
     publishedDate: "2026-08-01",
     summary:
       "Twelve things to do in the first 30 days of a new company. The order matters. Skip the wrong one and you spend the next 6 months recovering.",
-    body: `The first 30 days of a new company set the trajectory for the next three years. I run the same checklist every time I start something new. The order matters — skip the wrong step and you spend the next six months recovering.
+    body: `The first 30 days of a new company set the trajectory for the next three years. I run the same checklist every time I start something new. The order matters, skip the wrong step and you spend the next six months recovering.
 
 Days 1-3: foundation
 1. Set up the entity correctly. Don't use a friend's LLP. Get a real structure. Lawyer + CA. Cost: 50-150K INR. Worth it.
@@ -266,7 +266,7 @@ Days 1-3: foundation
 Days 4-7: identity
 4. Register the domain. Buy the .com, .co, .in, and .ai if relevant. Skipping this is how you spend 18 months building a brand and then can't get the URL.
 5. Set up email on the domain. Google Workspace. 1 user for the first month is fine.
-6. Get a logo and a one-line description. Not because you need it now — because you'll need it in week 8, and you'll be too busy then.
+6. Get a logo and a one-line description. Not because you need it now, because you'll need it in week 8, and you'll be too busy then.
 
 Days 8-14: legal and financial
 7. Set up GST if you're in India. Even if you don't think you need to register yet, register. The threshold is lower than you think, and the late fees are higher than you think.
@@ -274,8 +274,8 @@ Days 8-14: legal and financial
 9. Set up a cap table. Even if it's just you. Spreadsheet is fine. The point is to have a record. The day you bring in a co-founder or an investor, you'll thank yourself.
 
 Days 15-21: people
-10. Tell 10 people you trust what you're building. Not to pitch them — to make it real. Saying it out loud changes the commitment.
-11. Identify the three people you most want to work with. Reach out. Don't hire them yet — just start the conversation.
+10. Tell 10 people you trust what you're building. Not to pitch them, to make it real. Saying it out loud changes the commitment.
+11. Identify the three people you most want to work with. Reach out. Don't hire them yet, just start the conversation.
 12. Pick your cofounder (if you don't have one). Or decide definitively that you're going solo. Both are fine. The indecision is not fine.
 
 Days 22-30: product
@@ -309,7 +309,7 @@ Deliverable at week 8: the first contribution. Could be a small feature, a resea
 
 Three conversations in phase two: week 5 (assign the first contribution), week 6 (mid-point check-in), week 8 (deliverable review). Same 30-minute format.
 
-Phase three: weeks 9-12, ownership. The new hire is now running something on their own. They have a domain, a budget (even if small), and accountability for an outcome. Not a task — an outcome.
+Phase three: weeks 9-12, ownership. The new hire is now running something on their own. They have a domain, a budget (even if small), and accountability for an outcome. Not a task, an outcome.
 
 Deliverable at week 12: a quarterly plan for their domain. What they'll own, what they'll deliver, what they won't. The point is to move them from "doing tasks" to "running a function." That's the difference between an employee and a leader.
 
@@ -319,11 +319,11 @@ Three things this framework assumes:
 
 1. You have a written job description. If you don't, write one before the ramp starts. The new hire needs to know what they're ramping into.
 
-2. You have a peer who can answer the day-to-day questions. The founder can't be the only person training. Pick a peer for the new hire — someone at the same level who's been at the company longer.
+2. You have a peer who can answer the day-to-day questions. The founder can't be the only person training. Pick a peer for the new hire, someone at the same level who's been at the company longer.
 
-3. You're willing to fail a new hire in 30 days. If the new hire is clearly not working out by week 4, you need to be willing to have the conversation. The framework gives you the data — the week-4 memo tells you if they absorbed the basics. If they didn't, no amount of phase 2 or 3 fixes the foundation.
+3. You're willing to fail a new hire in 30 days. If the new hire is clearly not working out by week 4, you need to be willing to have the conversation. The framework gives you the data, the week-4 memo tells you if they absorbed the basics. If they didn't, no amount of phase 2 or 3 fixes the foundation.
 
-I've used this framework for six hires. Five ramped in 90 days. One didn't — and I caught it at week 4, not month 6.`,
+I've used this framework for six hires. Five ramped in 90 days. One didn't, and I caught it at week 4, not month 6.`,
   },
   {
     slug: "hiring-your-first-salesperson",
@@ -349,7 +349,7 @@ Four signals that it's too early:
 
 1. The founder is still figuring out who the customer is. If the ICP keeps changing, a salesperson will optimise for the wrong thing.
 
-2. The product is fundamentally not selling. If 50% of qualified leads don't buy, the problem isn't the salesperson — it's the product.
+2. The product is fundamentally not selling. If 50% of qualified leads don't buy, the problem isn't the salesperson, it's the product.
 
 3. There's no repeatable motion. If every sale is bespoke, a salesperson will struggle to build pipeline.
 
@@ -357,13 +357,13 @@ Four signals that it's too early:
 
 Two profile types to look for:
 
-Profile A: the "former founder" salesperson. Someone who has sold before, ideally in the same industry, ideally at a company that failed or got acquired. They understand the founder's world. They don't need a script — they need a story. They cost more, but they ramp faster.
+Profile A: the "former founder" salesperson. Someone who has sold before, ideally in the same industry, ideally at a company that failed or got acquired. They understand the founder's world. They don't need a script, they need a story. They cost more, but they ramp faster.
 
 Profile B: the "inbound specialist" salesperson. Someone who is great at closing inbound leads but not at generating outbound. This works if your company has strong inbound. If you don't, this person will fail. Be honest about your funnel before hiring this profile.
 
 Most founders should look for profile A. The exception is if you have a strong inbound engine and a clear "we close what comes to us" motion. Then profile B is fine.
 
-The compensation structure: at the first sales hire, base + small commission. Most founders try to put the salesperson on 100% commission. That doesn't work — the salesperson can't afford to wait for the founder to fix the product. Some base salary is necessary. The exact split depends on your market, but 60/40 base/commission is a reasonable starting point.
+The compensation structure: at the first sales hire, base + small commission. Most founders try to put the salesperson on 100% commission. That doesn't work, the salesperson can't afford to wait for the founder to fix the product. Some base salary is necessary. The exact split depends on your market, but 60/40 base/commission is a reasonable starting point.
 
 The interview: ask the candidate to sell you your own product. Give them 10 minutes to prepare and 5 minutes to pitch. If they can't sell you your own product, they can't sell it to your customers. The signal is the same.`,
   },
@@ -399,9 +399,9 @@ The timing: send the first Monday of the month, before noon IST. Investors read 
 
 The format: text, not slides. Investors don't want a deck. They want to read an email on their phone. Plain text works. A simple HTML with the metrics table also works. Anything fancier is friction.
 
-The one rule: never miss a month. If you miss one, investors notice. If you miss two, they've written you off. The update is a forcing function — it makes you summarise the month even when you don't want to.
+The one rule: never miss a month. If you miss one, investors notice. If you miss two, they've written you off. The update is a forcing function, it makes you summarise the month even when you don't want to.
 
-I've sent 36 consecutive monthly updates. The pattern I see in investor behaviour: the ones who reply are the ones who are most likely to invest in the next round. The ones who go silent are usually going to pass. The update is also a way to test your investor list — if nobody replies, your investor list is weak.`,
+I've sent 36 consecutive monthly updates. The pattern I see in investor behaviour: the ones who reply are the ones who are most likely to invest in the next round. The ones who go silent are usually going to pass. The update is also a way to test your investor list, if nobody replies, your investor list is weak.`,
   },
   {
     slug: "pre-seed-to-seed-in-india-2025-2026",
@@ -473,7 +473,7 @@ The first 10 are sold with:
 
 1. Founder-led, every call. The founder is on every sales call. Not the AE. Not the BDR. The founder. The reason: the first 10 are buying the founder, not the product. They want to know the founder is going to be there if the product breaks. They want to know the founder has the conviction to keep building. They want to know the founder can pivot if needed. None of that is in the deck.
 
-2. Manual, bespoke outreach. The founder sends personalised emails. The founder does the LinkedIn messages. The founder does the cold calls. There is no scale at this stage — the goal is 10 customers, not 100. Personalised outreach converts 5-10x better than automated. Use that.
+2. Manual, bespoke outreach. The founder sends personalised emails. The founder does the LinkedIn messages. The founder does the cold calls. There is no scale at this stage, the goal is 10 customers, not 100. Personalised outreach converts 5-10x better than automated. Use that.
 
 3. Below-list pricing. Often 30-50% below list. Often with custom terms. Often with a paid pilot instead of an annual contract. The point is to reduce friction, not maximise revenue. The first 10 customers are early adopters. Early adopters pay less. They also give better feedback and stay longer.
 
@@ -497,7 +497,7 @@ If you stay in founder-led mode for 100 customers, you burn out and never scale.
 
 If you move to sales-led mode too early (after 10 customers), the sales team fails because the motions aren't repeatable yet. The product isn't positioned, the objection handling isn't refined, the onboarding isn't systematised.
 
-The right transition point is around 15-25 customers. By then, the founder has done enough sales to know the patterns. The 10-20 customers should have revealed the repeatable motion — the same pitch, the same objections, the same close. The sales team is hired to replicate that motion, not invent a new one.
+The right transition point is around 15-25 customers. By then, the founder has done enough sales to know the patterns. The 10-20 customers should have revealed the repeatable motion, the same pitch, the same objections, the same close. The sales team is hired to replicate that motion, not invent a new one.
 
 The handoff: the founder does the first 20-30 sales calls with the new sales hire listening. The sales hire takes notes. The founder does the close, then explains why they closed. The sales hire takes the next call, the founder shadows. By the 30th call, the sales hire is doing it alone.
 
@@ -519,30 +519,30 @@ The first 10 are the foundation. The next 90 are the scale. Most founders confus
     readingTime: 4,
     publishedDate: "2026-08-01",
     summary:
-      "A one-week paid trial is the highest-signal interview in hiring — for both sides. How I structure them and when to use them.",
-    body: `The 5-round interview is broken. It's slow, it doesn't measure the thing that matters, and it optimises for the wrong candidate. The paid trial week is the highest-signal interview I've used — for both sides. The candidate works with us for a week, gets paid a meaningful amount, and produces a tangible output. At the end, both sides know whether the fit is real.
+      "A one-week paid trial is the highest-signal interview in hiring, for both sides. How I structure them and when to use them.",
+    body: `The 5-round interview is broken. It's slow, it doesn't measure the thing that matters, and it optimises for the wrong candidate. The paid trial week is the highest-signal interview I've used, for both sides. The candidate works with us for a week, gets paid a meaningful amount, and produces a tangible output. At the end, both sides know whether the fit is real.
 
 When to use a paid trial week:
 
 - Senior hires (lead, principal, staff, manager). The cost of a bad senior hire is too high for a normal interview process to catch.
-- Hires where the work is collaborative. Engineering, design, product management — anything where you need to see the person work with the team.
+- Hires where the work is collaborative. Engineering, design, product management, anything where you need to see the person work with the team.
 - Hires where the work is unfamiliar to the candidate. A career switch, a domain change, a different tech stack. The trial tells you if they can ramp.
 
 When NOT to use a paid trial week:
 
-- Junior hires. The signal is too high — you waste a week of senior time, and the candidate's productivity in a new context isn't the right measure anyway.
+- Junior hires. The signal is too high, you waste a week of senior time, and the candidate's productivity in a new context isn't the right measure anyway.
 - Hires where the work is individual. Sales, marketing, support. You want to see how they do the job, not how they collaborate.
 - Hires from competitors. There's a non-zero risk of IP leakage. Better to keep them at arm's length until they're on the team.
 
 How to structure a paid trial week:
 
-Day 1: orientation. Same as a new hire ramp — the candidate meets the team, sees the codebase (if engineering), gets a tour of the product. The point is to make them feel welcome and set them up to succeed.
+Day 1: orientation. Same as a new hire ramp, the candidate meets the team, sees the codebase (if engineering), gets a tour of the product. The point is to make them feel welcome and set them up to succeed.
 
 Days 2-3: scope a real task. Not a fake task. A real task the company needs done. The candidate knows it's a real task. They know their work might ship. That's the point.
 
 Days 4-5: do the work. The candidate works in the same tools, same channels, same cadence as a regular employee. They ask questions the same way. They commit code the same way (if engineering). They participate in standups. They're part of the team for the week.
 
-Day 5: present the work. 15-30 minutes to the team. What they did, what they learned, what they'd do next. The team asks questions. The conversation is the interview — not the code, not the resume, the conversation.
+Day 5: present the work. 15-30 minutes to the team. What they did, what they learned, what they'd do next. The team asks questions. The conversation is the interview, not the code, not the resume, the conversation.
 
 The pay:
 
@@ -556,7 +556,7 @@ The team benefits too. They get a real sense of the candidate in 5 days. They ca
 
 The candidate benefits too. They get a real sense of the company in 5 days. They can spot red flags: is the codebase a mess? Is the team dysfunctional? Is the founder someone they want to work with? A 5-round interview tells the candidate nothing about what it's actually like to work here. The trial tells them everything.
 
-I've used paid trial weeks for 6 senior hires. 5 of them converted. The 1 that didn't was a mutual "this isn't the right fit" decision after the week — much better than discovering it 3 months in.
+I've used paid trial weeks for 6 senior hires. 5 of them converted. The 1 that didn't was a mutual "this isn't the right fit" decision after the week, much better than discovering it 3 months in.
 
 The trial week is the highest-signal interview in hiring. The cost is real but worth it.`,
   },
@@ -578,7 +578,7 @@ What it's for: patterns that are hurting you and that you can't change on your o
 
 What it's not for: business advice. Decision-making. Performance optimisation. A therapist will not tell you whether to raise money or whether to fire an employee. That's not their job.
 
-How to find one: ask friends for referrals. Filter for someone who has experience with founders or high-stress professionals. The first therapist you try might not be the right fit — try 2-3 before settling.
+How to find one: ask friends for referrals. Filter for someone who has experience with founders or high-stress professionals. The first therapist you try might not be the right fit, try 2-3 before settling.
 
 Coaching:
 

@@ -5,16 +5,16 @@ export const pggErp: CaseStudyContent = {
   cluster: 'B',
   archetype: 'Solution Architect',
   oneLineTagline:
-    'GST-compliant invoicing and operations ERP for an Indian manufacturing business — custom-built on Express + Prisma + PostgreSQL where off-the-shelf tools (Tally, Zoho) were too heavyweight or insufficiently customisable.',
+    'GST-compliant invoicing and operations ERP for an Indian manufacturing business, custom-built on Express + Prisma + PostgreSQL where off-the-shelf tools (Tally, Zoho) were too heavyweight or insufficiently customisable.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-pgg-erp.html',
 
   leadershipLens: {
     call: 'Chose to build a purpose-fit, server-rendered ERP over adopting an off-the-shelf solution (Tally, SAP B1, Zoho Books), recognising that for a lean manufacturing operation with specific GST-bifurcation requirements and a single operator, a custom tool would be faster to use, cheaper to run, and easier to maintain than any SaaS subscription that forces an over-engineered workflow.',
-    bet: 'Bet that a no-SPA, no-build-step architecture (Express + EJS + Prisma) would be faster to ship, easier for a non-technical operator to use, and robust enough for daily production invoicing — accepting that it would never have the feature breadth of commercial ERP software.',
+    bet: 'Bet that a no-SPA, no-build-step architecture (Express + EJS + Prisma) would be faster to ship, easier for a non-technical operator to use, and robust enough for daily production invoicing, accepting that it would never have the feature breadth of commercial ERP software.',
     tradeoff:
       'Sacrificed multi-user access, role-based permissions, and a polished consumer UI (single master-password auth, no roles, plain CSS) in exchange for a system that fits on a Cloud Run container, scales to zero, and can be fully understood and modified by one engineer.',
     outcome:
-      'Pune Global Group gained a production-ready invoicing system covering the full operations cycle — outgoing sales invoices with auto-numbered GST-compliant PDFs, purchase recording, and both receivables and payables tracking — replacing a manual or ad-hoc process and eliminating the risk of incorrect tax bifurcation that could trigger GST notices.',
+      'Pune Global Group gained a production-ready invoicing system covering the full operations cycle, outgoing sales invoices with auto-numbered GST-compliant PDFs, purchase recording, and both receivables and payables tracking, replacing a manual or ad-hoc process and eliminating the risk of incorrect tax bifurcation that could trigger GST notices.',
     coordinated:
       'Aligned with the Pune Global Group operations team on GST compliance requirements (CGST/SGST vs IGST split rules, HSN codes per product line, Indian financial-year invoice numbering reset on April 1) and the business configuration (single GSTIN, state code for intra/inter-state determination). Scoped the system to a single-operator internal tool so that no training programme or multi-seat rollout was required, which was the key sign-off condition from the client side.',
     nextStep:
@@ -32,7 +32,7 @@ export const pggErp: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'Pune Global Group operates as a general trading and retail business in India. The core operational need was a local-first invoicing system that handles Indian GST compliance correctly — CGST/SGST for intra-state transactions and IGST for inter-state ones — while also managing suppliers, purchase tracking, and payment receivables/payables.',
+          body: 'Pune Global Group operates as a general trading and retail business in India. The core operational need was a local-first invoicing system that handles Indian GST compliance correctly, CGST/SGST for intra-state transactions and IGST for inter-state ones, while also managing suppliers, purchase tracking, and payment receivables/payables.',
         },
         {
           type: 'prose',
@@ -91,32 +91,32 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Module A — Customers & Suppliers',
+          heading: 'Module A: Customers & Suppliers',
           body: 'Full CRUD for buyers and vendors. Stores GSTIN, state code, business name, phone, and address. State is used to auto-determine GST type (intra vs inter-state).',
         },
         {
           type: 'prose',
-          heading: 'Module B — Products',
-          body: 'Shared catalog used in both sales and purchases. Each product stores name, HSN code, unit, GST rate, and base price — single source of truth across all transactions.',
+          heading: 'Module B: Products',
+          body: 'Shared catalog used in both sales and purchases. Each product stores name, HSN code, unit, GST rate, and base price, single source of truth across all transactions.',
         },
         {
           type: 'prose',
-          heading: 'Module C — Sales (Invoicing)',
+          heading: 'Module C: Sales (Invoicing)',
           body: 'Create outgoing invoices with dynamic line items. Auto-numbering (INV-2526-001), automatic GST calculation, customer dropdown, and notes field. PDF download on detail page.',
         },
         {
           type: 'prose',
-          heading: 'Module D — Purchases',
+          heading: 'Module D: Purchases',
           body: 'Record incoming invoices from suppliers (PUR-2526-001). Tracks vendor\'s own invoice reference. Same dynamic line items and GST engine as sales, but on the payables side.',
         },
         {
           type: 'prose',
-          heading: 'Module E — Payments (Receivables)',
+          heading: 'Module E: Payments (Receivables)',
           body: 'Track money owed by customers. Lists all sales with outstanding balances. Record partial or full payments against specific invoices with method and notes.',
         },
         {
           type: 'prose',
-          heading: 'Module F — Payments Out (Payables)',
+          heading: 'Module F: Payments Out (Payables)',
           body: 'Track money owed to suppliers. Lists all purchases with outstanding balances. Record payments to vendors with method tracking (cash, NEFT, UPI).',
         },
       ],
@@ -147,7 +147,7 @@ export const pggErp: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Decimal.js — No Float Math',
+          title: 'Decimal.js: No Float Math',
           body: 'All monetary calculations use Decimal.js to avoid floating-point rounding errors. Native JS floats are never used for money. This prevents the classic 0.1 + 0.2 !== 0.3 problem in financial software.',
         },
         {
@@ -187,7 +187,7 @@ export const pggErp: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'Every sales invoice can be downloaded as a pixel-perfect A4 PDF, generated server-side using Puppeteer (headless Chromium). The PDF template is a dedicated EJS file (views/invoice-pdf.ejs) with no navigation chrome — purely formatted for print.',
+          body: 'Every sales invoice can be downloaded as a pixel-perfect A4 PDF, generated server-side using Puppeteer (headless Chromium). The PDF template is a dedicated EJS file (views/invoice-pdf.ejs) with no navigation chrome, purely formatted for print.',
         },
         {
           type: 'table',
@@ -323,7 +323,7 @@ export const pggErp: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Invoice Number Generation',
-          body: 'Sales:     INV-YYXX-NNN  (e.g. INV-2526-001)\nPurchases: PUR-YYXX-NNN  (e.g. PUR-2526-001)\n\n// YY = FY start year (25 for 2025-26)\n// XX = FY end year   (26 for 2025-26)\n// NNN = zero-padded sequential, resets each April 1\n// Both sequences are independent — atomic DB transaction',
+          body: 'Sales:     INV-YYXX-NNN  (e.g. INV-2526-001)\nPurchases: PUR-YYXX-NNN  (e.g. PUR-2526-001)\n\n// YY = FY start year (25 for 2025-26)\n// XX = FY end year   (26 for 2025-26)\n// NNN = zero-padded sequential, resets each April 1\n// Both sequences are independent, atomic DB transaction',
         },
         {
           type: 'callout',
@@ -360,17 +360,17 @@ export const pggErp: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Authentication',
-          body: 'Single master password stored as a bcrypt hash in environment variables. Session-based authentication using express-session with connect-pg-simple for session storage in PostgreSQL. No multi-user, no roles — this is an internal tool for one operator.',
+          body: 'Single master password stored as a bcrypt hash in environment variables. Session-based authentication using express-session with connect-pg-simple for session storage in PostgreSQL. No multi-user, no roles, this is an internal tool for one operator.',
         },
         {
           type: 'prose',
           heading: 'Design Decisions',
-          body: 'NO SPA — Pure server-rendered HTML via EJS. No React, no Vue, no build step. Pages load instantly, forms work without JavaScript (progressive enhancement for dynamic line items only).\n\nSTORED TOTALS — All GST amounts and grand totals are computed on POST and stored in the database. Views never recompute — they display what was stored. This prevents drift and ensures PDF accuracy.\n\nATOMIC INVOICE NUMBERS — Invoice and purchase numbers are generated inside a DB transaction to prevent duplicates under concurrent access. The sequence resets each financial year (April 1).\n\nLOCAL-FIRST DEPLOY — Designed to run on localhost for daily use. Cloud Run deployment is the target for remote access, but the app functions perfectly without internet connectivity.',
+          body: 'NO SPA, Pure server-rendered HTML via EJS. No React, no Vue, no build step. Pages load instantly, forms work without JavaScript (progressive enhancement for dynamic line items only).\n\nSTORED TOTALS, All GST amounts and grand totals are computed on POST and stored in the database. Views never recompute, they display what was stored. This prevents drift and ensures PDF accuracy.\n\nATOMIC INVOICE NUMBERS, Invoice and purchase numbers are generated inside a DB transaction to prevent duplicates under concurrent access. The sequence resets each financial year (April 1).\n\nLOCAL-FIRST DEPLOY, Designed to run on localhost for daily use. Cloud Run deployment is the target for remote access, but the app functions perfectly without internet connectivity.',
         },
         {
           type: 'prose',
           heading: 'Route Structure',
-          body: 'SALES & INVOICING\nGET  /sales              — List all invoices\nGET  /sales/new          — Invoice form (dynamic line items)\nPOST /sales              — Create invoice + compute GST\nGET  /sales/:id          — Detail view + payment history\nGET  /sales/:id/pdf      — Download PDF (Puppeteer)\n\nPURCHASES\nGET  /purchases          — List all purchases\nGET  /purchases/new      — Purchase form (supplier dropdown)\nPOST /purchases          — Create purchase + compute GST\nGET  /purchases/:id      — Purchase detail view\n\nPAYMENTS\nGET  /payments           — Receivables — outstanding from customers\nPOST /payments           — Record payment received\nGET  /payments-out       — Payables — outstanding to suppliers\nPOST /payments-out       — Record payment made',
+          body: 'SALES & INVOICING\nGET  /sales: List all invoices\nGET  /sales/new: Invoice form (dynamic line items)\nPOST /sales: Create invoice + compute GST\nGET  /sales/:id: Detail view + payment history\nGET  /sales/:id/pdf: Download PDF (Puppeteer)\n\nPURCHASES\nGET  /purchases: List all purchases\nGET  /purchases/new: Purchase form (supplier dropdown)\nPOST /purchases: Create purchase + compute GST\nGET  /purchases/:id: Purchase detail view\n\nPAYMENTS\nGET  /payments: Receivables, outstanding from customers\nPOST /payments: Record payment received\nGET  /payments-out: Payables, outstanding to suppliers\nPOST /payments-out: Record payment made',
         },
       ],
     },
@@ -456,7 +456,7 @@ export const pggErp: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Project Layout',
-          body: 'invoicer/\n  server.js              — Express entry point\n  prisma/schema.prisma   — 9 models, migrations\n  src/routes/            — customers, suppliers, products, sales, purchases, payments, paymentsOut\n  src/services/gst.js    — GST calculation (shared sales + purchases)\n  src/services/pdf.js    — Puppeteer PDF generation\n  src/services/invoiceNo.js — Auto-numbering (FY-aware)\n  src/middleware/auth.js  — Master password session check\n  views/                 — EJS templates (layout, dashboard, CRUD forms)\n  views/invoice-pdf.ejs  — PDF-only template (no nav)\n  public/style.css       — Single CSS file, no build',
+          body: 'invoicer/\n  server.js: Express entry point\n  prisma/schema.prisma: 9 models, migrations\n  src/routes/: customers, suppliers, products, sales, purchases, payments, paymentsOut\n  src/services/gst.js: GST calculation (shared sales + purchases)\n  src/services/pdf.js: Puppeteer PDF generation\n  src/services/invoiceNo.js, Auto-numbering (FY-aware)\n  src/middleware/auth.js: Master password session check\n  views/: EJS templates (layout, dashboard, CRUD forms)\n  views/invoice-pdf.ejs: PDF-only template (no nav)\n  public/style.css: Single CSS file, no build',
         },
       ],
     },

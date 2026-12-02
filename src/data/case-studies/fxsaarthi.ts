@@ -5,16 +5,16 @@ export const fxsaarthi: CaseStudyContent = {
   cluster: 'A',
   archetype: 'Founder-Operator',
   oneLineTagline:
-    'A professional forex session dashboard — 24-hour session timeline, 28-pair coverage, economic calendar, position sizing, and volatility monitoring — built with React 19, TypeScript, and a multi-job Cloud Run data pipeline serving live OANDA and ForexFactory data.',
+    'A professional forex session dashboard, 24-hour session timeline, 28-pair coverage, economic calendar, position sizing, and volatility monitoring, built with React 19, TypeScript, and a multi-job Cloud Run data pipeline serving live OANDA and ForexFactory data.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-fxsaarthi.html',
 
   leadershipLens: {
-    call: 'Identified a gap between simplistic world-clock widgets and expensive institutional terminals: no tool in the middle offered session-aware analytics with live data pipelines at zero cost. Chose to build a focused, specialist dashboard that solves one problem exceptionally well — knowing exactly which session is active and what it means for the 28 pairs you trade — rather than a generalist trading platform.',
-    bet: 'Bet that separating the data pipeline into three independent Cloud Run jobs (ForexFactory scraper every 3 minutes, OANDA candles hourly, correlation matrix daily) — each owning exactly one concern — would give better reliability and a clearer upgrade path than a monolithic ingestion service, even though it meant maintaining three separate GitHub Actions workflows and Docker images.',
+    call: 'Identified a gap between simplistic world-clock widgets and expensive institutional terminals: no tool in the middle offered session-aware analytics with live data pipelines at zero cost. Chose to build a focused, specialist dashboard that solves one problem exceptionally well, knowing exactly which session is active and what it means for the 28 pairs you trade, rather than a generalist trading platform.',
+    bet: 'Bet that separating the data pipeline into three independent Cloud Run jobs (ForexFactory scraper every 3 minutes, OANDA candles hourly, correlation matrix daily), each owning exactly one concern, would give better reliability and a clearer upgrade path than a monolithic ingestion service, even though it meant maintaining three separate GitHub Actions workflows and Docker images.',
     tradeoff:
       'Accepted no real-time price streaming (60-second refresh cycle) and no user authentication layer in v1, trading these features for a dramatically simpler deployment footprint: a single Cloud Run service serving both the React frontend and Express API from a multi-stage Docker build, with zero managed WebSocket infrastructure and no auth complexity to operate.',
     outcome:
-      'A live, production-deployed dashboard covering 4 forex sessions (Sydney/Tokyo/London/New York), 28 currency pairs, 84 timezone options, and 5 PostgreSQL tables — with a 1-second session status engine, ATR-aware position sizing, a 28-pair correlation heatmap, and a ForexFactory-backed economic calendar updating every 3 minutes. Also deployed as a static GitHub Pages demo for offline visibility.',
+      'A live, production-deployed dashboard covering 4 forex sessions (Sydney/Tokyo/London/New York), 28 currency pairs, 84 timezone options, and 5 PostgreSQL tables, with a 1-second session status engine, ATR-aware position sizing, a 28-pair correlation heatmap, and a ForexFactory-backed economic calendar updating every 3 minutes. Also deployed as a static GitHub Pages demo for offline visibility.',
     coordinated:
       'Sole engineer and designer across the full system: React 19 frontend (40+ components, 8 custom hooks, glass-morphism design system), Node/Express API (9 endpoints), PostgreSQL schema design (fx_global, 5 tables), Python OANDA pipeline and ForexFactory scraper, Docker containerization, Cloud Run deployment, and CI/CD across three independent repositories.',
     nextStep:
@@ -32,12 +32,12 @@ export const fxsaarthi: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'The same currency pair behaves differently depending on which trading session is active. EUR/USD during the London–New York overlap is a different beast than EUR/USD during the quiet Sydney session. Volatility spikes, liquidity shifts, and economic releases cluster around specific hours — yet most forex tools treat all hours as equal.\n\nExisting tools fall into one of two traps: they are either simple world-clock widgets with no analytical depth, or complex institutional terminals that require a Bloomberg subscription. Nothing in between offers session-aware analysis with integrated data pipelines at zero cost.',
+          body: 'The same currency pair behaves differently depending on which trading session is active. EUR/USD during the London-New York overlap is a different beast than EUR/USD during the quiet Sydney session. Volatility spikes, liquidity shifts, and economic releases cluster around specific hours, yet most forex tools treat all hours as equal.\n\nExisting tools fall into one of two traps: they are either simple world-clock widgets with no analytical depth, or complex institutional terminals that require a Bloomberg subscription. Nothing in between offers session-aware analysis with integrated data pipelines at zero cost.',
         },
         {
           type: 'callout',
           title: 'Problem Statement',
-          body: 'Forex traders need a single dashboard that unifies session timelines, economic calendar events, position sizing, correlation analysis, and volatility monitoring — all updating in real time, all session-aware, all accessible from a phone at 3 AM.',
+          body: 'Forex traders need a single dashboard that unifies session timelines, economic calendar events, position sizing, correlation analysis, and volatility monitoring, all updating in real time, all session-aware, all accessible from a phone at 3 AM.',
         },
         {
           type: 'stats',
@@ -64,17 +64,17 @@ export const fxsaarthi: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'FxSaarthi uses a glass-morphism aesthetic — translucent panels with subtle gradients, backdrop blur, and inset highlights floating over a dark background (#0f1419). Each trading session has a unique color so a glance at any chart or clock tells the trader which market is driving the action.',
+          body: 'FxSaarthi uses a glass-morphism aesthetic, translucent panels with subtle gradients, backdrop blur, and inset highlights floating over a dark background (#0f1419). Each trading session has a unique color so a glance at any chart or clock tells the trader which market is driving the action.',
         },
         {
           type: 'prose',
           heading: 'Session Color Palette',
-          body: 'Sydney — #38bdf8 (sky blue)\nTokyo — #f472b6 (pink)\nLondon — #facc15 (yellow)\nNew York — #34d399 (green)',
+          body: 'Sydney, #38bdf8 (sky blue)\nTokyo, #f472b6 (pink)\nLondon, #facc15 (yellow)\nNew York, #34d399 (green)',
         },
         {
           type: 'prose',
           heading: 'Responsive Breakpoints',
-          body: 'Mobile (< 768px): single column, 8-tab bottom nav with snap-scroll\nTablet (768–1024px): 2-column grid, tab nav\nDesktop (> 1024px): 4-quadrant Bento grid with fixed 52px navbar',
+          body: 'Mobile (< 768px): single column, 8-tab bottom nav with snap-scroll\nTablet (768-1024px): 2-column grid, tab nav\nDesktop (> 1024px): 4-quadrant Bento grid with fixed 52px navbar',
         },
         {
           type: 'prose',
@@ -94,7 +94,7 @@ export const fxsaarthi: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: '40+ React components, 8 custom hooks, zero state management libraries. FxSaarthi is built entirely with React hooks — no Redux, no Context API, no Zustand. State flows top-down from App.tsx, which orchestrates timezone selection, real-time clock updates, and session status calculations.',
+          body: '40+ React components, 8 custom hooks, zero state management libraries. FxSaarthi is built entirely with React hooks, no Redux, no Context API, no Zustand. State flows top-down from App.tsx, which orchestrates timezone selection, real-time clock updates, and session status calculations.',
         },
         {
           type: 'table',
@@ -265,12 +265,12 @@ export const fxsaarthi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Economic Calendar',
-          body: 'AG Grid table displaying events from the economic_calendar_ff table, refreshed every 3 minutes via the ForexFactory scraper pipeline. Countdown timers: red (< 2h), amber (2–6h), cyan (> 6h), grey (past). Multi-currency filter: USD, EUR, GBP, JPY, AUD, CAD, NZD, CHF, CNY. Impact filtering: High, Medium, Low. Quick filters: Yesterday, Today, Tomorrow.',
+          body: 'AG Grid table displaying events from the economic_calendar_ff table, refreshed every 3 minutes via the ForexFactory scraper pipeline. Countdown timers: red (< 2h), amber (2-6h), cyan (> 6h), grey (past). Multi-currency filter: USD, EUR, GBP, JPY, AUD, CAD, NZD, CHF, CNY. Impact filtering: High, Medium, Low. Quick filters: Yesterday, Today, Tomorrow.',
         },
         {
           type: 'prose',
           heading: 'Position Size Calculator',
-          body: 'Risk-based lot sizing with live ATR data from the volatility_metrics table. The calculator uses useFXVolatility to fetch real-time ATR values, so recommended position sizes reflect current market conditions. Inputs: account balance, risk % (0.5–5% slider), stop loss pips, instrument. Outputs: lot size, risk amount in account currency, pip value. ATR-aware: suggests stop-loss based on current 14-period ATR.',
+          body: 'Risk-based lot sizing with live ATR data from the volatility_metrics table. The calculator uses useFXVolatility to fetch real-time ATR values, so recommended position sizes reflect current market conditions. Inputs: account balance, risk % (0.5-5% slider), stop loss pips, instrument. Outputs: lot size, risk amount in account currency, pip value. ATR-aware: suggests stop-loss based on current 14-period ATR.',
         },
         {
           type: 'prose',
@@ -280,7 +280,7 @@ export const fxsaarthi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'World Clocks',
-          body: 'Four analog clocks — Sydney, Tokyo, London, New York — each with session-aware status indicators. Borders glow when the session is OPEN and pulse on WARNING. 100ms update interval for smooth second hand rotation with millisecond precision (second + ms / 1000). Session-colored accents: cyan, pink, yellow, green.',
+          body: 'Four analog clocks, Sydney, Tokyo, London, New York, each with session-aware status indicators. Borders glow when the session is OPEN and pulse on WARNING. 100ms update interval for smooth second hand rotation with millisecond precision (second + ms / 1000). Session-colored accents: cyan, pink, yellow, green.',
         },
         {
           type: 'prose',
@@ -313,27 +313,27 @@ export const fxsaarthi: CaseStudyContent = {
           rows: [
             [
               { value: 'Sydney', bold: true },
-              { value: '21:00 – 06:00', mono: true },
-              { value: 'Asia-London 07:00–09:00' },
-              { value: '—' },
+              { value: '21:00 to 06:00', mono: true },
+              { value: 'Asia-London 07:00-09:00' },
+              { value: 'n/a' },
             ],
             [
               { value: 'Tokyo', bold: true },
-              { value: '00:00 – 09:00', mono: true },
-              { value: '—' },
-              { value: '—' },
+              { value: '00:00 to 09:00', mono: true },
+              { value: 'n/a' },
+              { value: 'n/a' },
             ],
             [
               { value: 'London', bold: true },
-              { value: '07:00 – 16:00', mono: true },
-              { value: 'London-NY 12:00–16:00' },
-              { value: '07:00–10:00 UTC' },
+              { value: '07:00 to 16:00', mono: true },
+              { value: 'London-NY 12:00-16:00' },
+              { value: '07:00-10:00 UTC' },
             ],
             [
               { value: 'New York', bold: true },
-              { value: '12:00 – 21:00', mono: true },
-              { value: '—' },
-              { value: '12:00–15:00 / 18:00–20:00 UTC' },
+              { value: '12:00 to 21:00', mono: true },
+              { value: 'n/a' },
+              { value: '12:00-15:00 / 18:00-20:00 UTC' },
             ],
           ],
         },
@@ -341,7 +341,7 @@ export const fxsaarthi: CaseStudyContent = {
           type: 'callout',
           tone: 'purple',
           title: 'Timezone Conversion',
-          body: 'All session times are stored as UTC hours (0–24+, where > 24 indicates next-day ranges). The ForexChart adjusts bar positions with left = (session_utc_start + offset) % 24. SessionClocks use Intl.DateTimeFormat with the timeZone parameter for locale-accurate display. Users choose from 84 timezone options covering every major financial center.',
+          body: 'All session times are stored as UTC hours (0-24+, where > 24 indicates next-day ranges). The ForexChart adjusts bar positions with left = (session_utc_start + offset) % 24. SessionClocks use Intl.DateTimeFormat with the timeZone parameter for locale-accurate display. Users choose from 84 timezone options covering every major financial center.',
         },
       ],
     },
@@ -435,7 +435,7 @@ export const fxsaarthi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Repository Architecture',
-          body: 'Forex-Session-Dashboard — React + Express + Docker → Cloud Run Service\nForexFactory-Calendar-Scraper — Python + Docker → Cloud Run Job (every 3 min)\nDataPipeLine-FX-APP — Python + Docker → Cloud Run Jobs (hourly + daily)',
+          body: 'Forex-Session-Dashboard, React + Express + Docker → Cloud Run Service\nForexFactory-Calendar-Scraper, Python + Docker → Cloud Run Job (every 3 min)\nDataPipeLine-FX-APP, Python + Docker → Cloud Run Jobs (hourly + daily)',
         },
       ],
     },

@@ -36,7 +36,7 @@ export const toolkit: ToolkitItem[] = [
     name: "BigQuery",
     category: "engineering",
     pricing: "paid",
-    oneLiner: "Why I built a 72 PB pipeline instead of buying Glassnode — $36/mo after materialised views.",
+    oneLiner: "Why I built a 72 PB pipeline instead of buying Glassnode, $36/mo after materialised views.",
     url: "https://cloud.google.com/bigquery",
     pricingNote: "~$36/mo on our pipeline",
   },
@@ -58,7 +58,7 @@ export const toolkit: ToolkitItem[] = [
     name: "GitHub Actions",
     category: "engineering",
     pricing: "freemium",
-    oneLiner: "Every CI/CD pipeline. Watch out for the 60-day auto-disable — the keep-alive YAML is in the vault.",
+    oneLiner: "Every CI/CD pipeline. Watch out for the 60-day auto-disable, the keep-alive YAML is in the vault.",
     url: "https://github.com/features/actions",
   },
   {
@@ -125,7 +125,7 @@ export const toolkit: ToolkitItem[] = [
     name: "Raycast",
     category: "productivity",
     pricing: "freemium",
-    oneLiner: "Replaced Spotlight on macOS. Window management, snippets, scripts, AI — one launcher.",
+    oneLiner: "Replaced Spotlight on macOS. Window management, snippets, scripts, AI, one launcher.",
     url: "https://raycast.com",
   },
 

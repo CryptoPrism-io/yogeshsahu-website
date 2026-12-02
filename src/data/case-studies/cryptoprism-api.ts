@@ -5,16 +5,16 @@ export const cryptoprismApi: CaseStudyContent = {
   cluster: 'A',
   archetype: 'Founder-Operator',
   oneLineTagline:
-    'FastAPI microservices with sub-50ms p99 latency on Cloud Run — serving analytics, scoring, signals, and portfolio endpoints for the CryptoPrism platform.',
+    'FastAPI microservices with sub-50ms p99 latency on Cloud Run, serving analytics, scoring, signals, and portfolio endpoints for the CryptoPrism platform.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-cryptoprism-api.html',
 
   leadershipLens: {
     call: 'Chose to build a unified, stateless FastAPI backend on Cloud Run rather than coupling each product feature to a dedicated service or BaaS, consolidating 40+ endpoints across 15 router modules into a single auto-scaling container.',
-    bet: 'Bet that a two-tier Redis + in-memory-fallback caching strategy with tuned TTLs per data category would achieve sub-50ms p99 latency without a dedicated CDN or query-level optimisation pass — and committed to that architecture from day one.',
+    bet: 'Bet that a two-tier Redis + in-memory-fallback caching strategy with tuned TTLs per data category would achieve sub-50ms p99 latency without a dedicated CDN or query-level optimisation pass, and committed to that architecture from day one.',
     tradeoff:
       'Accepted min-instance=0 (scale-to-zero) in dev/staging, accepting cold-start latency in non-production environments, in exchange for zero idle cost and a simpler infrastructure footprint.',
     outcome:
-      '40+ live endpoints covering prices, on-chain analytics, DMV scoring, ML inference, and AI-assisted features — all from a single stateless container serving the React frontend at sub-50ms p99, with 99.9% uptime on the Cloud Run SLA.',
+      '40+ live endpoints covering prices, on-chain analytics, DMV scoring, ML inference, and AI-assisted features, all from a single stateless container serving the React frontend at sub-50ms p99, with 99.9% uptime on the Cloud Run SLA.',
     coordinated:
       'Sole engineer-of-record; coordinated GCP project config, Cloud SQL connection pooling, Memorystore Redis provisioning, Firebase auth integration, and GitHub Actions CI/CD pipeline.',
     nextStep:
@@ -107,12 +107,12 @@ export const cryptoprismApi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Project Structure',
-          body: 'src/api/ — HTTP layer\n  app.py — FastAPI app, middleware, router registration\n  middleware.py — Request logging (X-Response-Time header)\n  routes/ — 15 router modules\n\nsrc/core/ — Shared infrastructure\n  config.py — Pydantic Settings (env-driven)\n  database.py — Async SQLAlchemy engine + session factory\n  redis.py — get_or_compute pattern + in-memory fallback\n  auth.py — Firebase token verification dependency\n  constants.py — Chain/token mappings\n\nsrc/services/ — Business logic\n  screener.py — Dynamic SQL builder + cached queries\n  signals.py — Heatmap, consensus, divergences\n  onchain.py — Cross-chain metrics, whale alerts\n  prices.py — Live prices via CoinGecko\n  scores.py — CryptoScore leaderboard\n  ml.py — ML model inference endpoints\n  ... + 6 more service modules',
+          body: 'src/api/, HTTP layer\n  app.py, FastAPI app, middleware, router registration\n  middleware.py, Request logging (X-Response-Time header)\n  routes/, 15 router modules\n\nsrc/core/, Shared infrastructure\n  config.py, Pydantic Settings (env-driven)\n  database.py, Async SQLAlchemy engine + session factory\n  redis.py, get_or_compute pattern + in-memory fallback\n  auth.py, Firebase token verification dependency\n  constants.py, Chain/token mappings\n\nsrc/services/, Business logic\n  screener.py, Dynamic SQL builder + cached queries\n  signals.py, Heatmap, consensus, divergences\n  onchain.py, Cross-chain metrics, whale alerts\n  prices.py, Live prices via CoinGecko\n  scores.py, CryptoScore leaderboard\n  ml.py, ML model inference endpoints\n  ... + 6 more service modules',
         },
         {
           type: 'prose',
           heading: 'Middleware Stack',
-          body: 'MIDDLEWARE 1 — CORS: Whitelist-based origin control for app.cryptoprism.io, localhost:3000, and Firebase hosting domains. Credentials enabled for auth cookies.\n\nMIDDLEWARE 2 — Request Logging: Custom Starlette middleware injects X-Response-Time header and logs method, path, status, and latency in ms for every request.\n\nMIDDLEWARE 3 — Firebase Auth: FastAPI dependency (get_current_user) verifies Bearer tokens via firebase-admin SDK. Returns uid, email, name. Optional variant for public endpoints.',
+          body: 'MIDDLEWARE 1, CORS: Whitelist-based origin control for app.cryptoprism.io, localhost:3000, and Firebase hosting domains. Credentials enabled for auth cookies.\n\nMIDDLEWARE 2, Request Logging: Custom Starlette middleware injects X-Response-Time header and logs method, path, status, and latency in ms for every request.\n\nMIDDLEWARE 3, Firebase Auth: FastAPI dependency (get_current_user) verifies Bearer tokens via firebase-admin SDK. Returns uid, email, name. Optional variant for public endpoints.',
         },
       ],
     },
@@ -228,7 +228,7 @@ export const cryptoprismApi: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'The API ships as a minimal Docker image, deployed automatically to Google Cloud Run via GitHub Actions. The pipeline handles linting, testing, building, and deploying — all triggered on push to main.',
+          body: 'The API ships as a minimal Docker image, deployed automatically to Google Cloud Run via GitHub Actions. The pipeline handles linting, testing, building, and deploying, all triggered on push to main.',
         },
         {
           type: 'flow',
@@ -251,7 +251,7 @@ export const cryptoprismApi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Cloud Run Configuration',
-          body: 'AUTO-SCALING — Scale to Zero: Min instances: 0 (dev/staging), 1 (prod). Max instances: 10. Scales based on concurrent requests per instance (80 target). Cold start mitigated by min-instance in production.\n\nENVIRONMENT MANAGEMENT — Three Environments: Development (local Docker), Staging (Cloud Run with test DB), Production (Cloud Run + Cloud SQL + Memorystore Redis). Secrets injected via GCP Secret Manager.',
+          body: 'AUTO-SCALING, Scale to Zero: Min instances: 0 (dev/staging), 1 (prod). Max instances: 10. Scales based on concurrent requests per instance (80 target). Cold start mitigated by min-instance in production.\n\nENVIRONMENT MANAGEMENT, Three Environments: Development (local Docker), Staging (Cloud Run with test DB), Production (Cloud Run + Cloud SQL + Memorystore Redis). Secrets injected via GCP Secret Manager.',
         },
         {
           type: 'callout',
@@ -277,27 +277,27 @@ export const cryptoprismApi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Prices & Market',
-          body: 'GET /api/v1/prices/live — Top tokens by market cap (paginated)\nGET /api/v1/prices/market-overview — Global stats: total cap, BTC dominance\nGET /api/v1/prices/{token_id} — Single token with 24h change, volume',
+          body: 'GET /api/v1/prices/live, Top tokens by market cap (paginated)\nGET /api/v1/prices/market-overview, Global stats: total cap, BTC dominance\nGET /api/v1/prices/{token_id}, Single token with 24h change, volume',
         },
         {
           type: 'prose',
           heading: 'On-Chain Analytics',
-          body: 'GET /api/v1/on-chain/cross-chain — Compare metrics across 14 chains\nGET /api/v1/on-chain/{chain}/summary — Latest metrics + WoW/MoM/QoQ trends\nGET /api/v1/on-chain/{chain}/whale-alerts — Large transaction detection\nGET /api/v1/on-chain/{chain}/exchange-flow — Inflow/outflow to exchanges',
+          body: 'GET /api/v1/on-chain/cross-chain, Compare metrics across 14 chains\nGET /api/v1/on-chain/{chain}/summary, Latest metrics + WoW/MoM/QoQ trends\nGET /api/v1/on-chain/{chain}/whale-alerts, Large transaction detection\nGET /api/v1/on-chain/{chain}/exchange-flow, Inflow/outflow to exchanges',
         },
         {
           type: 'prose',
           heading: 'Signals & Scoring',
-          body: 'GET /api/v1/signals/heatmap — Top N tokens x 6 signal categories\nGET /api/v1/signals/divergences — On-chain vs TA divergence detection\nGET /api/v1/scores/leaderboard — CryptoScore ranking (top N)\nGET /api/v1/screener — Dynamic filter by DMV scores + presets',
+          body: 'GET /api/v1/signals/heatmap, Top N tokens x 6 signal categories\nGET /api/v1/signals/divergences, On-chain vs TA divergence detection\nGET /api/v1/scores/leaderboard, CryptoScore ranking (top N)\nGET /api/v1/screener, Dynamic filter by DMV scores + presets',
         },
         {
           type: 'prose',
           heading: 'Auth & System',
-          body: 'POST /api/v1/auth/verify — Verify Firebase token\nGET /api/v1/auth/me — Current user profile\nGET /health — Service health (PG + Redis status)',
+          body: 'POST /api/v1/auth/verify, Verify Firebase token\nGET /api/v1/auth/me, Current user profile\nGET /health, Service health (PG + Redis status)',
         },
         {
           type: 'prose',
           heading: 'Error Handling Pattern',
-          body: '# 401 — Auth failure\n{"detail": "Token expired"}\n\n# 404 — Resource not found\n{"detail": "Token \'xyz\' not found"}\n\n# 422 — Validation (auto from Pydantic)\n{"detail": [{"loc": ["query","limit"], "msg": "...", "type": "..."}]}',
+          body: '# 401, Auth failure\n{"detail": "Token expired"}\n\n# 404, Resource not found\n{"detail": "Token \'xyz\' not found"}\n\n# 422, Validation (auto from Pydantic)\n{"detail": [{"loc": ["query","limit"], "msg": "...", "type": "..."}]}',
         },
         {
           type: 'callout',
@@ -323,7 +323,7 @@ export const cryptoprismApi: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Core Components',
-          body: 'FRAMEWORK — FastAPI + Uvicorn: Async Python framework with automatic OpenAPI docs. Uvicorn ASGI server for high-concurrency request handling.\n\nDATABASE — PostgreSQL + asyncpg: Cloud SQL PostgreSQL with async driver via SQLAlchemy 2.0. Connection pooling with pool_pre_ping for reliability.\n\nCACHE — Redis (Memorystore): GCP Memorystore Redis for distributed caching. 20 max connections. In-memory dict fallback if Redis is unreachable.\n\nAUTH — Firebase Admin SDK: Server-side ID token verification. FastAPI dependency injection for both required and optional auth flows.\n\nVALIDATION — Pydantic v2: Type-safe settings management (BaseSettings) and request validation. Regex-constrained query parameters.\n\nINFRA — Cloud Run + Docker: Serverless containers with auto-scaling. GitHub Actions CI/CD. Python 3.12-slim base image for minimal footprint.',
+          body: 'FRAMEWORK, FastAPI + Uvicorn: Async Python framework with automatic OpenAPI docs. Uvicorn ASGI server for high-concurrency request handling.\n\nDATABASE, PostgreSQL + asyncpg: Cloud SQL PostgreSQL with async driver via SQLAlchemy 2.0. Connection pooling with pool_pre_ping for reliability.\n\nCACHE, Redis (Memorystore): GCP Memorystore Redis for distributed caching. 20 max connections. In-memory dict fallback if Redis is unreachable.\n\nAUTH, Firebase Admin SDK: Server-side ID token verification. FastAPI dependency injection for both required and optional auth flows.\n\nVALIDATION, Pydantic v2: Type-safe settings management (BaseSettings) and request validation. Regex-constrained query parameters.\n\nINFRA, Cloud Run + Docker: Serverless containers with auto-scaling. GitHub Actions CI/CD. Python 3.12-slim base image for minimal footprint.',
         },
         {
           type: 'tags',
@@ -351,7 +351,7 @@ export const cryptoprismApi: CaseStudyContent = {
           type: 'callout',
           tone: 'green',
           title: 'Key Metric',
-          body: 'The full application serves 40+ endpoints across prices, on-chain analytics, proprietary scoring, ML inference, and AI-assisted features — all from a single stateless container with sub-50ms p99 latency.',
+          body: 'The full application serves 40+ endpoints across prices, on-chain analytics, proprietary scoring, ML inference, and AI-assisted features, all from a single stateless container with sub-50ms p99 latency.',
         },
       ],
     },

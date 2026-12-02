@@ -5,12 +5,12 @@ export const cryptoprismOnchain: CaseStudyContent = {
   cluster: 'A',
   archetype: 'Founder-Operator',
   oneLineTagline:
-    'BigQuery-powered on-chain analytics across six chains — Glassnode-class intelligence at $30/mo.',
+    'BigQuery-powered on-chain analytics across six chains, Glassnode-class intelligence at $30/mo.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-cryptoprism-onchain.html',
 
   leadershipLens: {
     call: 'Chose to build the on-chain analytics layer on Google BigQuery public datasets rather than reselling Glassnode or paying for a commercial API.',
-    bet: 'Bet that 17 hand-engineered SQL pipelines across six chains would deliver Glassnode-class signal at <1/25th the unit cost — and committed to launching only after $12 of total BigQuery validation proved the model.',
+    bet: 'Bet that 17 hand-engineered SQL pipelines across six chains would deliver Glassnode-class signal at <1/25th the unit cost, and committed to launching only after $12 of total BigQuery validation proved the model.',
     tradeoff:
       'Slower onboarding for new chains (each requires a fresh SQL pipeline and schema audit) in exchange for $30/month all-in cost vs. $800+/month for the commercial alternative.',
     outcome:
@@ -32,7 +32,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'On-chain analytics is the gold standard of crypto intelligence. Metrics like active addresses, whale movements, NVT ratios, and exchange flows reveal what is actually happening on blockchains — information that price charts alone cannot provide.\n\nThe problem: access costs a fortune. Glassnode charges $800+/month for their professional tier. Nansen, Santiment, and IntoTheBlock charge similar premiums. For a bootstrapped project like CryptoPrism, these are non-starters.\n\nBut Google makes raw blockchain data freely available through BigQuery public datasets — every transaction, every block, every address, for 10+ chains. The data is there; the challenge is building the intelligence layer on top of it.',
+          body: 'On-chain analytics is the gold standard of crypto intelligence. Metrics like active addresses, whale movements, NVT ratios, and exchange flows reveal what is actually happening on blockchains, information that price charts alone cannot provide.\n\nThe problem: access costs a fortune. Glassnode charges $800+/month for their professional tier. Nansen, Santiment, and IntoTheBlock charge similar premiums. For a bootstrapped project like CryptoPrism, these are non-starters.\n\nBut Google makes raw blockchain data freely available through BigQuery public datasets, every transaction, every block, every address, for 10+ chains. The data is there; the challenge is building the intelligence layer on top of it.',
         },
         {
           type: 'callout',
@@ -102,7 +102,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'On-Chain Score Formula',
-          body: 'Every chain gets a composite score from 0 to 100, computed from four equally-weighted dimensions. This score feeds into the broader CryptoScore system used by the Saarthi AI advisor.\n\nOn-Chain Score (0–100):\n  Network Activity (25%) — active address trend + tx count trend\n  Whale Behavior    (25%) — whale tx trend + exchange flow direction\n  Holder Conviction (25%) — MVRV zone + CDD normalized\n  Usage Growth      (25%) — NVT ratio + DEX volume trend',
+          body: 'Every chain gets a composite score from 0 to 100, computed from four equally-weighted dimensions. This score feeds into the broader CryptoScore system used by the Saarthi AI advisor.\n\nOn-Chain Score (0-100):\n  Network Activity (25%), active address trend + tx count trend\n  Whale Behavior    (25%), whale tx trend + exchange flow direction\n  Holder Conviction (25%), MVRV zone + CDD normalized\n  Usage Growth      (25%), NVT ratio + DEX volume trend',
         },
         {
           type: 'callout',
@@ -113,7 +113,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Build Phases',
-          body: 'Phase 1–2 (BTC Core): Infrastructure + active addresses, whale txs, volume.\nPhase 3–4 (BTC Advanced): MVRV, CDD, supply distribution, exchange flow.\nPhase 5–6 (ETH Suite): Gas, ERC-20, DEX volume, staking flows.\nPhase 7–8 (Multi-Chain): LTC, Polygon, Optimism, Tron.\nPhase 9–10 (Production): CryptoScore, middleware, 17 endpoints. All phases complete.',
+          body: 'Phase 1-2 (BTC Core): Infrastructure + active addresses, whale txs, volume.\nPhase 3-4 (BTC Advanced): MVRV, CDD, supply distribution, exchange flow.\nPhase 5-6 (ETH Suite): Gas, ERC-20, DEX volume, staking flows.\nPhase 7-8 (Multi-Chain): LTC, Polygon, Optimism, Tron.\nPhase 9-10 (Production): CryptoScore, middleware, 17 endpoints. All phases complete.',
         },
       ],
     },
@@ -128,7 +128,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'Six blockchains are live and returning real data from BigQuery. Every metric below was validated with actual queries during the build session — these are not estimates.',
+          body: 'Six blockchains are live and returning real data from BigQuery. Every metric below was validated with actual queries during the build session, these are not estimates.',
         },
         {
           type: 'table',
@@ -157,35 +157,35 @@ export const cryptoprismOnchain: CaseStudyContent = {
             [
               { value: 'Litecoin', bold: true },
               { value: '299,602', mono: true },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: 'crypto_litecoin (community)' },
               { value: '$0.48/3d', mono: true },
             ],
             [
               { value: 'Polygon', bold: true },
               { value: '679,399', mono: true },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: 'goog_blockchain_polygon (Google)' },
               { value: '$0.02/3d', mono: true },
             ],
             [
               { value: 'Tron', bold: true },
               { value: '3,264,929', mono: true, tone: 'green' },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: 'goog_blockchain_tron (Google)' },
               { value: '$0.02/3d', mono: true },
             ],
             [
               { value: 'Optimism', bold: true },
               { value: '28,783', mono: true },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: 'goog_blockchain_optimism (Google)' },
               { value: '$0.004/3d', mono: true },
             ],
           ],
         },
         {
-          // Default tone (gold) — source uses `.callout` with no modifier class
+          // Default tone (gold), source uses `.callout` with no modifier class
           type: 'callout',
           title: 'Google vs. Community Datasets',
           body: 'Google-managed datasets (ETH, Polygon, Optimism, Tron) are dramatically cheaper to query because they use efficient columnar storage. Community datasets (BTC, LTC) are row-oriented and require full-table scans, making Bitcoin the most expensive chain to analyze at ~$0.75/day.',
@@ -205,12 +205,12 @@ export const cryptoprismOnchain: CaseStudyContent = {
           rows: [
             [
               { value: 'Arbitrum', bold: true },
-              { value: '404 — dataset not found' },
+              { value: '404: dataset not found' },
               { value: 'Enroll via Google Analytics Hub' },
             ],
             [
               { value: 'Avalanche', bold: true },
-              { value: '404 — dataset not found' },
+              { value: '404: dataset not found' },
               { value: 'Enroll via Google Analytics Hub' },
             ],
             [
@@ -242,7 +242,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Bitcoin — Full Suite (10 Metrics)',
+          heading: 'Bitcoin: Full Suite (10 Metrics)',
           body: '',
         },
         {
@@ -318,7 +318,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Ethereum — Full Suite (8 Metrics)',
+          heading: 'Ethereum: Full Suite (8 Metrics)',
           body: '',
         },
         {
@@ -419,22 +419,22 @@ export const cryptoprismOnchain: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Health (1 endpoint)',
-          body: 'GET /health — BigQuery + PostgreSQL + Redis status',
+          body: 'GET /health, BigQuery + PostgreSQL + Redis status',
         },
         {
           type: 'prose',
           heading: 'On-Chain Metrics (13 endpoints)',
-          body: 'GET /api/v1/onchain/{chain}/active-addresses — Daily unique addresses\nGET /api/v1/onchain/{chain}/whale-transactions — Large transfers\nGET /api/v1/onchain/{chain}/tx-volume — Tx count + volume\nGET /api/v1/onchain/{chain}/nvt — NVT ratio\nGET /api/v1/onchain/{chain}/exchange-flow — Exchange inflow/outflow\nGET /api/v1/onchain/{chain}/mvrv — MVRV ratio (UTXO chains)\nGET /api/v1/onchain/{chain}/supply-distribution — Holder cohorts (UTXO chains)\nGET /api/v1/onchain/{chain}/cdd — Coin Days Destroyed (UTXO)\nGET /api/v1/onchain/{chain}/gas-trends — Gas price trends (EVM chains)\nGET /api/v1/onchain/{chain}/token-transfers — ERC-20 top tokens (EVM chains)\nGET /api/v1/onchain/{chain}/dex-volume — DEX swap counts (EVM chains)\nGET /api/v1/onchain/{chain}/staking-flows — Beacon Chain deposits (ETH only)\nGET /api/v1/onchain/chains — Supported chains list',
+          body: 'GET /api/v1/onchain/{chain}/active-addresses, Daily unique addresses\nGET /api/v1/onchain/{chain}/whale-transactions, Large transfers\nGET /api/v1/onchain/{chain}/tx-volume, Tx count + volume\nGET /api/v1/onchain/{chain}/nvt, NVT ratio\nGET /api/v1/onchain/{chain}/exchange-flow, Exchange inflow/outflow\nGET /api/v1/onchain/{chain}/mvrv, MVRV ratio (UTXO chains)\nGET /api/v1/onchain/{chain}/supply-distribution, Holder cohorts (UTXO chains)\nGET /api/v1/onchain/{chain}/cdd, Coin Days Destroyed (UTXO)\nGET /api/v1/onchain/{chain}/gas-trends, Gas price trends (EVM chains)\nGET /api/v1/onchain/{chain}/token-transfers, ERC-20 top tokens (EVM chains)\nGET /api/v1/onchain/{chain}/dex-volume, DEX swap counts (EVM chains)\nGET /api/v1/onchain/{chain}/staking-flows, Beacon Chain deposits (ETH only)\nGET /api/v1/onchain/chains, Supported chains list',
         },
         {
           type: 'prose',
           heading: 'Scores (2 endpoints)',
-          body: 'GET /api/v1/scores/onchain/{chain}/{token_id} — On-Chain Score (0–100)\nGET /api/v1/scores/context/{chain}/{token_id} — AI-ready context for Saarthi',
+          body: 'GET /api/v1/scores/onchain/{chain}/{token_id}, On-Chain Score (0-100)\nGET /api/v1/scores/context/{chain}/{token_id}, AI-ready context for Saarthi',
         },
         {
           type: 'prose',
           heading: 'Pipeline (2 endpoints)',
-          body: 'POST /api/v1/pipeline/run/{chain} — Trigger single chain pipeline\nPOST /api/v1/pipeline/run-all — Trigger all chains',
+          body: 'POST /api/v1/pipeline/run/{chain}, Trigger single chain pipeline\nPOST /api/v1/pipeline/run-all, Trigger all chains',
         },
       ],
     },
@@ -571,7 +571,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
           rows: [
             [
               { value: 'GCP Credits Available', bold: true },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: '$1,000', mono: true, bold: true },
             ],
             [
@@ -586,7 +586,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
             ],
             [
               { value: '12-Month Surplus', bold: true },
-              { value: '—', mono: true },
+              { value: 'n/a', mono: true },
               { value: '$573', mono: true, tone: 'green' },
             ],
           ],
@@ -595,7 +595,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
           type: 'callout',
           tone: 'green',
           title: 'Bottom Line',
-          body: 'After a full year of operation including the initial backfill, we will have spent only $427 of our $1,000 GCP credits — leaving a $573 surplus for additional chains, higher-frequency queries, or extended historical data.',
+          body: 'After a full year of operation including the initial backfill, we will have spent only $427 of our $1,000 GCP credits, leaving a $573 surplus for additional chains, higher-frequency queries, or extended historical data.',
         },
       ],
     },
@@ -696,7 +696,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
         {
           type: 'prose',
           heading: 'Infrastructure Components',
-          body: 'Data Source — Google BigQuery: Public blockchain datasets for 10 chains. Pay-per-query pricing at $6.25/TB. Google-managed datasets use efficient columnar storage for sub-cent queries.\n\nDatabase — PostgreSQL (Cloud SQL): Persistent storage at 34.55.195.199. Stores computed metrics, exchange labels, chain configs, and score history for the CryptoScore system.\n\nCache — Redis: Get-or-compute pattern: check cache first, query BigQuery only on miss. TTL-based expiration aligned with pipeline schedule (daily refresh).\n\nAPI Framework — FastAPI + Uvicorn: Async Python API with automatic OpenAPI docs, request validation via Pydantic, structured logging middleware, and health checks.\n\nDeployment — Cloud Run + Docker: Containerized deployment with auto-scaling. CI/CD via GitHub Actions triggers on push to main. Cloud Scheduler for daily pipeline runs at 06:00 UTC.\n\nTesting — pytest (20 tests): Unit tests for all metric modules, API endpoints, score calculations, and chain config validation. All passing as of build completion.',
+          body: 'Data Source, Google BigQuery: Public blockchain datasets for 10 chains. Pay-per-query pricing at $6.25/TB. Google-managed datasets use efficient columnar storage for sub-cent queries.\n\nDatabase, PostgreSQL (Cloud SQL): Persistent storage at 34.55.195.199. Stores computed metrics, exchange labels, chain configs, and score history for the CryptoScore system.\n\nCache, Redis: Get-or-compute pattern: check cache first, query BigQuery only on miss. TTL-based expiration aligned with pipeline schedule (daily refresh).\n\nAPI Framework, FastAPI + Uvicorn: Async Python API with automatic OpenAPI docs, request validation via Pydantic, structured logging middleware, and health checks.\n\nDeployment, Cloud Run + Docker: Containerized deployment with auto-scaling. CI/CD via GitHub Actions triggers on push to main. Cloud Scheduler for daily pipeline runs at 06:00 UTC.\n\nTesting, pytest (20 tests): Unit tests for all metric modules, API endpoints, score calculations, and chain config validation. All passing as of build completion.',
         },
       ],
     },
@@ -711,7 +711,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
       blocks: [
         {
           type: 'prose',
-          body: 'The project delivered a production-ready on-chain analytics backend in a single build session, covering 6 live chains with 18 metrics and 17 API endpoints — at a fraction of the cost of commercial alternatives.',
+          body: 'The project delivered a production-ready on-chain analytics backend in a single build session, covering 6 live chains with 18 metrics and 17 API endpoints, at a fraction of the cost of commercial alternatives.',
         },
         {
           type: 'stats',
@@ -747,7 +747,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
           type: 'callout',
           tone: 'green',
           title: 'What This Means for CryptoPrism',
-          body: 'CryptoPrism now has Glassnode-equivalent on-chain intelligence running on its own infrastructure. The On-Chain Score feeds directly into the CryptoScore system (40% weight), which powers the Saarthi AI advisor. Every metric is sourced from raw blockchain data — no third-party API dependencies, no rate limits, no monthly subscription cliffs. Total annual cost: $427 vs. Glassnode\'s $9,600.',
+          body: 'CryptoPrism now has Glassnode-equivalent on-chain intelligence running on its own infrastructure. The On-Chain Score feeds directly into the CryptoScore system (40% weight), which powers the Saarthi AI advisor. Every metric is sourced from raw blockchain data, no third-party API dependencies, no rate limits, no monthly subscription cliffs. Total annual cost: $427 vs. Glassnode\'s $9,600.',
         },
         {
           type: 'prose',
@@ -770,7 +770,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
             [
               { value: 'P0', bold: true },
               { value: 'Run 90-day backfill ($67)' },
-              { value: '2–3 hrs', mono: true },
+              { value: '2-3 hrs', mono: true },
             ],
             [
               { value: 'P0', bold: true },
