@@ -32,7 +32,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Log — Yogesh Sahu</title>
+    <title>Log, Yogesh Sahu</title>
     <link>https://yogeshsahu.xyz/log</link>
     <description>Architecture notes, cost lessons, decision logs, and weekly reflections from Yogesh Sahu.</description>
     <language>en</language>

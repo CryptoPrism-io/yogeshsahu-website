@@ -48,7 +48,7 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
   const passes = fullPasses(t);
   return (
     <article id={t.id} className="scroll-mt-20" style={{ borderTop: "1px solid var(--ys-border)" }}>
-      <h3 className="m-0">
+      <h2 className="m-0">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -79,20 +79,20 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
           </span>
         </span>
       </button>
-      </h3>
+      </h2>
 
       {open && (
         <div id={`${t.id}-panel`} className="grid gap-6 pb-8 md:grid-cols-[40px_1fr_1fr]">
           <span className="hidden md:block" />
           <div>
             <p style={{ fontFamily: BODY, fontSize: 15.5, lineHeight: 1.6, color: "var(--ys-text)", margin: 0 }}>{t.brief}</p>
-            <h4 style={{ ...label, marginTop: 20 }}>Delivers</h4>
+            <h3 style={{ ...label, marginTop: 20 }}>Delivers</h3>
             <p style={{ fontFamily: BODY, fontSize: 14, color: "var(--ys-text-soft)", margin: 0 }}>{t.deliverables.join("; ")}</p>
-            <h4 style={{ ...label, marginTop: 16 }}>How it is graded</h4>
+            <h3 style={{ ...label, marginTop: 16 }}>How it is graded</h3>
             <p style={{ fontFamily: BODY, fontSize: 14, color: "var(--ys-text-soft)", margin: 0 }}>{t.grading}</p>
           </div>
           <div>
-            <h4 style={label}>Why it is hard</h4>
+            <h3 style={label}>Why it is hard</h3>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 8 }}>
               {t.whyHard.map((w) => (
                 <li key={w} className="flex gap-2.5" style={{ fontFamily: BODY, fontSize: 14, lineHeight: 1.5, color: "var(--ys-text)" }}>

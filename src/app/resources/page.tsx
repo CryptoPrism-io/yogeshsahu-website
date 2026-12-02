@@ -4,18 +4,20 @@ import { founderPlaybooks } from "@/data/founder-playbooks";
 import { toolkit } from "@/data/toolkit";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/resources" },
   title: "Resources",
   description:
-    "Free resources for founders and builders — analytics, investors, playbooks, engineering tools and more. Free to explore, copy, download and use.",
+    "Free resources for founders and builders, analytics, investors, playbooks, engineering tools and more. Free to explore, copy, download and use.",
   openGraph: {
-    title: "Resources — Yogesh Sahu",
+    images: ["/og.png"],
+    title: "Resources | Yogesh Sahu",
     description:
       "AI Product Analyst, 8,600+ investor directory, founder playbooks, engineering toolkit, deck templates and community.",
     url: "https://yogeshsahu.xyz/resources",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Resources — Yogesh Sahu",
+    title: "Resources | Yogesh Sahu",
     description: "AI Product Analyst, 8,600+ investors, playbooks, toolkit, community.",
   },
 };
@@ -28,7 +30,7 @@ const HUB_ITEMS = [
   },
   {
     name: "Investors",
-    description: "8,600+ investor directory — angels, VCs and funds.",
+    description: "8,600+ investor directory, angels, VCs and funds.",
     url: "https://yogeshsahu.xyz/resources/investors",
   },
   {
@@ -65,7 +67,7 @@ export default function ResourcesPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "Resources — Yogesh Sahu",
+            name: "Resources | Yogesh Sahu",
             description:
               "Free resources for founders and builders: AI product analyst, investor directory, playbooks, toolkit, decks and community.",
             url: "https://yogeshsahu.xyz/resources",

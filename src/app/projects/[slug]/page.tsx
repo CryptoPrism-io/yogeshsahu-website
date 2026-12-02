@@ -1,7 +1,7 @@
 import { projects } from "@/lib/projects";
 import { projectDetails } from "@/data/project-details";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import LeadershipLens from "@/components/work/LeadershipLens";
 import HireLink from "@/components/work/HireLink";
@@ -9,6 +9,9 @@ import CaseStudyBlocks from "@/components/work/CaseStudyBlocks";
 import ProjectGallery from "@/components/work/ProjectGallery";
 import PageEvent from "@/components/ui/PageEvent";
 import TrackClick from "@/components/ui/TrackClick";
+import PageShell from "@/components/site/PageShell";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.id }));
@@ -29,7 +32,7 @@ export async function generateMetadata({
     description: project.tagline,
     alternates: { canonical: `/projects/${project.id}` },
     openGraph: {
-      title: `${project.name} — Yogesh Sahu`,
+      title: `${project.name} | Yogesh Sahu`,
       description: project.tagline,
       url: `https://yogeshsahu.xyz/projects/${project.id}`,
       images: ["/og.png"],
@@ -45,67 +48,13 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = projectDetails[slug];
 
-  if (!project) {
-    return (
-      <main
-        className="flex min-h-dvh items-center justify-center"
-        style={{ background: "var(--ys-surface)" }}
-      >
-        <div className="text-center">
-          <h1
-            className="mb-4 text-[2rem] font-black"
-            style={{
-              fontFamily: "var(--font-headline)",
-              color: "var(--ys-text)",
-            }}
-          >
-            Project Not Found
-          </h1>
-          <Link
-            href="/"
-            className="text-[13px] font-medium underline"
-            style={{ color: "var(--ys-accent-strong)" }}
-          >
-            Back to Home
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  if (!project) notFound();
 
   return (
-    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
+    <PageShell id={`work/${project.id}`}>
       <PageEvent event="case_study_read" props={{ project: project.id }} />
-      <nav
-        className="fixed top-4 left-1/2 z-50 -translate-x-1/2 inline-flex items-center gap-4 px-4 py-2"
-        style={{
-          background: "color-mix(in oklch, var(--ys-surface) 78%, transparent)",
-          backdropFilter: "blur(14px) saturate(120%)",
-          WebkitBackdropFilter: "blur(14px) saturate(120%)",
-          border: "1px solid color-mix(in oklch, var(--ys-border) 70%, transparent)",
-          borderRadius: 9999,
-          boxShadow: "0 8px 24px -12px oklch(0% 0 0 / 0.18)",
-        }}
-      >
-        <Link
-          href="/"
-          aria-label="Home"
-          className="-my-2 py-2 text-[14px] font-bold"
-          style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
-        >
-          YS.
-        </Link>
-        <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
-        <Link
-          href="/work"
-          className="-my-2 py-2 text-[14px]"
-          style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
-        >
-          Work
-        </Link>
-      </nav>
 
-      <header className="mx-auto max-w-[1100px] px-5 pt-20 pb-10">
+      <header className="mx-auto max-w-[1100px] px-5 pt-14 pb-10">
         <p
           className="mb-3 text-[13px] font-bold"
           style={{
@@ -121,7 +70,7 @@ export default async function ProjectPage({
             fontFamily: "var(--font-headline)",
             color: "var(--ys-text)",
             fontSize: "clamp(40px,6.4vw,84px)",
-            lineHeight: 0.92,
+            lineHeight: 1.03,
             letterSpacing: "-0.03em",
           }}
         >
@@ -226,7 +175,7 @@ export default async function ProjectPage({
             width={1600}
             height={900}
             priority
-            className="w-full rounded-xl object-cover"
+            className="w-full object-cover"
           />
         )}
       </div>
@@ -285,43 +234,6 @@ export default async function ProjectPage({
         <CaseStudyBlocks sections={project.caseStudy.sections} />
       )}
 
-      <footer className="px-10 py-[72px]" style={{ borderTop: "1px solid var(--ys-border)" }}>
-        <div className="mx-auto max-w-[1100px] grid gap-8">
-          <p
-            className="m-0"
-            style={{
-              fontFamily: "var(--font-headline)",
-              fontSize: "clamp(1.75rem, 5vw, 3.25rem)",
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-              color: "var(--ys-text)",
-              maxWidth: "28ch",
-            }}
-          >
-            Build something they&apos;ll remember.
-          </p>
-          <div>
-            <HireLink />
-          </div>
-          <div
-            className="flex justify-between items-baseline pt-2"
-            style={{ borderTop: "1px solid var(--ys-border)" }}
-          >
-            <span
-              className="text-[13px] font-bold"
-              style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
-            >
-              YS.
-            </span>
-            <span
-              className="text-[13px]"
-              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-            >
-              yogeshsahu.xyz
-            </span>
-          </div>
-        </div>
-      </footer>
-    </main>
+    </PageShell>
   );
 }

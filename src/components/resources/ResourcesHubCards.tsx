@@ -77,13 +77,13 @@ function CardLink({
 }
 
 /**
- * Bento grid — client component (only for nav_click tracking).
+ * Bento grid, client component (only for nav_click tracking).
  * Productized resources with varied card sizes based on importance.
  */
 export default function ResourcesHubCards() {
   return (
     <div className="grid grid-cols-12 gap-3">
-      {/* ROW 1: Featured AI Product Analyst — spans full width */}
+      {/* ROW 1: Featured AI Product Analyst, spans full width */}
       <Link
         href="/resources/analytics"
         onClick={() => trackEvent("nav_click", { destination: "resources:analytics" })}
@@ -116,12 +116,12 @@ export default function ResourcesHubCards() {
             <BarChart3 size={22} strokeWidth={1.5} style={{ color: "var(--color-accent)" }} />
           </span>
           <div className="space-y-2">
-            <h3
+            <h2
               className="text-xl md:text-2xl font-bold leading-[1.05]"
               style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
             >
               AI Product Analyst
-            </h3>
+            </h2>
             <p className="text-[15px] leading-[1.6] max-w-[55ch]" style={{ color: "var(--color-ink-2)" }}>
               Your analytics tell you what happened. This tells you what to do next.
             </p>
@@ -143,7 +143,7 @@ export default function ResourcesHubCards() {
       </Link>
 
       {/* ROW 2: Investors (large) + Playbooks (medium) + Decks (small) */}
-      {/* Investors — spans 6 cols */}
+      {/* Investors, spans 6 cols */}
       <CardLink href="/resources/investors" className="col-span-12 md:col-span-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <span
@@ -163,12 +163,12 @@ export default function ResourcesHubCards() {
             {investorsData.length.toLocaleString()}+
           </span>
         </div>
-        <h3
+        <h2
           className="text-lg font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Investors
-        </h3>
+        </h2>
         <p className="mt-2 text-[14px] leading-[1.55]" style={{ color: "var(--color-ink-2)" }}>
           Angels, VCs and funds relevant to what you&apos;re building. Curated with check sizes, focus areas and warm intro paths.
         </p>
@@ -181,7 +181,7 @@ export default function ResourcesHubCards() {
         </span>
       </CardLink>
 
-      {/* Playbooks — spans 4 cols */}
+      {/* Playbooks, spans 4 cols */}
       <CardLink href="/resources/playbooks" className="col-span-12 md:col-span-4">
         <div className="mb-4 flex items-start justify-between gap-3">
           <span
@@ -201,12 +201,12 @@ export default function ResourcesHubCards() {
             {String(founderPlaybooks.length)}
           </span>
         </div>
-        <h3
+        <h2
           className="text-[16px] font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Playbooks
-        </h3>
+        </h2>
         <p className="mt-1.5 text-[13.5px] leading-[1.5]" style={{ color: "var(--color-ink-2)" }}>
           Practical guides for building and fundraising.
         </p>
@@ -219,7 +219,7 @@ export default function ResourcesHubCards() {
         </span>
       </CardLink>
 
-      {/* Decks — spans 2 cols (compact) */}
+      {/* Decks, spans 2 cols (compact) */}
       <CardLink href="/resources/decks" className="col-span-12 md:col-span-2">
         <span
           className="flex h-9 w-9 items-center justify-center rounded-lg border mb-3"
@@ -227,19 +227,19 @@ export default function ResourcesHubCards() {
         >
           <FileCode size={17} strokeWidth={1.5} />
         </span>
-        <h3
+        <h2
           className="text-[15px] font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Decks
-        </h3>
+        </h2>
         <p className="mt-1 text-[13px] leading-[1.45]" style={{ color: "var(--color-ink-2)" }}>
           Pitch templates &amp; examples.
         </p>
       </CardLink>
 
       {/* ROW 3: Community (wide) + Engineering Toolkit + Investors preview */}
-      {/* Community — spans 5 cols */}
+      {/* Community, spans 5 cols */}
       <CardLink href="/resources/community" className="col-span-12 md:col-span-5">
         <div className="flex flex-col h-full">
           <div className="mb-3 flex items-center gap-3">
@@ -260,12 +260,12 @@ export default function ResourcesHubCards() {
               {community.length}
             </span>
           </div>
-          <h3
+          <h2
             className="text-[17px] font-bold leading-tight"
             style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
           >
             Community
-          </h3>
+          </h2>
           <p className="mt-1.5 flex-1 text-[14px] leading-[1.5]" style={{ color: "var(--color-ink-2)" }}>
             Communities, programs and places worth knowing for founders.
           </p>
@@ -279,7 +279,7 @@ export default function ResourcesHubCards() {
         </div>
       </CardLink>
 
-      {/* Engineering Toolkit — spans 4 cols */}
+      {/* Engineering Toolkit, spans 4 cols */}
       <CardLink href="/resources/toolkit" className="col-span-12 md:col-span-4">
         <div className="mb-3 flex items-start justify-between gap-3">
           <span
@@ -299,12 +299,12 @@ export default function ResourcesHubCards() {
             {String(toolkit.length)}
           </span>
         </div>
-        <h3
+        <h2
           className="text-[16px] font-bold leading-tight"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Engineering Toolkit
-        </h3>
+        </h2>
         <p className="mt-1.5 text-[13.5px] leading-[1.5]" style={{ color: "var(--color-ink-2)" }}>
           Skills, prompts and tools from real engineering work.
         </p>
@@ -317,7 +317,7 @@ export default function ResourcesHubCards() {
         </span>
       </CardLink>
 
-      {/* Quick stat card — spans 3 cols */}
+      {/* Quick stat card, spans 3 cols */}
       <div
         className="col-span-12 md:col-span-3 flex flex-col justify-center rounded-2xl border p-5"
         style={{

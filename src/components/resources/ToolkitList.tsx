@@ -140,7 +140,7 @@ export default function ToolkitList() {
               className="text-[13.5px] leading-[1.5]"
               style={{ color: "var(--color-ink-2)" }}
             >
-              The tools I actually use every day — engineering, design,
+              The tools I actually use every day, engineering, design,
               productivity, finance, and AI. Filter by category or pricing.
               Each entry has a one-liner on why it's in the stack.
             </p>
@@ -166,7 +166,7 @@ export default function ToolkitList() {
               }}
             >
               <div className="mb-2 flex items-start justify-between gap-3">
-                <h3
+                <h2
                   className="font-bold leading-[1.2]"
                   style={{
                     fontFamily: "var(--font-headline)",
@@ -176,7 +176,7 @@ export default function ToolkitList() {
                   }}
                 >
                   {item.name}
-                </h3>
+                </h2>
                 <ExternalLink
                   size={14}
                   className="shrink-0 opacity-40 transition-opacity group-hover:opacity-80"

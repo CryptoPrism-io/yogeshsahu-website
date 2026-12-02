@@ -93,7 +93,7 @@ export default function PlaybookCard({
                 {playbook.readingTime} min
               </span>
             </div>
-            <h3
+            <h2
               className="mb-2 font-bold leading-[1.2]"
               style={{
                 fontFamily: "var(--font-headline)",
@@ -103,7 +103,7 @@ export default function PlaybookCard({
               }}
             >
               {playbook.title}
-            </h3>
+            </h2>
             <p
               className="text-[14px] leading-[1.6]"
               style={{ color: "var(--color-ink-2)" }}

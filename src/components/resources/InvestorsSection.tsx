@@ -10,7 +10,7 @@ import investorsData from "@/data/investors.json";
 type InvestorView = "list" | "dashboard";
 
 /**
- * Investor directory — list ⇄ dashboard toggle. Extracted verbatim from the
+ * Investor directory, list ⇄ dashboard toggle. Extracted verbatim from the
  * old ResourcesView tab machine; no behaviour changed.
  */
 export default function InvestorsSection() {

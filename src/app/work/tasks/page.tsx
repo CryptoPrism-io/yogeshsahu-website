@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import MobileNav from "@/components/layout/MobileNav";
 import HireLink from "@/components/work/HireLink";
 import TaskShowcase from "@/components/work/TaskShowcase";
 import { QA_GATES, SHOWCASE_INTRO, SHOWCASE_TASKS, fullPasses } from "@/data/task-showcase";
+import PageShell from "@/components/site/PageShell";
 
 export const metadata: Metadata = {
   title: "Ten delivered LLM-training tasks",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Ten anonymised tasks from a ~5,000-task delivery to a frontier AI lab: what each asks, why it is hard, how it is graded, and how a frontier model scored.",
   openGraph: {
-    title: "Ten delivered LLM-training tasks — Yogesh Sahu",
+    title: "Ten delivered LLM-training tasks | Yogesh Sahu",
     description: "Anonymised tasks from a ~5,000-task delivery to a frontier AI lab, with frontier-model scores.",
     url: "https://yogeshsahu.xyz/work/tasks",
       images: ["/og.png"],
@@ -30,10 +30,7 @@ const stats = [
 
 export default function TasksPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
-      <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">
-        <MobileNav />
-      </div>
+    <PageShell id="work/tasks">
 
       <header className="mx-auto max-w-[1100px] px-5 pt-[72px] pb-8 md:px-10">
         <p className="mb-4 text-[13px]" style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}>
@@ -81,14 +78,6 @@ export default function TasksPage() {
         </ol>
       </section>
 
-      <footer className="px-5 py-14 md:px-10" style={{ borderTop: "1px solid var(--ys-border)" }}>
-        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-6">
-          <p className="m-0" style={{ fontFamily: "var(--font-headline)", fontSize: "clamp(1.5rem,4vw,2.5rem)", lineHeight: 1.05, color: "var(--ys-text)", maxWidth: "26ch" }}>
-            Need tasks like these built, audited or delivered?
-          </p>
-          <HireLink />
-        </div>
-      </footer>
-    </main>
+    </PageShell>
   );
 }

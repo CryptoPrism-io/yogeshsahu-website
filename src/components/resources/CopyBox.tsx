@@ -24,7 +24,7 @@ export default function CopyBox({
     try {
       await navigator.clipboard.writeText(code);
     } catch {
-      /* clipboard unavailable — still show feedback */
+      /* clipboard unavailable, still show feedback */
     }
     trackEvent("copy_skill", { piece });
     setCopied(true);
@@ -68,6 +68,7 @@ export default function CopyBox({
         </button>
       </div>
       <pre
+        tabIndex={0}
         className="overflow-x-auto p-4 text-[13px] leading-[1.7]"
         style={{
           fontFamily: "var(--font-sans)",

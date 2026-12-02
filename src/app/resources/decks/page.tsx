@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/resources/decks" },
   title: "Decks & Templates",
   description:
     "Pitch deck templates, sample decks, data room checklists and one-pager structures. Being prepared for Q3 2026.",

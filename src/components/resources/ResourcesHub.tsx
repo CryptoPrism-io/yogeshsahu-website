@@ -1,7 +1,7 @@
 import ResourcesHubCards from "./ResourcesHubCards";
 
 /**
- * /resources hub — compact hero + the resource marketplace grid.
+ * /resources hub, compact hero + the resource marketplace grid.
  * Server component; the card grid is client-side only for nav_click tracking.
  */
 export default function ResourcesHub() {
@@ -20,7 +20,7 @@ export default function ResourcesHub() {
             fontFamily: "var(--font-headline)",
             color: "var(--color-ink)",
             fontSize: "clamp(32px, 5vw, 60px)",
-            lineHeight: 0.95,
+            lineHeight: 1.03,
             letterSpacing: "-0.03em",
           }}
         >
@@ -32,7 +32,7 @@ export default function ResourcesHub() {
           className="max-w-[60ch] text-[15px] leading-[1.7]"
           style={{ fontFamily: "var(--font-body)", color: "var(--color-ink-2)" }}
         >
-          Free resources for founders and builders — analytics, investors,
+          Free resources for founders and builders, analytics, investors,
           playbooks, engineering tools and more. Free to explore, copy,
           download and use.
         </p>

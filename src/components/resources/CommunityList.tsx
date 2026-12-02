@@ -136,7 +136,7 @@ export default function CommunityList({
               style={{ color: "var(--color-ink-2)" }}
             >
               Communities, podcasts, books, and conferences I actually
-              recommend — for founders and builders.
+              recommend, for founders and builders.
             </p>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function CommunityList({
             if (items.length === 0) return null;
             return (
               <div key={type}>
-                <h3
+                <h2
                   className="mb-3 text-[13px] font-bold"
                   style={{
                     fontFamily: "var(--font-headline)",
@@ -164,7 +164,7 @@ export default function CommunityList({
                   >
                     {items.length}
                   </span>
-                </h3>
+                </h2>
                 <div className="space-y-2">
                   {items.map((item) => (
                     <CommunityRow key={`${type}-${item.name}`} item={item} />
@@ -205,7 +205,7 @@ function CommunityRow({ item }: { item: CommunityItem }) {
       >
       <div className="flex-1">
         <div className="mb-1 flex flex-wrap items-center gap-2">
-          <h4
+          <h3
             className="text-[14px] font-bold"
             style={{
               fontFamily: "var(--font-headline)",
@@ -214,7 +214,7 @@ function CommunityRow({ item }: { item: CommunityItem }) {
             }}
           >
             {item.name}
-          </h4>
+          </h3>
           <span
             className="rounded px-1.5 py-0.5 text-[13px] font-sans"
             style={{

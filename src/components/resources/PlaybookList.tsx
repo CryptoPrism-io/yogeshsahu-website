@@ -106,7 +106,7 @@ export default function PlaybookList() {
               className="text-[13.5px] leading-[1.5]"
               style={{ color: "var(--color-ink-2)" }}
             >
-              Operating, fundraising, sales, hiring and mental health — playbooks
+              Operating, fundraising, sales, hiring and mental health, playbooks
               written from the mistakes I actually made. No theory. Just what
               worked, what didn&apos;t, and why.
             </p>

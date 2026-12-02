@@ -690,7 +690,7 @@ export default function InvestorDashboard({
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "80ms" }}>
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
-              Regions — Treemap
+              Regions, Treemap
             </h3>
             <button onClick={() => setFullscreenChart("treemap")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />
@@ -703,7 +703,7 @@ export default function InvestorDashboard({
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "160ms" }}>
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
-              Sectors — Packed Bubbles
+              Sectors, Packed Bubbles
             </h3>
             <button onClick={() => setFullscreenChart("bubbles")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />
@@ -716,7 +716,7 @@ export default function InvestorDashboard({
         <div className="rounded-xl border p-4" style={{ borderColor: "var(--ys-border)", background: "var(--ys-surface-strong)", animation: "ip-rise 0.4s ease-out both", animationDelay: "240ms" }}>
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-xs font-sans font-semibold" style={{ color: "var(--ys-accent-strong)" }}>
-              Cheque Size × Region — Heatmap
+              Cheque Size × Region, Heatmap
             </h3>
             <button onClick={() => setFullscreenChart("heatmap")} className="p-1 rounded hover:opacity-70 transition-opacity" style={{ color: "var(--ys-text-soft)" }} title="Fullscreen">
               <Maximize2 size={12} />

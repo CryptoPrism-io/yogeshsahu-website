@@ -55,7 +55,7 @@ export default function ProjectGallery({
           >
             <Image
               src={img.src}
-              alt={`${projectName} — ${img.caption.slice(0, 110)}`}
+              alt={`${projectName}, ${img.caption.slice(0, 110)}`}
               width={1600}
               height={isMobile ? 1067 : 900}
               loading="lazy"

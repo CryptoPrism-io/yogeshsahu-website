@@ -28,7 +28,7 @@ export default function ResourcePageHeader({
           fontFamily: "var(--font-headline)",
           color: "var(--color-ink)",
           fontSize: "clamp(28px, 4.5vw, 48px)",
-          lineHeight: 0.95,
+          lineHeight: 1.03,
           letterSpacing: "-0.02em",
         }}
       >

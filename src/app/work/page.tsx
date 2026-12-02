@@ -1,11 +1,9 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { CLUSTERS, CLUSTER_ORDER } from "@/data/clusters";
 import { getProjectsByCluster } from "@/lib/projects";
 import ClusterSection from "@/components/work/ClusterSection";
 import WorkPageHeader from "@/components/work/WorkPageHeader";
-import MobileNav from "@/components/layout/MobileNav";
-import HireLink from "@/components/work/HireLink";
+import PageShell from "@/components/site/PageShell";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Case studies in LLM training delivery and evaluation, fintech engineering, enterprise operations, and consumer & AI products.",
   openGraph: {
-    title: "Work — Yogesh Sahu",
+    title: "Work | Yogesh Sahu",
     description:
       "Case studies in LLM training delivery and evaluation, fintech engineering, enterprise operations, and consumer & AI products.",
     url: "https://yogeshsahu.xyz/work",
@@ -23,42 +21,11 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="h-dvh overflow-y-auto" style={{ background: "var(--ys-surface)" }}>
-      <div className="fixed top-4 left-4 z-50 hidden max-[767px]:block">
-        <MobileNav />
-      </div>
-      <nav
-        className="fixed top-4 left-1/2 z-50 -translate-x-1/2 inline-flex items-center gap-4 px-4 py-2"
-        style={{
-          background: "color-mix(in oklch, var(--ys-surface) 78%, transparent)",
-          backdropFilter: "blur(14px) saturate(120%)",
-          WebkitBackdropFilter: "blur(14px) saturate(120%)",
-          border: "1px solid color-mix(in oklch, var(--ys-border) 70%, transparent)",
-          borderRadius: 9999,
-          boxShadow: "0 8px 24px -12px oklch(0% 0 0 / 0.18)",
-        }}
-      >
-        <Link
-          href="/"
-          aria-label="Home"
-          className="-my-2 py-2 text-[14px] font-bold"
-          style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
-        >
-          YS.
-        </Link>
-        <span aria-hidden style={{ width: 1, height: 14, background: "var(--ys-border)" }} />
-        <Link
-          href="/work"
-          className="-my-2 py-2 text-[14px]"
-          style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
-        >
-          Work
-        </Link>
-      </nav>
+    <PageShell id="work">
 
       <WorkPageHeader />
 
-      <div className="mx-auto max-w-[1180px] px-10 pb-[100px]">
+      <div className="mx-auto max-w-[1180px] px-5 pb-[100px] md:px-10">
         {CLUSTER_ORDER.map((id) => (
           <ClusterSection
             key={id}
@@ -68,53 +35,6 @@ export default function WorkPage() {
         ))}
       </div>
 
-      <footer
-        className="px-10 py-[72px]"
-        style={{ borderTop: "1px solid var(--ys-border)" }}
-      >
-        <div className="mx-auto max-w-[1180px] grid gap-8">
-          <p
-            className="m-0"
-            style={{
-              fontFamily: "var(--font-headline)",
-              fontSize: "clamp(1.75rem, 5vw, 3.25rem)",
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-              color: "var(--ys-text)",
-              maxWidth: "28ch",
-            }}
-          >
-            Build something they&apos;ll remember.
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
-            <HireLink />
-            <Link
-              href="/resources"
-              className="text-[13px] underline underline-offset-4"
-              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-            >
-              Founder resources (8.6K+ investors)
-            </Link>
-          </div>
-          <div
-            className="flex justify-between items-baseline pt-2"
-            style={{ borderTop: "1px solid var(--ys-border)" }}
-          >
-            <span
-              className="text-[13px] font-bold"
-              style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
-            >
-              YS.
-            </span>
-            <span
-              className="text-[13px]"
-              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-            >
-              yogeshsahu.xyz
-            </span>
-          </div>
-        </div>
-      </footer>
-    </main>
+    </PageShell>
   );
 }

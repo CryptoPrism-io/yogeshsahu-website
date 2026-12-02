@@ -40,7 +40,7 @@ const STEPS = [
   {
     n: "02",
     title: "ASK",
-    line: "Ask anything about traffic, conversion, launches and drop-offs — in plain language.",
+    line: "Ask anything about traffic, conversion, launches and drop-offs, in plain language.",
   },
   {
     n: "03",
@@ -68,20 +68,20 @@ export default function AnalyticsOffer() {
         >
           Resources / AI Product Analyst
         </p>
-        <h2
+        <h1
           className="font-bold"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--color-ink)",
             fontSize: "clamp(30px, 4.5vw, 56px)",
-            lineHeight: 0.95,
+            lineHeight: 1.03,
             letterSpacing: "-0.02em",
           }}
         >
           Your analytics tell you what happened.
           <br />
-          <span style={{ color: "var(--color-accent)" }}>This tells you what to do next.</span>
-        </h2>
+          This tells you what to do next.
+        </h1>
         <p
           className="max-w-[62ch] text-[15px] leading-[1.7]"
           style={{ fontFamily: "var(--font-body)", color: "var(--color-ink-2)" }}
@@ -185,7 +185,7 @@ export default function AnalyticsOffer() {
                 Confidence
               </p>
               <p className="text-[15px] leading-[1.6]" style={{ color: "var(--color-ink)" }}>
-                Medium — hypotheses clearly separated from facts, never causality
+                Medium, hypotheses clearly separated from facts, never causality
                 from correlation.
               </p>
             </div>
@@ -244,12 +244,12 @@ export default function AnalyticsOffer() {
         >
           The offer
         </p>
-        <h3
+        <h2
           className="mt-2 text-2xl font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Looking for 3 design partners
-        </h3>
+        </h2>
         <p
           className="mt-3 max-w-[58ch] text-[14px] leading-[1.7]"
           style={{ color: "var(--color-ink-2)" }}
@@ -260,8 +260,8 @@ export default function AnalyticsOffer() {
         </p>
         <ul className="mt-4 space-y-1.5 text-[13px]" style={{ color: "var(--color-ink-2)" }}>
           <li>· A 3-week concierge pilot on your product</li>
-          <li>· A weekly product memo — what changed, why, and one experiment to run</li>
-          <li>· Ask anything, any time — plain language, no dashboard required</li>
+          <li>· A weekly product memo, what changed, why, and one experiment to run</li>
+          <li>· Ask anything, any time, plain language, no dashboard required</li>
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <a
@@ -278,11 +278,11 @@ export default function AnalyticsOffer() {
           </span>
         </div>
         <p className="mt-4 text-[13px]" style={{ color: "var(--color-ink-2)" }}>
-          Your data stays yours — cookieless tracking, self-hosted, no third-party data.
+          Your data stays yours, cookieless tracking, self-hosted, no third-party data.
         </p>
       </section>
 
-      {/* ── 5. BUILDER — install it yourself ───────────────────── */}
+      {/* ── 5. BUILDER, install it yourself ───────────────────── */}
       <section id="builder" className="scroll-mt-24 space-y-4">
         <div className="flex items-center gap-2">
           <Target size={14} style={{ color: "var(--color-accent)" }} />
@@ -293,17 +293,17 @@ export default function AnalyticsOffer() {
             Build it yourself
           </p>
         </div>
-        <h3
+        <h2
           className="text-2xl font-bold"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-ink)" }}
         >
           Want to build it yourself?
-        </h3>
+        </h2>
         <p
           className="max-w-[62ch] text-[14px] leading-[1.7]"
           style={{ color: "var(--color-ink-2)" }}
         >
-          The complete toolkit — prompt, skill file, and snippets. Works with any AI
+          The complete toolkit, prompt, skill file, and snippets. Works with any AI
           coding agent (Claude, Cursor, Copilot). Paste the full prompt into your
           agent, or download the skill and drop it into <span style={{ fontFamily: "var(--font-sans)" }}>.claude/skills/</span>.
         </p>
@@ -318,7 +318,7 @@ export default function AnalyticsOffer() {
           </div>
           <div className="lg:col-span-2">
             <CopyBox
-              label="06 · Full prompt — paste into any agent"
+              label="06 · Full prompt, paste into any agent"
               code={FULL_PROMPT}
               piece="full"
               maxHeight={380}
@@ -337,7 +337,7 @@ export default function AnalyticsOffer() {
             }}
           >
             <Download size={15} />
-            Download the toolkit (.zip) — README · SKILL.md · snippets
+            Download the toolkit (.zip), README · SKILL.md · snippets
           </a>
           <span className="text-[13px] font-sans" style={{ color: "var(--color-ink-2)" }}>
             Replace YOUR-DOMAIN with your product&apos;s domain.
@@ -350,7 +350,7 @@ export default function AnalyticsOffer() {
         className="pt-2 text-[13px] leading-[1.6]"
         style={{ fontFamily: "var(--font-sans)", color: "var(--color-ink-2)" }}
       >
-        Built on a self-hosted, cookieless stack — no consent banners, no third-party
+        Built on a self-hosted, cookieless stack, no consent banners, no third-party
         data, no dark patterns. <span style={{ color: "var(--color-accent-strong)" }}>Stop reading dashboards. Ask what happened, why it
         matters, and what to change next.</span>
       </p>

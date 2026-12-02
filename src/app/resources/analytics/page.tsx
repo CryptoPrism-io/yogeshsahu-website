@@ -4,13 +4,15 @@ import { ArrowLeft } from "lucide-react";
 import AnalyticsOffer from "@/components/resources/AnalyticsOffer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/resources/analytics" },
   title: "AI Product Analyst",
   description:
     "A lightweight AI product analyst for founders. One tracking snippet → ask questions about your product → get a weekly memo with the single highest-value experiment to run next. Live experiment, looking for 3 design partners.",
   openGraph: {
-    title: "AI Product Analyst — Yogesh Sahu",
+    images: ["/og.png"],
+    title: "AI Product Analyst | Yogesh Sahu",
     description:
-      "Your analytics tell you what happened. This tells you what to do next. A live experiment — looking for 3 design partners.",
+      "Your analytics tell you what happened. This tells you what to do next. A live experiment, looking for 3 design partners.",
     url: "https://yogeshsahu.xyz/resources/analytics",
   },
 };

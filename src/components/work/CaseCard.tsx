@@ -1,135 +1,57 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import type { Project } from "@/lib/projects";
+import Link from "next/link";
+import { projectHref, type Project } from "@/lib/projects";
 import { BRAND_SVG_MAP, BrandSvg } from "@/lib/brand-svgs";
 import { trackEvent } from "@/lib/analytics";
 
-const MotionLink = motion(Link);
-const MotionA = motion.a;
-
 export default function CaseCard({ project }: { project: Project }) {
-  const isExternalDoc = Boolean(project.htmlHref);
-  const hasInternalHref = Boolean(project.internalHref);
-  const El = isExternalDoc ? MotionA : MotionLink;
-  const linkProps = isExternalDoc
-    ? { href: project.htmlHref!, target: "_blank" as const, rel: "noopener noreferrer" }
-    : hasInternalHref
-      ? { href: project.internalHref! }
-      : { href: `/projects/${project.id}` };
-
-  return (
-    <El
-      {...linkProps}
-      onClick={() => trackEvent("project_open", { project: project.id })}
-      className="relative flex h-full flex-col overflow-hidden"
-      whileHover={{ y: -3, boxShadow: "0 24px 44px -30px rgba(42,23,15,0.5)" }}
-      whileTap={{ scale: 0.99 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      style={{
-        border: "1px solid var(--ys-hairline)",
-        background: "var(--ys-surface-strong)",
-        color: "inherit",
-      }}
-    >
-
-      {/* media */}
-      <div
-        className="relative w-full"
-        style={{ height: 180, borderBottom: "1px solid var(--ys-hairline)", background: "var(--ys-surface-muted)" }}
-      >
-        {!project.image && (
-          <div className="flex h-full w-full flex-col justify-between p-5" aria-hidden>
-            <span
-              className="text-[13px]"
-              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-            >
-              {project.statLabel}
+  const track = () => trackEvent("project_open", { project: project.id });
+  const body = (
+    <>
+      <span className="tile__cover">
+        {project.image ? (
+          <Image src={project.image} alt="" width={720} height={480} sizes="(min-width: 1024px) 360px, 100vw" loading="lazy" />
+        ) : (
+          <span className="tile__type" aria-hidden="true">
+            <b>{project.stat}</b>
+            <span>{project.statLabel}</span>
+          </span>
+        )}
+      </span>
+      <span className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[13px]" style={{ color: "var(--muted)" }}>
+        {project.tags.slice(0, 4).map((tag) => {
+          const svgSlug = BRAND_SVG_MAP[tag];
+          return (
+            <span key={tag} className="inline-flex items-center gap-1">
+              {svgSlug && <BrandSvg slug={svgSlug} alt="" />}
+              {tag}
             </span>
-            <span
-              className="font-bold leading-none"
-              style={{ fontFamily: "var(--font-headline)", fontSize: 56, letterSpacing: "-0.03em", color: "var(--ys-accent-strong)" }}
-            >
-              {project.stat}
-            </span>
-          </div>
-        )}
-        {project.image && (
-          <motion.div
-            className="h-full w-full"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Image
-              src={project.image}
-              alt={project.name}
-              fill
-              sizes="(min-width: 1024px) 360px, 100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        )}
-      </div>
-
-      {/* body */}
-      <div className="flex flex-1 flex-col" style={{ padding: 20 }}>
-        <div className="mb-3 flex flex-wrap gap-x-2 gap-y-1">
-          {project.tags.slice(0, 4).map((tag) => {
-            const svgSlug = BRAND_SVG_MAP[tag];
-            return (
-              <span
-                key={tag}
-                className="inline-flex items-center gap-1 text-[13px]"
-                style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-              >
-                {svgSlug && <BrandSvg slug={svgSlug} alt={tag} />}
-                {tag}
-              </span>
-            );
-          })}
-        </div>
-        <h3
-          className="mb-2.5 text-[21px] font-bold leading-[1.05]"
-          style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}
-        >
-          {project.name}
-        </h3>
-        <p
-          className="flex-1 text-[14px] leading-[1.5]"
-          style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
-        >
-          {project.description}
-        </p>
-        {project.image && (
-        <div
-          className="mt-[18px] flex items-baseline justify-between pt-[14px]"
-          style={{ borderTop: "1px solid var(--ys-hairline)" }}
-        >
-          <span
-            className="text-[22px] font-bold tabular-nums"
-            style={{ fontFamily: "var(--font-headline)", color: "var(--ys-accent-strong)", fontFeatureSettings: '"tnum"' }}
-          >
-            {project.stat}
-          </span>
-          <span
-            className="text-[13px]"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-          >
-            {project.statLabel}
-          </span>
-        </div>
-        )}
-        {isExternalDoc && (
-          <span
-            className="mt-2 text-[13px]"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
-          >
-            Internal tool, deep dive
-          </span>
-        )}
-      </div>
-    </El>
+          );
+        })}
+      </span>
+      <h3 className="tile__name h3">{project.name}</h3>
+      <span className="mt-2 block text-[15px] leading-[1.5]" style={{ color: "var(--muted)" }}>
+        {project.description}
+      </span>
+      <span className="mt-3 block text-[15px] font-semibold tabular-nums">
+        {project.stat} <span className="font-normal" style={{ color: "var(--muted)" }}>{project.statLabel}</span>
+      </span>
+      {project.htmlHref && (
+        <span className="mt-1 block text-[13px]" style={{ color: "var(--muted)" }}>
+          Internal tool, deep dive
+        </span>
+      )}
+    </>
+  );
+  return project.htmlHref ? (
+    <a className="tile" href={project.htmlHref} target="_blank" rel="noopener noreferrer" onClick={track}>
+      {body}
+    </a>
+  ) : (
+    <Link className="tile" href={projectHref(project)} onClick={track}>
+      {body}
+    </Link>
   );
 }
