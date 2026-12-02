@@ -16,7 +16,7 @@ export default function DecksPage() {
         style={{ borderColor: "var(--color-rule)" }}
       >
         <div
-          className="rounded-xl border px-4 py-2 text-xs font-mono uppercase tracking-widest mb-4"
+          className="border px-4 py-2 text-[13px] font-mono mb-4"
           style={{
             borderColor: "var(--color-rule)",
             color: "var(--color-accent-strong)",
@@ -27,7 +27,7 @@ export default function DecksPage() {
           Q3 2026
         </div>
         <h1
-          className="text-xl font-bold mb-2"
+          className="text-3xl font-semibold mb-2"
           style={{
             fontFamily: "var(--font-headline)",
             color: "var(--color-ink)",

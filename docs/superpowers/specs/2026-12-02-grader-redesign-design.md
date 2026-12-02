@@ -99,3 +99,15 @@ A generic model given "AI evaluation engineer portfolio" lands on dark terminal 
 
 - Desktop-OS home (dock, draggable windows) retires from the home page; the window title bar survives on inner pages. Old components stay in `src/components/{desktop,windows}` unused until the owner approves deletion.
 - Idle motion: only the running rail check breathes. Everything else is still by choice.
+
+## Build notes (2 Dec 2026)
+
+- The rail is a paper column on every home section, field bands included. The pass green fails contrast on terracotta, so the rail never sits on the field. On the field itself (hero facts, the runs band) a passed check is ink, not green.
+- One driver, `src/motion/rubric.ts`: `reach` is the furthest point the reader has scrolled to. It grades the rail, the claim line at the top of each section, the count and the footer verdict. A check never un-passes on scroll up.
+- The server renders every check as passed. That is the reduced-motion and no-JS state. With motion on, the driver resets them at boot and replays.
+- The nav is fixed. It steps aside while reading down and returns on scroll up or keyboard focus.
+- Name is set in sentence case at line-height 1.0, because the "g" of Yogesh sits over the "h" of Sahu.
+- Selected work shows six projects; the Projects grid shows the rest, so no project is listed twice.
+- Inner pages are restyled by remapping the old `--ys-*` and `--color-*` token names in `globals.css`. Their components still carry inline styles and some framer-motion (`/log`, `/resources`), wrapped in `LegacyMotion`.
+- Idle motion is the running check only. `shoot.mjs` reports `idleMotion: false` because the box is under its pixel threshold; that is the decision above, not a miss.
+- `src/data/investors.json` keeps its dashes: it is third-party directory data and the grep-guard baseline pins its lines.

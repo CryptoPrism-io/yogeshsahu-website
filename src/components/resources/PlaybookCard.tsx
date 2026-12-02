@@ -14,29 +14,29 @@ interface PlaybookCardProps {
 
 const categoryAccent: Record<string, { bg: string; text: string; border: string }> = {
   operating: {
-    bg: "rgba(11, 141, 128, 0.08)",
+    bg: "transparent",
     text: "var(--color-accent-strong)",
-    border: "rgba(11, 141, 128, 0.3)",
+    border: "var(--line-strong)",
   },
   hiring: {
-    bg: "rgba(74, 125, 165, 0.08)",
-    text: "#4a7da5",
-    border: "rgba(74, 125, 165, 0.3)",
+    bg: "transparent",
+    text: "var(--ink)",
+    border: "var(--line-strong)",
   },
   fundraising: {
-    bg: "color-mix(in oklch, var(--color-accent) 8%, transparent)",
+    bg: "transparent",
     text: "var(--color-accent-strong)",
-    border: "rgba(207, 79, 39, 0.3)",
+    border: "var(--line-strong)",
   },
   sales: {
-    bg: "rgba(168, 79, 45, 0.08)",
+    bg: "transparent",
     text: "var(--color-accent)",
-    border: "rgba(168, 79, 45, 0.3)",
+    border: "var(--line-strong)",
   },
   "mental-health": {
-    bg: "rgba(140, 110, 80, 0.08)",
-    text: "#8c6e50",
-    border: "rgba(140, 110, 80, 0.3)",
+    bg: "transparent",
+    text: "var(--ink)",
+    border: "var(--line-strong)",
   },
 };
 

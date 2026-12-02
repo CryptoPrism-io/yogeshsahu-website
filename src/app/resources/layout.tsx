@@ -1,13 +1,5 @@
-import type { Metadata } from "next";
 import LegacyMotion from "@/components/site/LegacyMotion";
 import PageShell from "@/components/site/PageShell";
-
-export const metadata: Metadata = {
-  title: "Resources",
-  description:
-    "Free resources for founders and builders: analytics, 8,600+ investors, playbooks, engineering toolkit, deck templates and community.",
-  openGraph: { images: ["/og.png"] },
-};
 
 export default function ResourcesLayout({
   children,

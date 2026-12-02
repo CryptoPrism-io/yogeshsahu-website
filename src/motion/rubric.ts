@@ -37,9 +37,11 @@ export function startRubric() {
 
     const rail = document.querySelector<HTMLElement>('[data-rail]');
     if (!rail) return;
-    const checks = [...rail.querySelectorAll<HTMLElement>('[data-check]')];
-    const fills = checks.map((c) => c.querySelector<HTMLElement>('.check__fill'));
-    const sections = checks.map((c) => document.getElementById(c.dataset.check!));
+    const ids = [...rail.querySelectorAll<HTMLElement>('[data-check]')].map((c) => c.dataset.check!);
+    // Every element that shows a check: the rail entry plus the claim line at the top of its section.
+    const views = ids.map((id) => [...document.querySelectorAll<HTMLElement>(`[data-check="${id}"]`)]);
+    const fills = views.map((v) => v.map((c) => c.querySelector<HTMLElement>('.check__fill')));
+    const sections = ids.map((id) => document.getElementById(id));
     const count = rail.querySelector('[data-rail-count]');
     const verdict = document.querySelector<HTMLElement>('[data-verdict]');
     const verdictCount = verdict?.querySelector('[data-verdict-count]');
@@ -60,19 +62,20 @@ export function startRubric() {
       const breath = 0.5 + 0.5 * Math.sin(time * 2.4);
       let n = 0;
       marks.forEach((m, i) => {
-        const check = checks[i];
-        const fill = fills[i];
-        setState(check, m.state);
-        check.classList.toggle('is-current', m.state === 'running');
         if (m.state === 'pass') n++;
-        if (!fill) return;
-        if (m.state === 'running') {
-          fill.style.transform = `scaleX(${(0.12 + 0.8 * m.progress).toFixed(3)})`;
-          fill.style.opacity = (0.45 + 0.55 * breath).toFixed(3);
-        } else if (fill.style.transform) {
-          fill.style.transform = '';
-          fill.style.opacity = '';
-        }
+        views[i].forEach((check, k) => {
+          setState(check, m.state);
+          check.classList.toggle('is-current', m.state === 'running');
+          const fill = fills[i][k];
+          if (!fill) return;
+          if (m.state === 'running') {
+            fill.style.transform = `scaleX(${(0.12 + 0.8 * m.progress).toFixed(3)})`;
+            fill.style.opacity = (0.45 + 0.55 * breath).toFixed(3);
+          } else if (fill.style.transform) {
+            fill.style.transform = '';
+            fill.style.opacity = '';
+          }
+        });
       });
       if (n === passed) return;
       passed = n;

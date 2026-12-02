@@ -42,8 +42,7 @@ export default function ResourcePageHeader({
       </p>
       <Link
         href="/resources"
-        className="inline-flex items-center gap-1.5 text-[13px] font-sans font-semibold transition-colors"
-        style={{ color: "var(--color-ink-2)" }}
+        className="draw draw--rest gap-1.5 text-[14px]"
       >
         <ArrowLeft size={12} />
         Back to Resources

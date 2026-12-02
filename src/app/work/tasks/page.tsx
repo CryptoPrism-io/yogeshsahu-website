@@ -32,9 +32,10 @@ export default function TasksPage() {
   return (
     <PageShell id="work/tasks">
 
-      <header className="mx-auto max-w-[1100px] px-5 pt-[72px] pb-8 md:px-10">
-        <p className="mb-4 text-[13px]" style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}>
-          <Link href="/work" style={{ color: "inherit" }}>Work</Link>&nbsp;&nbsp;/&nbsp;&nbsp;Delivered tasks
+      <header className="mx-auto max-w-[1100px] px-5 pt-10 pb-8 md:px-10">
+        <p className="mb-2 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
+          <Link href="/work" className="draw draw--rest">Work</Link>
+          <span aria-hidden="true">/</span> Delivered tasks
         </p>
         <h1
           className="font-bold"

@@ -214,8 +214,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
         </div>
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 text-xs font-sans font-bold hover:underline shrink-0"
-          style={{ color: "var(--ys-highlight)" }}
+          className="draw draw--rest shrink-0 gap-1.5 text-[14px]"
         >
           View Case Studies & Deliverables <ArrowRight size={14} />
         </Link>
@@ -446,6 +445,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
             </span>
             <input
               type="range"
+              aria-label="Minimum enrichment score"
               min={0}
               max={100}
               step={5}

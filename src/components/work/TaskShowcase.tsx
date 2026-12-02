@@ -54,7 +54,7 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={`${t.id}-panel`}
-        className="focus-ring grid w-full items-center gap-x-5 gap-y-2 py-5 text-left md:grid-cols-[40px_1fr_170px_120px]"
+        className="entry grid w-full items-center gap-x-5 gap-y-2 py-5 text-left md:grid-cols-[40px_1fr_170px_120px]"
         style={{ background: "none", border: "none", cursor: "pointer" }}
       >
         <span aria-hidden className="hidden md:block" style={{ fontFamily: BODY, fontSize: 12, color: "var(--ys-text-soft)" }}>
@@ -64,7 +64,7 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
           <span className="block" style={{ fontFamily: BODY, fontSize: 13.5, color: "var(--ys-accent-strong)" }}>
             {t.domain}, {t.role.toLowerCase()}
           </span>
-          <span className="mt-1 block" style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 21, lineHeight: 1.15, color: "var(--ys-text)" }}>
+          <span className="entry__title mt-1 block" style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 21, lineHeight: 1.15, color: "var(--ys-text)" }}>
             {t.title}
           </span>
         </span>

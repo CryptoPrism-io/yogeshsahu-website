@@ -16,24 +16,24 @@ const TYPE_COLORS: Record<
   { bg: string; text: string; border: string }
 > = {
   community: {
-    bg: "rgba(11, 141, 128, 0.1)",
+    bg: "transparent",
     text: "var(--color-accent-strong)",
-    border: "rgba(11, 141, 128, 0.3)",
+    border: "var(--line-strong)",
   },
   podcast: {
-    bg: "rgba(74, 125, 165, 0.1)",
-    text: "#4a7da5",
-    border: "rgba(74, 125, 165, 0.3)",
+    bg: "transparent",
+    text: "var(--ink)",
+    border: "var(--line-strong)",
   },
   book: {
-    bg: "rgba(207, 79, 39, 0.1)",
+    bg: "transparent",
     text: "var(--color-accent-strong)",
-    border: "rgba(207, 79, 39, 0.3)",
+    border: "var(--line-strong)",
   },
   conference: {
-    bg: "rgba(140, 110, 80, 0.1)",
-    text: "#8c6e50",
-    border: "rgba(140, 110, 80, 0.3)",
+    bg: "transparent",
+    text: "var(--ink)",
+    border: "var(--line-strong)",
   },
 };
 

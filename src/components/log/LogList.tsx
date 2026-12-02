@@ -27,13 +27,10 @@ export default function LogList() {
     return true;
   });
 
-  const thinkingCount = posts.filter((p) => p.kind === "thinking").length;
-  const journalCount = posts.filter((p) => p.kind === "journal").length;
-
   return (
     <>
 
-      <div className="mx-auto max-w-[820px] px-5 pt-24 pb-16">
+      <div className="mx-auto max-w-[820px] px-5 pt-14 pb-16">
         <Reveal delay={0}>
           <p
             className="mb-2 text-[13px] font-bold"
@@ -69,7 +66,7 @@ export default function LogList() {
             style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
           >
             {posts.length} posts · Subscribe via{" "}
-            <a href="/log/rss.xml" style={{ color: "var(--ys-accent-strong)", textDecoration: "underline" }}>
+            <a href="/log/rss.xml" className="draw draw--rest">
               RSS
             </a>
           </p>
@@ -90,7 +87,7 @@ export default function LogList() {
             All ({posts.length})
           </button>
           {(["thinking", "journal", "review"] as PostKind[]).map((kind) => {
-            const count = kind === "thinking" ? thinkingCount : journalCount;
+            const count = posts.filter((p) => p.kind === kind).length;
             const active = kindFilter === kind;
             return (
               <button
@@ -171,7 +168,7 @@ export default function LogList() {
                   <Link
                     href={`/log/${post.slug}`}
                     style={{ textDecoration: "none", color: "inherit" }}
-                    className="block transition-opacity hover:opacity-80"
+                    className="entry block"
                     onClick={() => trackEvent("journal_read", { post: post.slug })}
                   >
                     <article className="border-t pt-6" style={{ borderColor: "var(--ys-border)" }}>
@@ -208,7 +205,7 @@ export default function LogList() {
                         </span>
                       </div>
                       <h2
-                        className="mb-3 font-bold leading-[1.1]"
+                        className="entry__title mb-3 font-bold leading-[1.1]"
                         style={{
                           fontFamily: "var(--font-headline)",
                           color: "var(--ys-text)",

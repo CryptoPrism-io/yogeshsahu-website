@@ -22,8 +22,7 @@ export default function AnalyticsPage() {
     <div className="space-y-8 pb-12">
       <Link
         href="/resources"
-        className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] transition-colors"
-        style={{ color: "var(--color-ink-2)" }}
+        className="draw draw--rest gap-1.5 text-[14px]"
       >
         <ArrowLeft size={12} />
         Back to Resources

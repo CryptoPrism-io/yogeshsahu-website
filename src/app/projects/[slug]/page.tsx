@@ -85,7 +85,7 @@ export default async function ProjectPage({
         >
           {project.tagline}
         </p>
-        <div className="mb-14 flex flex-wrap items-stretch gap-3.5">
+        <div className="mb-14 flex flex-wrap items-center gap-3.5">
           <div
             className="border px-[22px] py-4"
             style={{
@@ -119,13 +119,7 @@ export default async function ProjectPage({
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center border px-[26px] text-[13px] transition-colors hover:opacity-80"
-              style={{
-                fontFamily: "var(--font-sans)",
-                borderColor: "var(--ys-btn-accent-border)",
-                background: "var(--ys-btn-accent-bg)",
-                color: "var(--ys-accent-strong)",
-              }}
+              className="btn btn--ghost"
             >
               Live App
             </a>
@@ -135,12 +129,7 @@ export default async function ProjectPage({
               href={project.githubHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center border px-[26px] text-[13px] transition-colors hover:opacity-80"
-              style={{
-                fontFamily: "var(--font-sans)",
-                borderColor: "var(--ys-border)",
-                color: "var(--ys-text)",
-              }}
+              className="btn btn--ghost"
             >
               View Source
             </a>
@@ -151,13 +140,7 @@ export default async function ProjectPage({
                 href={project.reportHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center border px-[26px] text-[13px] transition-colors hover:opacity-80"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  borderColor: "var(--ys-btn-teal-border)",
-                  background: "var(--ys-btn-teal-bg)",
-                  color: "var(--ys-highlight)",
-                }}
+                className="btn btn--ghost"
               >
                 Deep Dive
               </a>

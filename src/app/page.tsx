@@ -37,15 +37,24 @@ const claim = (id: string) => RUBRIC.find((c) => c.id === id)!;
 /** First sentence of a longer description, for one-line rows. */
 const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s+[A-Z]|$)/)?.[0] ?? text;
 
+/** The claim line that opens a section. The rubric driver keeps it in step with the rail. */
+function Claim({ id }: { id: string }) {
+  const n = RUBRIC.findIndex((c) => c.id === id) + 1;
+  return (
+    <p className="sec__claim check" data-check={id} data-live data-state="pass">
+      <CheckBox />
+      <span>
+        Check {n} of {RUBRIC.length}: {claim(id).claim.toLowerCase()}
+      </span>
+      <CheckStatus state="pass" />
+    </p>
+  );
+}
+
 function SectionHead({ id, title, lede }: { id: string; title: string; lede?: string }) {
-  const check = claim(id);
-  const n = RUBRIC.indexOf(check) + 1;
   return (
     <header className="sec__head">
-      <p className="sec__claim">
-        <span className="check__box" aria-hidden="true" />
-        Check {n} of {RUBRIC.length}: {check.claim.toLowerCase()}
-      </p>
+      <Claim id={id} />
       <h2 className="h2">{title}</h2>
       {lede && <p className="lede">{lede}</p>}
     </header>
@@ -171,10 +180,7 @@ export default function Home() {
           <section id="runs" className="sec runs on-field">
             <div className="runs__body">
               <div className="runs__copy">
-                <p className="sec__claim">
-                  <span className="check__box" aria-hidden="true" />
-                  Check 3 of {RUBRIC.length}: {claim("runs").claim.toLowerCase()}
-                </p>
+                <Claim id="runs" />
                 <h2 className="h2">
                   {SHOWCASE_TASKS.length === 10 ? "Ten" : SHOWCASE_TASKS.length} tasks built to be hard. A frontier model fully passed{" "}
                   {passes} of {runs.length} runs.

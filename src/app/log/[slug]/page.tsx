@@ -49,11 +49,10 @@ export default async function LogPostPage({
   return (
     <PageShell id={`log/${post.slug}`}>
 
-      <article className="mx-auto max-w-[760px] px-5 pt-24 pb-16">
+      <article className="mx-auto max-w-[760px] px-5 pt-12 pb-16">
         <Link
           href="/log"
-          className="mb-8 inline-block text-[13px] transition-opacity hover:opacity-60"
-          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
+          className="draw draw--rest mb-6 text-[14px]"
         >
           ← Log
         </Link>
@@ -133,8 +132,7 @@ export default async function LogPostPage({
           {prev ? (
             <Link
               href={`/log/${prev.slug}`}
-              className="transition-opacity hover:opacity-70"
-              style={{ textDecoration: "none", color: "inherit" }}
+              className="entry"
             >
               <span
                 className="block text-[13px]"
@@ -143,7 +141,7 @@ export default async function LogPostPage({
                 ← Older
               </span>
               <span
-                className="mt-1 block font-bold"
+                className="entry__title mt-1 block font-bold"
                 style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)", fontSize: 16, lineHeight: 1.2, letterSpacing: "-0.01em" }}
               >
                 {prev.title}
@@ -155,8 +153,7 @@ export default async function LogPostPage({
           {next && (
             <Link
               href={`/log/${next.slug}`}
-              className="transition-opacity hover:opacity-70 sm:text-right"
-              style={{ textDecoration: "none", color: "inherit" }}
+              className="entry sm:text-right"
             >
               <span
                 className="block text-[13px]"
@@ -165,7 +162,7 @@ export default async function LogPostPage({
                 Newer
               </span>
               <span
-                className="mt-1 block font-bold"
+                className="entry__title mt-1 block font-bold"
                 style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)", fontSize: 16, lineHeight: 1.2, letterSpacing: "-0.01em" }}
               >
                 {next.title}
