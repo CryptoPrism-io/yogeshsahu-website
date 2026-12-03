@@ -18,28 +18,39 @@ export interface HubRow {
 export default function ResourcesHubCards({ rows }: { rows: HubRow[] }) {
   return (
     <ul className="res" data-stagger>
-      {rows.map((r) => (
-        <li key={r.href}>
-          <Link
-            href={r.href}
-            className="res__row"
-            onClick={() => trackEvent("nav_click", { destination: r.href.replace("/resources/", "resources:") })}
-          >
+      {rows.map((r) => {
+        const body = (
+          <>
             <div className="res__head">
               <h2 className="res__title m-0">{r.title}</h2>
-              <span className="check res__check" data-state={r.live ? "pass" : "pending"}>
+              <span className="check rowcheck res__check" data-state={r.live ? "pass" : "pending"}>
                 <CheckBox />
                 <span className="check__status mono">{r.live ? "live" : "pending"}</span>
               </span>
             </div>
             <p className="res__desc">{r.description}</p>
             <span className="res__count tabular-nums">{r.note}</span>
-            <span className="res__go" aria-hidden="true">
-              &rarr;
-            </span>
-          </Link>
-        </li>
-      ))}
+          </>
+        );
+        return (
+          <li key={r.href}>
+            {r.live ? (
+              <Link
+                href={r.href}
+                className="res__row flood"
+                onClick={() => trackEvent("nav_click", { destination: r.href.replace("/resources/", "resources:") })}
+              >
+                {body}
+                <span className="res__go" aria-hidden="true">
+                  &rarr;
+                </span>
+              </Link>
+            ) : (
+              <div className="res__row res__row--off">{body}</div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
