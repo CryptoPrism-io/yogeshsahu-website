@@ -70,7 +70,7 @@ We rolled this out to every repo with a schedule trigger. But the deeper lesson 
   },
   {
     slug: "append-vs-upsert-duplicate-key-violations",
-    title: "Append vs Upsert: duplicate key violations in time-series pipelines",
+    title: "Append vs upsert: duplicate key violations in time-series pipelines",
     date: "2026-05-28",
     tags: ["Database", "Data Engineering"],
     excerpt: "A 9% failure rate traced to writing to two databases with different write strategies.",

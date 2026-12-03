@@ -148,7 +148,7 @@ async function composePost(activity, themes, model) {
     ? `\nAlso here is the anonymized journal summary from the founder's reflection app for the same week (themes + mood only, no private text):\n\n${JSON.stringify(themes, null, 2)}\n\nIf provided, weave a brief "Reflection" line into the post using the mood/themes. Never invent journal content if absent.`
     : "";
 
-  const prompt = `You are writing a "Week in Review" post for a founder's portfolio site (yogeshsahu.xyz). The voice is candid, technical, and direct — short paragraphs, no hype, first person. This is a public post on a personal site, so keep it professional but human.
+  const prompt = `You are writing a "Week in Review" post for a founder's portfolio site (yogeshsahu.xyz). The voice is candid, technical and direct: short sentences, plain words, no hype, first person, no em or en dashes. This is a public post on a personal site, so keep it professional but human.
 
 Here is the raw GitHub activity from the last 7 days across the ${OWNER} repos:
 
@@ -157,15 +157,15 @@ ${themesSection}
 
 Write the post body in plain text with \\n\\n paragraph breaks. Structure it like:
 1. One-paragraph opening: what the week was about in aggregate.
-2. "Shipped" — the merged PRs / notable commits, grouped by repo.
-3. "In progress" — open work.
-4. One-line closing about next week.
-${themes ? "5. Optionally a one-line \"Reflection\" using the journal mood/themes above." : ""}
+2. "Shipped": the merged PRs, grouped by repo. Leave out automated commits (banner dates, scheduled fetches, keep-alives).
+3. "In progress": open work, only if you can name it.
+Do not add a closing line about next week, and never write about what the activity data does not include.
+${themes ? "4. Optionally a one-line \"Reflection\" using the journal mood/themes above." : ""}
 
 Then output a JSON object with these fields (NO markdown, raw JSON only):
 {
   "slug": "week-${String(weekNum).padStart(2, "0")}-review",
-  "title": "Week ${weekNum} — <short human summary>",
+  "title": "Week ${weekNum}: <short summary in sentence case>",
   "date": "${iso}",
   "tags": ["Review"],
   "excerpt": "<one sentence>",
