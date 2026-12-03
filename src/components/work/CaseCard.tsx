@@ -10,7 +10,7 @@ export default function CaseCard({ project }: { project: Project }) {
   const track = () => trackEvent("project_open", { project: project.id });
   const body = (
     <>
-      <Cover p={project} width={720} height={480} sizes="(min-width: 1024px) 360px, 100vw" />
+      <Cover p={project} width={720} height={480} sizes="(min-width: 1024px) 360px, 100vw" cta={project.htmlHref ? "Open the deep dive" : "Read the case study"} />
       <span className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[13px]" style={{ color: "var(--muted)" }}>
         {project.tags.slice(0, 4).map((tag) => {
           const svgSlug = BRAND_SVG_MAP[tag];

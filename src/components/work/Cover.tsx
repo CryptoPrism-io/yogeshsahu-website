@@ -61,18 +61,30 @@ export function Drawn({ p, figureOnly = false }: { p: Project; figureOnly?: bool
   return <span className="tile__title">{noBreak(p.name)}</span>;
 }
 
+/** The bar that floods across the foot of a cover when its card is hovered or focused. */
+function Cta({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <span className="tile__cta mono" aria-hidden="true">
+      {text} <span className="tile__arrow">&rarr;</span>
+    </span>
+  );
+}
+
 /** A project's cover: one readable detail of a real screenshot when one was cut, otherwise the drawn cover. */
-export default function Cover({ p, width, height, sizes }: { p: Project; width: number; height: number; sizes: string }) {
+export default function Cover({ p, width, height, sizes, cta }: { p: Project; width: number; height: number; sizes: string; cta?: string }) {
   if (p.thumb) {
     return (
       <span className="tile__cover">
         <Image src={p.thumb} alt="" width={width} height={height} sizes={sizes} loading="lazy" />
+        <Cta text={cta} />
       </span>
     );
   }
   return (
     <span className="tile__cover tile__cover--drawn" aria-hidden="true">
       <Drawn p={p} />
+      <Cta text={cta} />
     </span>
   );
 }
