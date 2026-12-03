@@ -129,7 +129,7 @@ Next week I’ll keep the automation pipeline stable and begin integrating addit
     title: "Week 41: Moving two apps off Firebase and onto AWS",
     date: "2026-10-16",
     tags: ["Review"],
-    excerpt: "A quiet commit week on the surface, but two merged PRs moved pratyaksha and Polymind fully onto AWS.",
+    excerpt: "Two merged PRs moved pratyaksha and Polymind fully onto AWS.",
     readTime: 2,
     body: `Week 41 was an infrastructure week. Two merged PRs moved two products off Firebase and onto AWS.
 

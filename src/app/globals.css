@@ -662,8 +662,6 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .prose li li { position: relative; padding-left: 18px; }
 .prose li li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--ink); }
 
-/* Dense lists (/work tiles, /work/tasks rows): small secondary text sits a step darker than muted. */
-
 /* /work: one graded section per cluster. */
 .cluster-sec { margin-top: 64px; }
 .cluster-sec:first-child { margin-top: 0; }
@@ -689,6 +687,49 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 /* A row's own check: empty at rest, half filled (running) while the row is hovered or focused. */
 .rowcheck { margin-right: 0.5em; vertical-align: 0.06em; }
 .rowcheck .check__fill { transition: transform var(--d-m) var(--ease); }
+/* Pinned panels (the /log filter rail, the case-page rubric): on desktop they stick under the strip and ride up with it. */
+@media (min-width: 1024px) {
+  .pinned { position: sticky; top: calc(var(--nav-h) + 44px + 24px); transition: translate var(--d-m) var(--ease); }
+  html.nav-away .pinned { translate: 0 calc(-1 * var(--nav-h)); }
+}
+
+/* /log: the list on the left, a filter rail on the right that stays in view. On phones the rail sits on top and tags fold away. */
+.feed { display: grid; gap: 32px; }
+.feed__eyebrow { margin: 0 0 8px; font-size: var(--t-ui); font-weight: 600; }
+.feed__title { margin: 0 0 12px; font-size: clamp(36px, 5.6vw, 72px); font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; }
+.feed__head .lede { font-size: 17px; line-height: 1.6; }
+.feed__count { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: var(--t-ui); }
+.feed__label { margin: 0 0 10px; font-size: var(--t-ui); font-weight: 600; }
+.feed__label--tags { display: none; }
+.feed__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.feed__tags { display: none; }
+.feed__tags.is-open { display: flex; }
+.feed__toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 0;
+  border: 0; border-block: 1px solid var(--line-strong); background: none; color: var(--ink); cursor: pointer;
+  font: 600 var(--t-ui) / 1.2 var(--f-sans);
+}
+.feed__chev { width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate var(--d-s) var(--ease); }
+.feed__toggle[aria-expanded="true"] .feed__chev { rotate: 225deg; translate: 0 2px; }
+.feed__rss { margin: 0; color: var(--muted); font-size: var(--t-ui); }
+.feed__list { display: grid; border-bottom: 1px solid var(--line-strong); }
+.feed__entry { display: block; padding: 24px 0; border-top: 1px solid var(--line-strong); color: inherit; text-decoration: none; }
+.feed__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--muted); font-size: var(--t-ui); }
+.feed__kind { display: inline-grid; place-items: center; width: 20px; height: 20px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 700; }
+.feed__entry-title { margin: 0 0 12px; font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.feed__excerpt { margin: 0 0 12px; max-width: 62ch; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.feed__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.feed__chips span { padding: 2px 6px; border: 1px solid var(--line-strong); font-size: 13px; }
+.feed__empty { margin: 0; padding: 48px 0; color: var(--muted); text-align: center; }
+@media (min-width: 1024px) {
+  .feed { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "head ." "list rail"; gap: 40px 72px; }
+  .feed__head { grid-area: head; }
+  .feed__list { grid-area: list; align-self: start; }
+  .feed__rail { grid-area: rail; }
+  .feed__toggle { display: none; }
+  .feed__label--tags { display: block; }
+  .feed__tags { display: flex; }
+}
 /* Filter pills (/log): ink floods in from the left on hover; the pressed one stays flooded. */
 .filter {
   min-height: 32px; padding: 4px 14px; border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer;
