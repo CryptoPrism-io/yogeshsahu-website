@@ -23,10 +23,10 @@ export const gradingAtScale: CaseStudyContent = {
     ],
     checksTitle: 'What fails a grader',
     checks: [
-      { label: 'Would a wrong or lazy answer still pass?', verdict: 'weak', state: 'fail' },
-      { label: 'Does the task text reveal the check?', verdict: 'leaky', state: 'fail' },
+      { label: 'A wrong or lazy answer still passes', verdict: 'weak', state: 'fail' },
+      { label: 'The task text reveals the check', verdict: 'leaky', state: 'fail' },
     ],
-    caption: 'A yes to either question sends the grader back for fixing.',
+    caption: 'Either finding sends the grader back for fixing.',
   },
   sections: [
     {

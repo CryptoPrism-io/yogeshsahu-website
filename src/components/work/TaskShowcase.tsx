@@ -54,7 +54,7 @@ function TaskRow({ t, n }: { t: ShowcaseTask; n: number }) {
         <span className="flex items-center gap-3">
           <ScoreBar scores={t.modelScores} />
           <span style={{ fontFamily: BODY, fontSize: 13, color: "var(--ys-text)" }}>
-            <span className="sr-only">Full passes: </span>
+            <span className="sr-only">Task {String(n).padStart(2, "0")} full passes: </span>
             {passes}/4
           </span>
         </span>

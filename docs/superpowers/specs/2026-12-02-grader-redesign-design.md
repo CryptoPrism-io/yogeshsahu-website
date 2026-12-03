@@ -130,3 +130,14 @@ A generic model given "AI evaluation engineer portfolio" lands on dark terminal 
 - A weekly review with nothing but automated or keep-alive commits carries `maintenanceOnly: true`. Its page still builds, with noindex. `/log`, both feeds and the sitemap read `listedPosts` and leave it out. The weekly bot now sets the flag itself.
 - Log posts render through `src/lib/post-body.ts`: "Shipped" and "In progress" are h2 headings and what sits under them is a list.
 - Small secondary text in dense lists (`.dense`: /work tiles, /work/tasks) uses `#46372d`, a step darker than muted.
+
+## Build notes, pass 4 (3 Dec 2026)
+
+- A tile cover is one readable detail of a screenshot, not the whole screen. `scripts/make-thumbs.mjs` holds the crop table and writes `public/images/thumbs/<id>.webp` (960x640). A project sets `thumb` to use one. With no `thumb` it gets the drawn cover, even if it has an `image` for its case page.
+- Counts in claim lines and intros are computed from `src/lib/projects.ts`. A /work claim names its group, then its count.
+- A case study with no screenshot carries an `exhibit` in its data: stages, an optional rubric and a caption. `components/work/Exhibit.tsx` draws it. It may only use words and numbers already in that study.
+- List rows share one hover: the paper flood from the left (`.task-row`, `.flood`, `.row`) and a row check that half fills while the row is hovered or focused (`.rowcheck`). The row check is not graded by the driver.
+- Filters are `.filter` pills with `aria-pressed`. Hover floods ink from the left.
+- The curtain names the destination path and runs a check on it: pending while it closes, running once it has. The path is set by `playLeave(path)`.
+- Body copy on inner pages is 16 px or more. Labels, meta lines and tables may stay at 13 to 14 px.
+- Code on phones wraps (`.page pre`, below 720 px).
