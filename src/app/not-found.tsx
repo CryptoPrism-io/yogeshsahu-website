@@ -9,16 +9,26 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** What the site checked before showing this page. Both are true of any address that lands here. */
+const CHECKS = ["A page exists at this address", "A redirect exists for this address"];
+
 export default function NotFound() {
   return (
     <>
       <TitleStrip id="404" state="fail" />
       <main id="main-content" tabIndex={-1} className="page lost">
         <h1 className="lost__title">Task not found.</h1>
-        <p className="check lost__result mono" data-state="fail">
-          <CheckBox />
-          <span>0 of 1 checks passed.</span>
-          <CheckStatus state="fail" />
+        <ol className="lost__checks" aria-label="Checks run on this address">
+          {CHECKS.map((label) => (
+            <li key={label} className="check lost__check" data-state="fail">
+              <CheckBox />
+              <span className="lost__label">{label}</span>
+              <CheckStatus state="fail" />
+            </li>
+          ))}
+        </ol>
+        <p className="lost__result mono">
+          0 of {CHECKS.length} checks passed.
         </p>
         <nav className="lost__links" aria-label="Ways back">
           <Link href="/" className="btn">

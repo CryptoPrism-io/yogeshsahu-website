@@ -130,8 +130,8 @@ export default function LogList() {
                   <span className="check__status mono">{post.kind}</span>
                 </span>
                 <span>{post.date}</span>
-                {post.mood && <span>mood: {post.mood}</span>}
                 <span>{post.readTime} min read</span>
+                {post.mood && <span className="feed__mood">mood: {post.mood}</span>}
               </p>
               <h2 className="entry__title feed__entry-title">{post.title}</h2>
               <p className="feed__excerpt">{post.excerpt}</p>
