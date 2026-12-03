@@ -383,6 +383,74 @@ The round 3 reviewer flagged these for later:
 - code is cut off on phones on one Resources page
 - the "72 PB" figure in one log post was questioned; the owner confirmed it is correct
 
+## Phase 6. Round 4 fixes (3 Dec)
+
+Branch `redesign/grader-pass4`, commits `6327be4` and `64cb1e4`. The follow-up reworded the grading-at-scale exhibit rubric as findings and gave each task count a screen-reader label naming its task.
+
+### 6.1 /work claim lines say what they count
+- **What.**
+  - Each claim line now names its group: "Check 2 of 5: Fintech Engineering, 5 case studies". It used to read "Check 2 of 5: 5 case studies".
+  - The page intro starts with the total: "23 case studies in 5 groups, from LLM training delivery, applied AI products and fintech data."
+- **Why.** The reviewer read "Check 1 of 5: 3 case studies" as a count for the whole page, then saw sections with 5 and 7. The counts were right. The wording was not clear.
+- **How.**
+  - `src/components/work/ClusterSection.tsx` and `WorkPageHeader.tsx`.
+  - `src/lib/projects.ts` gains `plural()` and `clusteredProjects`. Every number comes from the project list. Group counts are 3, 5, 5, 3 and 7, which add up to 23.
+
+### 6.2 Readable project covers
+- **What.**
+  - Eleven tiles show one readable detail of the product instead of a whole site screenshot. Examples: the Exchange Inflow chart, the High Momentum table, the per-coin bar chart, the invoice table.
+  - CryptoPrism News Fetcher has no usable screen, so it draws its stages: News sentiment, Spot trading decisions, Binance API.
+  - The empty band under covers on phones is gone.
+- **Why.** Covers were 1600 px screenshots cropped at the sides, so text read "native Crypto alytics". On a slow phone the large files were still loading when the page was seen, which left a blank band.
+- **How.**
+  - `scripts/make-thumbs.mjs` cuts one 3:2 region from each screenshot and writes `public/images/thumbs/<id>.webp` at 960x640, quality 80. Files are 11 to 32 KB. The crop table is in the script.
+  - `Project` gains `thumb`. `Cover.tsx` and the home preview card read `thumb`, not `image`. The cover box keeps `aspect-ratio: 3 / 2` and `object-fit: cover`.
+  - Case pages still show the full screenshots.
+
+### 6.3 A drawn exhibit on the three AI training case studies
+- **What.** Each page has an "Exhibit" under the hero: the method as numbered stages on one line, then a rubric box where the study has one.
+  - Delivery engine, "One path for every package": Proposal, Packaging standard, QA gates, Handoffs, Final deliverable.
+  - Grading at scale, "Two questions for every grading criterion": Sample, Ask, Group, Sweep. Rubric "What fails a grader": "A wrong or lazy answer still passes" (weak), "The task text reveals the check" (leaky).
+  - Hardening RL tasks, "Close the shortcut, keep the goal": Run, Watch, Close, Keep, Check. Rubric "Second review on hidden grading checks" with three passed lines.
+- **Why.** These three pages were text only. The other twelve case studies already carry real screenshots, so they were left alone.
+- **How.**
+  - `Exhibit` type in `src/data/case-studies/types.ts`, data in the three study files, `src/components/work/Exhibit.tsx`, styles under `.exhibit` in `globals.css`.
+  - Every word is taken from that study's own Method, Result or lens text. The only number is "10,000+ tasks delivered", which the study already states.
+  - Stages run across on desktop and down on phones. A failed check draws a struck box.
+
+### 6.4 Code wraps on phones
+- **What.** Code boxes on `/resources/analytics` wrap inside the box below 720 px, at 12 px mono.
+- **Why.** Long lines ran off the right edge with no sign that they scrolled.
+- **How.** `.page pre` in `globals.css`: `white-space: pre-wrap; overflow-wrap: anywhere`.
+
+### 6.5 Rows and filters answer the pointer
+- **What.**
+  - Home "Selected work" rows and `/log` rows flood with the paper tint, like task rows. Each has a small check box that half fills ("running") on hover or focus.
+  - `/log` filters are pills. Ink floods in from the left on hover. The chosen one stays filled and shows a ring on hover.
+- **Why.** The reviewer could barely see these hovers.
+- **How.** `.flood`, `.rowcheck` and `.filter` in `globals.css`. `LogList.tsx` has one `Filter` button with `aria-pressed`, replacing four copies with inline styles.
+
+### 6.6 Smaller fixes
+- Body copy on inner pages is at least 16 px: /work tile text, the log intro and excerpts, /work/tasks notes and panels, case-study callouts, resource descriptions.
+- `/work/tasks` rows show "0/4". The word "passes" is said once, in the legend: "The count is full passes out of 4 runs."
+- The page-transition curtain shows where it is going, for example "/work", in large mono. A check under it reads "pending", then "running". `src/engine/transition.ts`, `layout.tsx`.
+- The "72 PB" figure is unchanged.
+
+**Round 4 result.** Audit: 0 FAIL, 21 WARN. Console errors and serious axe violations: 0 on all 9 page types. `noHoverChange` is empty and there is no overflow. Phone LCP: 1.34 to 2.14 s. Largest page JavaScript: 281 KB gzipped.
+
+A new reviewer scored it 7.75: Design 7.5, Usability 8, Creativity 8, Content 7.5. Developer areas: Semantics 8, Animations 8, Accessibility 7, Speed 8, Responsive 8, Markup 8. Jury estimate about 8.85, the highest of the four rounds.
+
+The round 4 reviewer flagged these for later:
+- the case-study rubric card scrolls away; make it sticky and tick it per section
+- the log column leaves the right third empty, and the tag list fills the first phone screen
+- remaining bot-written weekly reviews, and mixed title casing
+- stat boxes with mostly empty space
+- project cards and text links have weak hovers
+- one element stays hidden under reduced motion on every page (`reduced.hiddenText: 1`), and small grey text needs more contrast
+- log checkboxes grade nothing
+- the two legacy `.html` project pages ship 602 KB of TTF fonts
+- duplicate back links on log posts and resource pages
+
 ## Known open items
 
 - The inside of the investor directory still uses boxed cards and square buttons.
