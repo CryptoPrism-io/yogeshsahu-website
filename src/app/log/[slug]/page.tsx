@@ -53,13 +53,6 @@ export default async function LogPostPage({
     <PageShell>
 
       <article className="mx-auto max-w-[760px] px-5 pt-12 pb-16">
-        <Link
-          href="/log"
-          className="draw draw--rest mb-6 text-[14px]"
-        >
-          ← Log
-        </Link>
-
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <span
             className="text-[13px]"

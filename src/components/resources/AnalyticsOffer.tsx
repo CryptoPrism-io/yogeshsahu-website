@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
 import CopyBox from "./CopyBox";
@@ -69,10 +68,7 @@ export default function AnalyticsOffer() {
     <div className="space-y-14 pb-4">
       <section className="grid gap-5">
         <p className="m-0 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
-          <Link href="/resources" className="draw draw--rest">
-            Resources
-          </Link>
-          <span aria-hidden="true">/</span> AI Product Analyst
+          Resources <span aria-hidden="true">/</span> AI product analyst
         </p>
         <h1 className="m-0 font-semibold" style={{ fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 1, letterSpacing: "-0.03em", maxWidth: "20ch" }}>
           Your analytics tell you what happened. This tells you what to do next.

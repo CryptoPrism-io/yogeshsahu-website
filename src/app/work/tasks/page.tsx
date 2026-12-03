@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import HireLink from "@/components/work/HireLink";
 import TaskShowcase from "@/components/work/TaskShowcase";
@@ -34,8 +33,7 @@ export default function TasksPage() {
 
       <header className="mx-auto max-w-[1100px] px-5 pt-10 pb-8 md:px-10">
         <p className="mb-2 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
-          <Link href="/work" className="draw draw--rest">Work</Link>
-          <span aria-hidden="true">/</span> Delivered tasks
+          Work <span aria-hidden="true">/</span> Delivered tasks
         </p>
         <h1
           className="font-bold"

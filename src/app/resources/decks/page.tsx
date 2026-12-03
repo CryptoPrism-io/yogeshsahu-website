@@ -11,7 +11,7 @@ export default function DecksPage() {
   return (
     <div className="space-y-8 pb-12">
       <ResourcePageHeader
-        eyebrow="Resources / Decks & Templates"
+        eyebrow="Resources / Decks and templates"
         title="Pitch decks and templates"
         description="Slide-by-slide pitch deck templates, sample decks, a data room checklist and a one-pager structure."
       />

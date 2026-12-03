@@ -20,7 +20,7 @@ export default function ToolkitPage() {
   return (
     <div className="space-y-8 pb-12">
       <ResourcePageHeader
-        eyebrow="Resources / Engineering Toolkit"
+        eyebrow="Resources / Engineering toolkit"
         title="Engineering Toolkit"
         description="Skills, prompts and tools from real engineering work, the things a technical founder or lead engineer reaches for daily."
       />
