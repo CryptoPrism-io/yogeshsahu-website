@@ -153,7 +153,7 @@ export default async function LogPostPage({
           {prev ? (
             <Link
               href={`/log/${prev.slug}`}
-              className="entry"
+              className="entry flood"
             >
               <span
                 className="block text-[13px]"
@@ -174,7 +174,7 @@ export default async function LogPostPage({
           {next && (
             <Link
               href={`/log/${next.slug}`}
-              className="entry sm:text-right"
+              className="entry flood sm:text-right"
             >
               <span
                 className="block text-[13px]"

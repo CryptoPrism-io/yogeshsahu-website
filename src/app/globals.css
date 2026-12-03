@@ -233,11 +233,8 @@ button:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed;
 .draw[aria-current="page"]::after { transition: scale var(--d-m) var(--ease), translate var(--d-s) var(--ease); }
 @media (hover: hover) { .draw[aria-current="page"]:hover::after { translate: 0 3px; scale: 1 2; } }
 
-/* List entries on inner pages (log posts, task rows): the title slides, like the index rows. */
+/* List entries on inner pages (log posts, task rows, resource lists): the row floods, the text holds its alignment. */
 .entry { color: inherit; text-decoration: none; }
-.entry__title { transition: translate var(--d-m) var(--ease); }
-@media (hover: hover) { .entry:hover .entry__title { translate: 8px 0; } }
-.entry:focus-visible .entry__title { translate: 8px 0; }
 
 /* Inline links in running text keep an underline at rest. */
 .link {
@@ -436,19 +433,14 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ink);
   scale: 1 0.34; transform-origin: center bottom; transition: scale var(--d-s) var(--ease);
 }
-.row__title { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; transition: translate var(--d-m) var(--ease); }
+.row__title { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .row__outcome { grid-column: 1 / -1; margin: 0; max-width: 60ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .row__stat { grid-column: 1 / -1; white-space: nowrap; }
 .row__stat b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 6px; }
 .row__stat span { color: var(--muted); font-size: 13px; }
 .row__preview { display: none; }
-@media (hover: hover) {
-  .row:hover::after { scale: 1 1; }
-  .row:hover .row__title { translate: 8px 0; }
-}
+@media (hover: hover) { .row:hover::after { scale: 1 1; } }
 .row:focus-visible::after { scale: 1 1; }
-.row:focus-visible .row__title { translate: 8px 0; }
-.row:active .row__title { translate: 8px 0; }
 @media (min-width: 1024px) {
   .work__body { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter); }
   .index { grid-column: 1 / span 7; }
@@ -543,7 +535,7 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
   .tile:hover .stage:nth-child(2) .check__fill { animation-delay: 80ms; }
   .tile:hover .stage:nth-child(3) .check__fill { animation-delay: 160ms; }
 }
-.tile__name { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.25; transition: translate var(--d-m) var(--ease); }
+.tile__name { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.25; }
 .tile__stat { display: block; color: var(--muted); font-size: 13px; }
 /* /work cards: tags on the left, the case page's rubric on the right. */
 .tile__meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 16px; margin-top: 16px; color: var(--muted); font-size: 13px; }
@@ -794,18 +786,16 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ink);
   scale: 1 0.34; transform-origin: center bottom; transition: scale var(--d-s) var(--ease);
 }
-.res__title { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; transition: translate var(--d-m) var(--ease); }
+.res__title { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .res__note { display: block; margin-top: 6px; font-size: var(--t-ui); font-weight: 500; letter-spacing: 0; }
 .res__desc { grid-column: 1 / -1; margin: 0; max-width: 60ch; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .res__count { color: var(--muted); white-space: nowrap; }
 .res__go { display: none; }
 @media (hover: hover) {
   .res__row:hover::after { scale: 1 1; }
-  .res__row:hover .res__title { translate: 8px 0; }
   .res__row:hover .res__go { translate: 0 0; }
 }
 .res__row:focus-visible::after { scale: 1 1; }
-.res__row:focus-visible .res__title { translate: 8px 0; }
 @media (min-width: 1024px) {
   .res__row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 14ch 24px; padding: 28px 0; }
   .res__desc { grid-column: auto; }

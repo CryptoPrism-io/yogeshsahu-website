@@ -134,7 +134,7 @@ function CommunityRow({ item }: { item: CommunityItem }) {
         href={item.url}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="entry group flex items-start justify-between gap-4 py-4"
+        className="entry flood group flex items-start justify-between gap-4 py-4"
         style={{ borderBottom: "1px solid var(--line-strong)" }}
       >
       <div className="flex-1">

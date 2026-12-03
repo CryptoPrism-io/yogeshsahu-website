@@ -127,7 +127,7 @@ export default function ToolkitList() {
               onClick={() => trackEvent("toolkit_link", { tool: item.name })}
               target="_blank"
               rel="noopener noreferrer"
-              className="entry group block py-5"
+              className="entry flood group block py-5"
               style={{ borderBottom: "1px solid var(--line-strong)" }}
             >
               <div className="mb-2 flex items-start justify-between gap-3">
