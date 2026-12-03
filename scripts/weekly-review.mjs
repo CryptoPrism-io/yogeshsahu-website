@@ -170,6 +170,7 @@ Then output a JSON object with these fields (NO markdown, raw JSON only):
   "tags": ["Review"],
   "excerpt": "<one sentence>",
   "readTime": <number>,
+  "maintenanceOnly": <true only if every change this week was an automated or keep-alive commit (banner dates, scheduled fetches) and no pull request was merged; otherwise false>,
   "body": "<the full body text with \\n\\n>"
 }`;
 
@@ -222,7 +223,7 @@ function appendToFile(post) {
   let content = readFileSync(REVIEWS_PATH, "utf8");
   // Insert the new entry just before the closing ]; of WEEKLY_REVIEWS
   const idx = content.lastIndexOf("];");
-  const entry = `  {\n    slug: "${post.slug}",\n    title: "${post.title.replace(/"/g, '\\"')}",\n    date: "${post.date}",\n    tags: ${JSON.stringify(post.tags)},\n    excerpt: "${post.excerpt.replace(/"/g, '\\"')}",\n    readTime: ${post.readTime},\n    body: \`${post.body.replace(/`/g, "\\`")}\`,\n  },\n`;
+  const entry = `  {\n    slug: "${post.slug}",\n    title: "${post.title.replace(/"/g, '\\"')}",\n    date: "${post.date}",\n    tags: ${JSON.stringify(post.tags)},\n    excerpt: "${post.excerpt.replace(/"/g, '\\"')}",\n    readTime: ${post.readTime},\n${post.maintenanceOnly === true ? "    maintenanceOnly: true,\n" : ""}    body: \`${post.body.replace(/`/g, "\\`")}\`,\n  },\n`;
   content = content.slice(0, idx) + entry + content.slice(idx);
   writeFileSync(REVIEWS_PATH, content);
   console.log(`Appended ${post.slug}`);

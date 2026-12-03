@@ -1,6 +1,6 @@
 // The rubric driver. One variable, `reach` (the furthest point the reader has scrolled to),
-// grades every check on the page: the rail, the title strip, section claims, the count and the
-// footer verdict always agree.
+// grades every check on the page: the rail, the title strip and its run bar, section claims,
+// the lens claims on a case page, the count and the footer verdict always agree.
 // Idle input: ticker time makes the running check breathe.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -46,6 +46,10 @@ export function startRubric() {
     const fills = views.map((v) => v.map((c) => c.querySelector<HTMLElement>('.check__fill')));
     const sections = ids.map((id) => document.getElementById(id));
     const count = document.querySelector('[data-rail-count]');
+    // The count covers the checks its rail lists: the home rail, or the run card on a case page.
+    const rail = count?.closest('[data-rail]');
+    const counted = ids.map((id) => !rail || rail.querySelector(`[data-check="${id}"]`) !== null);
+    const total = counted.filter(Boolean).length;
     const verdict = document.querySelector<HTMLElement>('[data-verdict]');
     const verdictCount = verdict?.querySelector('[data-verdict-count]');
     const booted = performance.now();
@@ -75,7 +79,7 @@ export function startRubric() {
       const breath = 0.5 + 0.5 * Math.sin(time * 2.4);
       let n = 0;
       marks.forEach((m, i) => {
-        if (m.state === 'pass') n++;
+        if (m.state === 'pass' && counted[i]) n++;
         views[i].forEach((check, k) => {
           setState(check, m.state);
           check.classList.toggle('is-current', m.state === 'running');
@@ -94,7 +98,7 @@ export function startRubric() {
       passed = n;
       if (count) count.textContent = String(n);
       if (verdictCount) verdictCount.textContent = String(n);
-      if (verdict) setState(verdict, n === marks.length ? 'pass' : 'running');
+      if (verdict) setState(verdict, n === total ? 'pass' : 'running');
     };
 
     measure();

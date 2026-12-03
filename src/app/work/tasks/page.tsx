@@ -30,9 +30,9 @@ const stats = [
 
 export default function TasksPage() {
   return (
-    <PageShell id="work/tasks">
+    <PageShell>
 
-      <header className="mx-auto max-w-[1100px] px-5 pt-10 pb-8 md:px-10">
+      <header className="dense mx-auto max-w-[1100px] px-5 pt-10 pb-8 md:px-10">
         <p className="mb-2 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
           <Link href="/work" className="draw draw--rest">Work</Link>
           <span aria-hidden="true">/</span> Delivered tasks
@@ -61,11 +61,11 @@ export default function TasksPage() {
         </p>
       </header>
 
-      <section className="mx-auto max-w-[1100px] px-5 pb-14 md:px-10" aria-label="Tasks">
+      <section className="dense mx-auto max-w-[1100px] px-5 pb-14 md:px-10" aria-label="Tasks">
         <TaskShowcase />
       </section>
 
-      <section className="mx-auto max-w-[1100px] px-5 pb-16 md:px-10">
+      <section className="dense mx-auto max-w-[1100px] px-5 pb-16 md:px-10">
         <h2 className="mb-4 text-[22px] font-semibold" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>
           The bar every task was packaged against
         </h2>

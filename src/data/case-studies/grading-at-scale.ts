@@ -9,7 +9,7 @@ export const gradingAtScale: CaseStudyContent = {
     call: 'Audit the graders themselves, not just the tasks they grade.',
     bet: 'Most bad training signal comes from a small number of repeating grader weaknesses.',
     tradeoff: 'Slower first passes in exchange for a checklist reviewers could reuse.',
-    outcome: '1,000+ delivered task packages and 50,000+ grading criteria audited.',
+    outcome: 'Weak and leaky graders were found and sent back for fixing before they reached clients.',
     coordinated: 'Task authors, reviewers and delivery leads across teams.',
     nextStep: 'Turn recurring findings into checks that run before a package ships.',
   },

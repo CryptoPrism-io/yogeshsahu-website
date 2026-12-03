@@ -13,7 +13,7 @@ export default function FoundersRedirectPage() {
   }, [router]);
 
   return (
-    <PageShell id="founders">
+    <PageShell>
       {/* Meta refresh for crawlers / non-JS users */}
       <meta httpEquiv="refresh" content="0; url=/resources" />
 

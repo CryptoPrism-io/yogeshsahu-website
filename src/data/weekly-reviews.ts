@@ -3,6 +3,8 @@ import type { Post } from "./posts";
 // AUTO-GENERATED weekly reviews.
 // The `weekly-review` GitHub Actions workflow appends a new entry here every
 // Friday. Do NOT edit by hand, the bot owns this file.
+// `maintenanceOnly: true` marks a week with nothing but automated or keep-alive commits:
+// the page still builds, but /log, the feed and the sitemap leave it out.
 export const WEEKLY_REVIEWS: Omit<Post, "kind">[] = [
   {
     slug: "week-01-auto-pilot",
@@ -166,6 +168,7 @@ Next week, we'll be looking at further website optimizations.`,
     tags: ["Review"],
     excerpt: "A look at the past week's GitHub activity, focused on maintenance and automated tasks.",
     readTime: 1,
+    maintenanceOnly: true,
     body: `This past week was largely about maintenance and ensuring core services are running. No major feature development, mostly keeping the lights on. Automated tasks continue to execute as expected, and I've updated some expiry dates on a few internal tools.
 
 **Shipped**
@@ -216,6 +219,7 @@ Next week, we'll be focusing on enhancing data processing pipelines.`,
     tags: ["Review"],
     excerpt: "This week was mostly routine maintenance: daily banner updates and scheduled news ingestion across the CryptoPrism repositories.",
     readTime: 1,
+    maintenanceOnly: true,
     body: `This week was mostly routine maintenance across CryptoPrism. The repositories stayed current through scheduled automation: daily updates to the database monitor banner and several automated news-fetch runs.
 
 Shipped
@@ -241,6 +245,7 @@ Next week, I’ll continue monitoring the automated pipeline and address anythin
     tags: ["Review"],
     excerpt: "This week's CryptoPrism review covers automated pipeline maintenance and data fetching.",
     readTime: 1,
+    maintenanceOnly: true,
     body: `This past week focused on maintaining and automating core data pipelines for CryptoPrism. The bulk of the activity involved ensuring our monitoring and news fetching systems ran smoothly and were up-to-date.
 
 Shipped:
@@ -258,11 +263,12 @@ Next week, we'll be looking at performance optimizations.`,
   },
   {
     slug: "week-39-review",
-    title: "Week 39: Automation and maintenance keep the pipeline humming",
+    title: "Week 39: Automation keeps the pipeline running",
     date: "2026-10-02",
     tags: ["Review"],
     excerpt: "Routine automation updates and keep‑alive commits kept the CryptoPrism services running smoothly this week.",
     readTime: 1,
+    maintenanceOnly: true,
     body: `This week I focused on tightening up automation, updating banner dates, scheduling hourly news fetches, and keeping services alive with simple keep‑alive commits.
 
 Shipped: CryptoPrism-DB-Monitor updated the banner date each day from Sep 26 to Oct 2, 2026; CryptoPrism-News-Fetcher executed hourly news fetches between Sep 25 and Oct 1, 2026; the other repos received keep‑alive commits.
@@ -328,6 +334,7 @@ Next week, I’ll focus on closing the remaining open PRs and checking that the 
     tags: ["Review"],
     excerpt: "This week’s CryptoPrism activity was mostly automated upkeep: daily monitor banner updates and recurring news fetches.",
     readTime: 1,
+    maintenanceOnly: true,
     body: `This week across CryptoPrism was mostly about keeping existing data and status information current. The activity was automated maintenance rather than new feature work.
 
 Shipped

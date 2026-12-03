@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { LayoutGrid, BookOpen } from "lucide-react";
-import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
-import { posts, ALL_TAGS, type PostKind } from "@/data/posts";
+import { listedPosts as posts, ALL_TAGS, type PostKind } from "@/data/posts";
 
 type TagFilter = string | "all";
 type KindFilter = PostKind | "all";
@@ -31,46 +29,40 @@ export default function LogList() {
     <>
 
       <div className="mx-auto max-w-[820px] px-5 pt-14 pb-16">
-        <Reveal delay={0}>
-          <p
-            className="mb-2 text-[13px] font-bold"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
-          >
-            Architecture Notes · Weekly Reflections
-          </p>
-        </Reveal>
-        <Reveal delay={0.16}>
-          <h1
-            className="mb-3 font-bold"
-            style={{
-              fontFamily: "var(--font-headline)",
-              color: "var(--ys-text)",
-              fontSize: "clamp(36px,5.6vw,72px)",
-              lineHeight: 1.03,
-              letterSpacing: "-0.03em",
-            }}
-          >
-            Log
-          </h1>
-          <p
-            className="mb-6 max-w-[60ch] text-[15px] leading-[1.8]"
-            style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
-          >
-            Architecture notes, cost lessons, decision logs, and weekly
-            reflections, all in one thread. Filter by type or tag.
-          </p>
-        </Reveal>
-        <Reveal delay={0.24}>
-          <p
-            className="mb-10 max-w-[60ch] text-[13px] leading-[1.6]"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-          >
-            {posts.length} posts · Subscribe via{" "}
-            <a href="/log/rss.xml" className="draw draw--rest">
-              RSS
-            </a>
-          </p>
-        </Reveal>
+        <p
+          className="mb-2 text-[13px] font-bold"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
+        >
+          Architecture Notes · Weekly Reflections
+        </p>
+        <h1
+          className="mb-3 font-bold"
+          style={{
+            fontFamily: "var(--font-headline)",
+            color: "var(--ys-text)",
+            fontSize: "clamp(36px,5.6vw,72px)",
+            lineHeight: 1.03,
+            letterSpacing: "-0.03em",
+          }}
+        >
+          Log
+        </h1>
+        <p
+          className="mb-6 max-w-[60ch] text-[15px] leading-[1.8]"
+          style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
+        >
+          Architecture notes, cost lessons, decision logs, and weekly
+          reflections, all in one thread. Filter by type or tag.
+        </p>
+        <p
+          className="mb-10 max-w-[60ch] text-[13px] leading-[1.6]"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
+        >
+          {posts.length} posts · Subscribe via{" "}
+          <a href="/log/rss.xml" className="draw draw--rest">
+            RSS
+          </a>
+        </p>
 
         {/* kind filter */}
         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -153,18 +145,10 @@ export default function LogList() {
 
         {/* posts */}
         <div className="flex flex-col gap-10">
-          <AnimatePresence mode="popLayout">
             {filtered.map((post) => {
               const kind = KIND_META[post.kind];
               return (
-                <motion.div
-                  key={post.slug}
-                  layout
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <div key={post.slug}>
                   <Link
                     href={`/log/${post.slug}`}
                     style={{ textDecoration: "none", color: "inherit" }}
@@ -240,10 +224,9 @@ export default function LogList() {
                       </div>
                     </article>
                   </Link>
-                </motion.div>
+                </div>
               );
             })}
-          </AnimatePresence>
         </div>
 
         {filtered.length === 0 && (

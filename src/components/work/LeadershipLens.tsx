@@ -1,56 +1,48 @@
-"use client";
-
 import type { LeadershipLens as LensData } from "@/data/case-studies/types";
-import Reveal from "@/components/ui/Reveal";
+import { CheckBox, CheckStatus } from "@/components/grader/Check";
 
-const SLOTS: { key: keyof LensData; eyebrow: string; label: string }[] = [
-  { key: 'call', eyebrow: '01', label: 'The call' },
-  { key: 'bet', eyebrow: '02', label: 'The bet' },
-  { key: 'tradeoff', eyebrow: '03', label: 'The trade-off' },
-  { key: 'outcome', eyebrow: '04', label: 'The outcome' },
-  { key: 'coordinated', eyebrow: '05', label: 'Coordinated' },
-  { key: 'nextStep', eyebrow: '06', label: 'Where this goes next' },
+type Slot = { key: keyof LensData; label: string };
+
+/** The four lens items that are claims. Each is a check: the rubric driver passes it once it has been read. */
+export const LENS_CHECKS: Slot[] = [
+  { key: "call", label: "The call" },
+  { key: "bet", label: "The bet" },
+  { key: "tradeoff", label: "The trade-off" },
+  { key: "outcome", label: "The outcome" },
 ];
+
+const LENS_NOTES: Slot[] = [
+  { key: "coordinated", label: "Coordinated" },
+  { key: "nextStep", label: "Where this goes next" },
+];
+
+/** Element id of a lens item, which is also its check id. */
+export const lensId = (key: keyof LensData) => `lens-${key}`;
 
 export default function LeadershipLens({ lens }: { lens: LensData }) {
   return (
-    <Reveal>
-      <section
-        aria-label="Leadership lens"
-        className="mb-12 w-full pt-6"
-        style={{ borderTop: "1px solid var(--ink)" }}
-    >
-      <p
-        className="h3"
-        style={{ marginBottom: 24 }}
-      >
+    <section aria-labelledby="lens-title" className="lens">
+      <h2 id="lens-title" className="h3 lens__title">
         Leadership lens
-      </p>
-      <div className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2">
-        {SLOTS.map((slot) => (
-          <div key={slot.key}>
-            <p
-              className="mb-1 text-[13px] font-bold"
-              style={{
-                fontFamily: "var(--font-sans)",
-                color: "var(--ys-text-soft)",
-              }}
-            >
-              {slot.label}
+      </h2>
+      <div className="lens__grid">
+        {LENS_CHECKS.map(({ key, label }) => (
+          <div key={key} id={lensId(key)} className="lens__item">
+            <p className="check lens__label" data-check={lensId(key)} data-live data-state="pass">
+              <CheckBox />
+              <span>{label}</span>
+              <CheckStatus state="pass" />
             </p>
-            <p
-              className="max-w-[52ch] text-[17px] leading-[1.55]"
-              style={{
-                fontFamily: "var(--font-body)",
-                color: "var(--ys-text)",
-              }}
-            >
-              {lens[slot.key]}
-            </p>
+            <p className="lens__text">{lens[key]}</p>
+          </div>
+        ))}
+        {LENS_NOTES.map(({ key, label }) => (
+          <div key={key} className="lens__item">
+            <p className="lens__label">{label}</p>
+            <p className="lens__text">{lens[key]}</p>
           </div>
         ))}
       </div>
     </section>
-    </Reveal>
   );
 }

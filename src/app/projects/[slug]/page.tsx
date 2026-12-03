@@ -1,10 +1,10 @@
-import { projects } from "@/lib/projects";
+import { noBreak, projects } from "@/lib/projects";
 import { projectDetails } from "@/data/project-details";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import LeadershipLens from "@/components/work/LeadershipLens";
-import HireLink from "@/components/work/HireLink";
+import RunCard from "@/components/work/RunCard";
 import CaseStudyBlocks from "@/components/work/CaseStudyBlocks";
 import ProjectGallery from "@/components/work/ProjectGallery";
 import PageEvent from "@/components/ui/PageEvent";
@@ -48,100 +48,42 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = projectDetails[slug];
 
-  if (!project) notFound();
+  const card = projects.find((p) => p.id === slug);
+
+  if (!project || !card) notFound();
 
   return (
-    <PageShell id={`work/${project.id}`}>
+    <PageShell>
       <PageEvent event="case_study_read" props={{ project: project.id }} />
 
-      <header className="mx-auto max-w-[1100px] px-5 pt-14 pb-10">
-        <p
-          className="mb-3 text-[13px] font-bold"
-          style={{
-            fontFamily: "var(--font-sans)",
-            color: "var(--ys-text-soft)",
-          }}
-        >
-          {project.tags.join(" / ")}
-        </p>
-        <h1
-          className="mb-5 font-bold"
-          style={{
-            fontFamily: "var(--font-headline)",
-            color: "var(--ys-text)",
-            fontSize: "clamp(40px,6.4vw,84px)",
-            lineHeight: 1.03,
-            letterSpacing: "-0.03em",
-          }}
-        >
-          {project.name}
-        </h1>
-        <p
-          className="mb-8 max-w-[52ch] text-[20px] leading-[1.5]"
-          style={{
-            fontFamily: "var(--font-body)",
-            color: "var(--ys-text-soft)",
-          }}
-        >
-          {project.tagline}
-        </p>
-        <div className="mb-14 flex flex-wrap items-center gap-3.5">
-          <div
-            className="mr-4"
-          >
-            <p
-              className="text-[36px] font-semibold tabular-nums leading-none"
-              style={{
-                fontFamily: "var(--font-headline)",
-                color: "var(--ys-accent-strong)",
-                fontFeatureSettings: '"tnum"',
-              }}
-            >
-              {project.stat}
-            </p>
-            <p
-              className="mt-[7px] text-[13px]"
-              style={{
-                fontFamily: "var(--font-sans)",
-                color: "var(--ys-text-soft)",
-              }}
-            >
-              {project.statLabel}
-            </p>
-          </div>
-          {project.href && (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--ghost"
-            >
-              Live App
-            </a>
-          )}
-          {project.githubHref && !project.hideGithub && (
-            <a
-              href={project.githubHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--ghost"
-            >
-              View Source
-            </a>
-          )}
-          {project.reportHref && (
-            <TrackClick event="deep_dive_open" props={{ project: project.id }}>
-              <a
-                href={project.reportHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--ghost"
-              >
-                Deep Dive
-              </a>
-            </TrackClick>
+      <header className="case-head">
+        <div>
+          <p className="case-head__tags">{project.tags.join(" / ")}</p>
+          <h1 className="case-head__title">{noBreak(project.name)}</h1>
+          <p className="case-head__lede">{project.tagline}</p>
+          {(project.href || (project.githubHref && !project.hideGithub) || project.reportHref) && (
+            <div className="case-head__links">
+              {project.href && (
+                <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                  Live App
+                </a>
+              )}
+              {project.githubHref && !project.hideGithub && (
+                <a href={project.githubHref} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                  View Source
+                </a>
+              )}
+              {project.reportHref && (
+                <TrackClick event="deep_dive_open" props={{ project: project.id }}>
+                  <a href={project.reportHref} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                    Deep Dive
+                  </a>
+                </TrackClick>
+              )}
+            </div>
           )}
         </div>
+        <RunCard p={card} lens={project.caseStudy?.leadershipLens} />
       </header>
 
       {project.image && (
@@ -197,7 +139,7 @@ export default async function ProjectPage({
       )}
 
       {project.caseStudy && project.caseStudy.sections.length > 0 && (
-        <CaseStudyBlocks sections={project.caseStudy.sections} />
+        <CaseStudyBlocks sections={project.caseStudy.sections} shown={project.stat} />
       )}
 
     </PageShell>

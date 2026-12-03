@@ -21,7 +21,7 @@ export default function RedirectClient({
   }, [router, to]);
 
   return (
-    <PageShell id="redirect">
+    <PageShell>
       <meta httpEquiv="refresh" content={`0; url=${to}`} />
 
       <div className="mx-auto max-w-[600px] px-5 pt-32 pb-16 text-center">

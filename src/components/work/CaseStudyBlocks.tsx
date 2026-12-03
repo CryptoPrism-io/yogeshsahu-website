@@ -263,7 +263,8 @@ function TagsBlockView({ block }: { block: TagsBlock }) {
   );
 }
 
-export default function CaseStudyBlocks({ sections }: { sections: CaseStudySection[] }) {
+/** `shown` is the stat the page hero already carries. A stats block does not repeat it. */
+export default function CaseStudyBlocks({ sections, shown }: { sections: CaseStudySection[]; shown?: string }) {
   return (
     <Reveal>
       <div className="mx-auto max-w-[1100px] px-5 pb-16">
@@ -287,8 +288,10 @@ export default function CaseStudyBlocks({ sections }: { sections: CaseStudySecti
           <div className="flex flex-col gap-5">
             {section.blocks.map((block, bi) => {
               switch (block.type) {
-                case "stats":
-                  return <StatsBlockView key={bi} block={block} />;
+                case "stats": {
+                  const items = block.items.filter((item) => item.value !== shown);
+                  return items.length ? <StatsBlockView key={bi} block={{ ...block, items }} /> : null;
+                }
                 case "flow":
                   return <FlowBlockView key={bi} block={block} />;
                 case "table":

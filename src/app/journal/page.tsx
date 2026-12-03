@@ -13,7 +13,7 @@ export default function JournalRedirectPage() {
   }, [router]);
 
   return (
-    <PageShell id="journal">
+    <PageShell>
       <meta httpEquiv="refresh" content="0; url=/log" />
 
       <div className="mx-auto max-w-[600px] px-5 pt-32 pb-16 text-center">

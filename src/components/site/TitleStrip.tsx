@@ -1,27 +1,49 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CheckBox, CheckStatus } from "@/components/grader/Check";
 
 /** Check id of the title strip: it grades the whole of <main>. */
 export const PAGE_CHECK = "main-content";
 
+/** Case pages live under /projects but belong to the Work section. */
+const SECTION_OF: Record<string, string> = { projects: "work" };
+
+/** Where "back" goes: the parent section for a nested page, home for a section page. */
+function parentOf(path: string) {
+  const [head, ...rest] = path.split("/");
+  if (!rest.length) return { href: "/", label: "Back to home" };
+  const section = SECTION_OF[head] ?? head;
+  return { href: `/${section}`, label: `Back to ${section}` };
+}
+
 /**
- * The window title bar that survives from the old desktop home: page id on the left, Close on the right.
- * The id is a check. The rubric driver runs it while the page is read and passes it at the end of <main>.
- * `state` pins it instead (the 404 fails).
+ * The window title bar that survives from the old desktop home: the page's own URL path on the left,
+ * the way back on the right. The path is a check. The rubric driver runs it while the page is read,
+ * fills the bar along the bottom edge, and passes it at the end of <main>. `state` pins it instead (the 404 fails).
  */
-export default function TitleStrip({ id, state }: { id: string; state?: "fail" }) {
+export default function TitleStrip({ id, state }: { id?: string; state?: "fail" }) {
+  // A static host may serve a page as /path.html; the server render has no suffix, so drop it.
+  const path = usePathname().replace(/^\/|\/$|\.html$/g, "");
   const graded = state ? {} : { "data-check": PAGE_CHECK, "data-live": true };
+  const back = state ? parentOf("") : parentOf(path);
   return (
     <div className="strip on-field">
       <p className="strip__id check mono" data-state={state ?? "pass"} {...graded}>
         <CheckBox />
-        <span className="strip__name">{id}</span>
+        <span className="strip__name">{id ?? path}</span>
         <CheckStatus state={state ?? "pass"} />
       </p>
-      <Link href="/" className="strip__close draw">
-        Close
-        <span aria-hidden="true">&#x2715;</span>
+      <Link href={back.href} className="strip__back draw">
+        <span aria-hidden="true">&larr;</span>
+        {back.label}
       </Link>
+      {!state && (
+        <span className="strip__run check" data-check={PAGE_CHECK} data-live data-state="pass" aria-hidden="true">
+          <span className="check__fill" />
+        </span>
+      )}
     </div>
   );
 }

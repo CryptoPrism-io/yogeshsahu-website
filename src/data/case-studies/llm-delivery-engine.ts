@@ -9,7 +9,7 @@ export const llmDeliveryEngine: CaseStudyContent = {
     call: 'One packaging standard and one set of QA gates for every team.',
     bet: 'Shared standards would speed delivery up, not slow it down.',
     tradeoff: 'Upfront work on standards before the next deadline.',
-    outcome: '10,000+ tasks delivered across engagements worth $30M+.',
+    outcome: 'The standards and QA gates were adopted across teams.',
     coordinated: 'Delivery teams, reviewers and client-facing leads for frontier AI-lab and AI-research clients.',
     nextStep: 'Feed model stress-test findings into new client proposals.',
   },

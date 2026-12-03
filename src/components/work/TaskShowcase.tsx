@@ -16,7 +16,7 @@ function ScoreBar({ scores }: { scores: readonly number[] }) {
     <span className="bars" role="img" aria-label={`Model scores on 4 attempts: ${scores.join(", ")}`}>
       {scores.map((s, i) => (
         <span key={i} title={`Attempt ${i + 1}: ${s.toFixed(2)}`} className={s === 1 ? "bar bar--pass" : "bar"}>
-          <span className="bar__fill" style={{ height: `${Math.max(s * 100, 4)}%`, opacity: s === 0 ? 0.35 : 1 }} />
+          <span className="bar__fill" style={{ height: `${s * 100}%` }} />
         </span>
       ))}
     </span>

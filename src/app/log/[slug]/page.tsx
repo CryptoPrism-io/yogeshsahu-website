@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import ReadingProgress from "@/components/ui/ReadingProgress";
-import StaggeredBody from "@/components/ui/StaggeredBody";
-import { getPost, getAllPostSlugs, posts } from "@/data/posts";
+import { getPost, getAllPostSlugs, listedPosts } from "@/data/posts";
+import { parseBody } from "@/lib/post-body";
 import PageShell from "@/components/site/PageShell";
 
 const KIND_LABEL = { thinking: "Thinking", journal: "Journal", review: "Review" } as const;
@@ -24,6 +23,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/log/${post.slug}` },
+    robots: post.maintenanceOnly ? { index: false, follow: true } : undefined,
     openGraph: {
     images: ["/og.png"],
       title: post.title,
@@ -44,12 +44,13 @@ export default async function LogPostPage({
   const post = getPost(slug);
   if (!post) notFound();
 
-  const currentIdx = posts.findIndex((p) => p.slug === slug);
-  const prev = currentIdx < posts.length - 1 ? posts[currentIdx + 1] : null;
-  const next = currentIdx > 0 ? posts[currentIdx - 1] : null;
+  // Older and newer step through the listed posts only. An unlisted week has neither.
+  const currentIdx = listedPosts.findIndex((p) => p.slug === slug);
+  const prev = currentIdx >= 0 && currentIdx < listedPosts.length - 1 ? listedPosts[currentIdx + 1] : null;
+  const next = currentIdx > 0 ? listedPosts[currentIdx - 1] : null;
 
   return (
-    <PageShell id={`log/${post.slug}`}>
+    <PageShell>
 
       <article className="mx-auto max-w-[760px] px-5 pt-12 pb-16">
         <Link
@@ -123,7 +124,32 @@ export default async function LogPostPage({
         </div>
 
         <div className="border-t pt-8" style={{ borderColor: "var(--ys-border)" }}>
-          <StaggeredBody paragraphs={post.body.split("\n\n")} />
+          <div className="prose">
+            {parseBody(post.body).map((block, i) =>
+              block.type === "h2" ? (
+                <h2 key={i}>{block.text}</h2>
+              ) : block.type === "p" ? (
+                <p key={i}>{block.text}</p>
+              ) : (
+                <ul key={i}>
+                  {block.items.map((item, k) => (
+                    <li key={k}>
+                      {item.label && <strong>{item.label}</strong>}
+                      {item.lines.length === 1 ? (
+                        <span>{item.lines[0]}</span>
+                      ) : (
+                        <ul>
+                          {item.lines.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )
+            )}
+          </div>
         </div>
 
         {/* prev / next */}

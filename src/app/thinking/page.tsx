@@ -13,7 +13,7 @@ export default function ThinkingRedirectPage() {
   }, [router]);
 
   return (
-    <PageShell id="thinking">
+    <PageShell>
       <meta httpEquiv="refresh" content="0; url=/log" />
 
       <div className="mx-auto max-w-[600px] px-5 pt-32 pb-16 text-center">

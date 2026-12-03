@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import LogList from "@/components/log/LogList";
-import LegacyMotion from "@/components/site/LegacyMotion";
 import PageShell from "@/components/site/PageShell";
 
 export const metadata: Metadata = {
@@ -18,10 +17,8 @@ export const metadata: Metadata = {
 
 export default function LogPage() {
   return (
-    <PageShell id="log">
-      <LegacyMotion>
-        <LogList />
-      </LegacyMotion>
+    <PageShell>
+      <LogList />
     </PageShell>
   );
 }

@@ -109,7 +109,7 @@ A generic model given "AI evaluation engineer portfolio" lands on dark terminal 
 - The nav is fixed. It steps aside while reading down and returns on scroll up or keyboard focus.
 - Name is set in sentence case at line-height 1.0, because the "g" of Yogesh sits over the "h" of Sahu.
 - Selected work shows six projects; the Projects grid shows the rest, so no project is listed twice.
-- Inner pages are restyled by remapping the old `--ys-*` and `--color-*` token names in `globals.css`. Their components still carry inline styles and some framer-motion (`/log` only, wrapped in `LegacyMotion`).
+- Inner pages are restyled by remapping the old `--ys-*` and `--color-*` token names in `globals.css`. Their components still carry inline styles.
 - Idle motion is the running check only. `shoot.mjs` reports `idleMotion: false` because the box is under its pixel threshold; that is the decision above, not a miss.
 - `src/data/investors.json` keeps its dashes: it is third-party directory data and the grep-guard baseline pins its lines.
 
@@ -120,3 +120,13 @@ A generic model given "AI evaluation engineer portfolio" lands on dark terminal 
 - Projects with no screenshot get a drawn cover (`components/work/Cover.tsx`): the stat when it is a number, one box per unit when the count is 40 or less, the title alone when the stat is a word. No word is shown as a figure.
 - `/resources` is rule-separated rows and pill buttons. The hub reads its counts on the server, and the investor directory loads through `InvestorsLazy`, so the 8,600-row JSON is off every initial route. framer-motion is gone from `/resources`.
 - After a navigation, nav links ignore hover until the pointer moves (`html.hover-hold`).
+
+## Build notes, pass 3 (3 Dec 2026)
+
+- The title strip reads its path from the URL, so the two cannot disagree. Its link names where it goes: "Back to work" on a case page, "Back to home" on a section page. The page check also draws a run bar along the strip's bottom edge. The bar is motion only: it is hidden without JS and under reduced motion.
+- A backend project with no screenshot and a word for a stat lists its `stages` in `src/lib/projects.ts`, in words from its own description. The cover draws them as passed checks joined by a line. `cadence` adds a tick row: seven squares for daily, a ruler for scheduled. No numbers are added.
+- Case pages open with a run card on the right (`components/work/RunCard.tsx`). It carries the headline stat, so a stats block further down drops that same value. The card lists the four lens claims (call, bet, trade-off, outcome) as checks. The lens items below are the same checks, and the driver ticks both views.
+- The driver's count covers the checks listed in the rail that holds it (`[data-rail]`): the home rail, or a case page's run card. The page check on the strip is not counted there.
+- A weekly review with nothing but automated or keep-alive commits carries `maintenanceOnly: true`. Its page still builds, with noindex. `/log`, both feeds and the sitemap read `listedPosts` and leave it out. The weekly bot now sets the flag itself.
+- Log posts render through `src/lib/post-body.ts`: "Shipped" and "In progress" are h2 headings and what sits under them is a list.
+- Small secondary text in dense lists (`.dense`: /work tiles, /work/tasks) uses `#46372d`, a step darker than muted.

@@ -1,10 +1,65 @@
 import Image from "next/image";
-import { hasNumber, unitCount, type Project } from "@/lib/projects";
+import { CheckBox } from "@/components/grader/Check";
+import { hasNumber, noBreak, unitCount, type Project } from "@/lib/projects";
+
+const WEEK = 7;
+const SCHEDULE_TICKS = 12;
+
+/** Pipeline stages as passed checks joined by a line, then a tick row when the project runs on a schedule. */
+function Stages({ p, stages }: { p: Project; stages: string[] }) {
+  return (
+    <>
+      <span className="stages">
+        {stages.map((s) => (
+          <span key={s} className="check stage" data-state="pass">
+            <CheckBox />
+            <span>{s}</span>
+          </span>
+        ))}
+      </span>
+      {p.cadence && (
+        <span className={`cadence cadence--${p.cadence}`}>
+          <span className="ticks">
+            {Array.from({ length: p.cadence === "daily" ? WEEK : SCHEDULE_TICKS }, (_, i) => (
+              <i key={i} />
+            ))}
+          </span>
+          <span>{p.stat}</span>
+        </span>
+      )}
+    </>
+  );
+}
 
 /**
- * A project's cover. A real screenshot when one exists. Otherwise a drawn cover in the run-grid style:
- * the stat and one box per unit when the stat is a number, the title alone when it is not.
+ * What a project draws when it has no screenshot, in the run-grid style: the stat and one box per unit
+ * when the stat is a number, its pipeline stages when it lists them, the title alone otherwise.
+ * No word is shown as a figure.
  */
+export function Drawn({ p }: { p: Project }) {
+  if (hasNumber(p.stat)) {
+    const units = unitCount(p.stat);
+    return (
+      <>
+        <span className="tile__figure">
+          <b>{p.stat}</b>
+          <span>{p.statLabel}</span>
+        </span>
+        {units > 0 && (
+          <span className="units">
+            {Array.from({ length: units }, (_, i) => (
+              <i key={i} />
+            ))}
+          </span>
+        )}
+      </>
+    );
+  }
+  if (p.stages) return <Stages p={p} stages={p.stages} />;
+  return <span className="tile__title">{noBreak(p.name)}</span>;
+}
+
+/** A project's cover: a real screenshot when one exists, otherwise the drawn cover. */
 export default function Cover({ p, width, height, sizes }: { p: Project; width: number; height: number; sizes: string }) {
   if (p.image) {
     return (
@@ -13,26 +68,9 @@ export default function Cover({ p, width, height, sizes }: { p: Project; width: 
       </span>
     );
   }
-  const units = unitCount(p.stat);
   return (
     <span className="tile__cover tile__cover--drawn" aria-hidden="true">
-      {hasNumber(p.stat) ? (
-        <>
-          <span className="tile__figure">
-            <b>{p.stat}</b>
-            <span>{p.statLabel}</span>
-          </span>
-          {units > 0 && (
-            <span className="units">
-              {Array.from({ length: units }, (_, i) => (
-                <i key={i} />
-              ))}
-            </span>
-          )}
-        </>
-      ) : (
-        <span className="tile__title">{p.name}</span>
-      )}
+      <Drawn p={p} />
     </span>
   );
 }

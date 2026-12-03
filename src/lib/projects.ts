@@ -35,7 +35,14 @@ export interface Project {
   cluster?: ClusterId;
   /** Link straight to an internal page instead of /projects/[id] (e.g. /resources/analytics). */
   internalHref?: string;
+  /** What the pipeline does, in order, in words taken from the description. Drawn on the cover when there is no screenshot. */
+  stages?: string[];
+  /** How often it runs, when the stat says so. Drawn as a tick row. */
+  cadence?: 'daily' | 'scheduled';
 }
+
+/** "DB-H" stays on one line: hyphens inside a word become non-breaking hyphens. */
+export const noBreak = (text: string) => text.replace(/(?<=\w)-(?=\w)/g, '\u2011');
 
 /** A stat is a number ("28", "10,000+", "<50ms") or a word ("Daily", "Signal"). Words are never shown as figures. */
 export const hasNumber = (stat: string) => /\d/.test(stat);
@@ -441,6 +448,8 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     htmlHref: '/projects/cryptoprism-db-h.html',
+    stages: ['Migration tooling', 'QA telemetry', 'Monitored pipeline'],
+    cadence: 'daily',
     cluster: 'D',
   },
   {
@@ -456,12 +465,13 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     htmlHref: '/projects/cryptoprism-screener.html',
+    stages: ['DB indicators', 'Screening rules', 'Token signals'],
     cluster: 'D',
   },
   {
     id: 'cryptoprism-socials',
     name: 'CryptoPrism Socials',
-    description: 'Content automation engine for the crypto brand, Instagram scheduling, AI caption generation, and a 10-workflow posting pipeline. Internal, no website, everything ran on it.',
+    description: 'Content automation for the crypto brand: Instagram scheduling, AI captions and a 10-workflow posting pipeline. Internal, with no website of its own.',
     stat: '10',
     statLabel: 'posting workflows',
     tags: ['Python', 'Automation', 'Instagram'],
@@ -486,6 +496,7 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     htmlHref: '/projects/backtest.html',
+    stages: ['Sentiment signals', 'Historical prices', 'Scored before any trade'],
     cluster: 'D',
   },
   {
@@ -516,6 +527,8 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     htmlHref: '/projects/forexfactory-scraper.html',
+    stages: ['Red-folder events', 'Impact ratings', 'Forecast vs actual'],
+    cadence: 'scheduled',
     cluster: 'D',
   },
 ];

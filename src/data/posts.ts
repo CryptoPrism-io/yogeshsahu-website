@@ -12,6 +12,8 @@ export interface Post {
   excerpt: string;
   body: string;
   readTime: number; // minutes
+  /** A weekly review whose only changes were automated or keep-alive commits. The URL works, but it is not listed or indexed. */
+  maintenanceOnly?: boolean;
 }
 
 const THINKING_POSTS: Omit<Post, "kind">[] = [
@@ -319,14 +321,22 @@ The build window was useful. It also produced a pile of small bugs I haven't fix
   },
 ];
 
-export const posts: Post[] = [
+const all: Post[] = [
   ...THINKING_POSTS.map((p) => ({ ...p, kind: "thinking" as const })),
   ...JOURNAL_POSTS.map((p) => ({ ...p, kind: "journal" as const })),
   ...WEEKLY_REVIEWS.map((p) => ({ ...p, kind: "review" as const })),
-].sort((a, b) => (a.date < b.date ? 1 : -1));
+];
+
+/** Every post that has a URL. One post per slug: the bot once wrote the same week twice, the first entry wins. */
+export const posts: Post[] = all
+  .filter((p, i) => all.findIndex((q) => q.slug === p.slug) === i)
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+/** What /log, the feed and the sitemap show. */
+export const listedPosts: Post[] = posts.filter((p) => !p.maintenanceOnly);
 
 export const ALL_TAGS: string[] = Array.from(
-  new Set(posts.flatMap((p) => p.tags))
+  new Set(listedPosts.flatMap((p) => p.tags))
 ).sort();
 
 export function getPost(slug: string): Post | undefined {

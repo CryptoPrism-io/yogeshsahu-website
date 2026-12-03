@@ -1,4 +1,4 @@
-import { posts } from "@/data/posts";
+import { listedPosts as posts } from "@/data/posts";
 
 export const dynamic = "force-static";
 
