@@ -3,11 +3,11 @@
 export default function ResourcePageHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   const here = eyebrow.split("/").pop()!.trim();
   return (
-    <header className="grid gap-4">
-      <p className="m-0 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
+    <header className="page-head">
+      <p className="page-eyebrow">
         Resources <span aria-hidden="true">/</span> {here}
       </p>
-      <h1 className="m-0 font-semibold" style={{ fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 1, letterSpacing: "-0.03em" }}>
+      <h1 className="page-title">
         {title}
       </h1>
       <p className="lede">{description}</p>

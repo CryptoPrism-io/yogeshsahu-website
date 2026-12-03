@@ -38,10 +38,10 @@ export default function LogList() {
   const active = Number(kindFilter !== "all") + Number(tagFilter !== "all");
 
   return (
-    <div className="feed mx-auto max-w-[1180px] px-5 pt-14 pb-16 md:px-10">
-      <header className="feed__head">
-        <p className="feed__eyebrow">Architecture notes · Journal · Weekly reviews</p>
-        <h1 className="feed__title">Log</h1>
+    <div className="feed frame pb-16">
+      <header className="feed__head page-head">
+        <p className="page-eyebrow">Architecture notes · Journal · Weekly reviews</p>
+        <h1 className="page-title">Log</h1>
         <p className="lede">
           Architecture notes, cost lessons, decision logs and a few weekly reviews, in one thread.
         </p>

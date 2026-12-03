@@ -48,8 +48,8 @@ const ROWS: HubRow[] = [
 export default function ResourcesHub() {
   return (
     <div className="pb-12">
-      <header className="mb-12 grid gap-5">
-        <h1 className="m-0 font-semibold" style={{ fontSize: "clamp(40px, 6.5vw, 84px)", lineHeight: 1, letterSpacing: "-0.03em", maxWidth: "16ch" }}>
+      <header className="page-head mb-12">
+        <h1 className="page-title">
           Tools I&apos;ve built and collected while building companies.
         </h1>
         <p className="lede">

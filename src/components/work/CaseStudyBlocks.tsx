@@ -268,7 +268,7 @@ function TagsBlockView({ block }: { block: TagsBlock }) {
 export default function CaseStudyBlocks({ sections, shown }: { sections: CaseStudySection[]; shown?: string }) {
   return (
     <Reveal>
-      <div className="mx-auto max-w-[1100px] px-5 pb-16">
+      <div className="pb-16">
         {sections.map((section, si) => (
         <section key={si} id={chapterId(si)} className="case__chapter mb-12">
           {(section.number || section.eyebrow) && (

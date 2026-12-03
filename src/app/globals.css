@@ -94,7 +94,8 @@
     --nav-h: 72px;
     --col: calc((100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12);
     --rail-w: calc(var(--margin) + 2 * var(--col) + var(--gutter));
-    --content-l: calc(var(--gutter) + 40px);
+    /* Content starts on column 3, beside the rail in columns 1 and 2. */
+    --content-l: calc(2 * var(--gutter));
   }
 }
 
@@ -620,6 +621,11 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 /* ── Inner pages ─────────────────────────────────────────────────── */
 
 .page { min-height: 60svh; background: var(--paper); }
+/* One frame for every inner page: content starts on the nav's margin, and every page head opens the same way. */
+.frame { padding-inline: var(--margin); }
+.page-head { display: grid; gap: 20px; padding-top: 56px; }
+.page-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: var(--t-ui); font-weight: 500; }
+.page-title { margin: 0; max-width: 18ch; font-size: clamp(40px, 6.4vw, 88px); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
 /* Code wraps inside its box instead of running off the edge; operators stay as typed, not ligatures. */
 .page pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-ligatures: none; }
 @media (max-width: 719px) { .page pre { font-size: 12px; } }
@@ -666,7 +672,7 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .runcard__list .check:focus-visible .check__label { translate: 6px 0; }
 
 /* Exhibit: the drawn figure on a case page with no screenshot. Stages sit on one ink line; the rubric is rows. */
-.exhibit { max-width: 1100px; margin: 0 auto 56px; padding: 0 20px; }
+.exhibit { margin: 0 0 56px; }
 .exhibit__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-top: 20px; border-top: 1px solid var(--ink); }
 .exhibit__head .mono { color: var(--muted); }
 .exhibit__stages { display: grid; margin: 28px 0 0; padding: 0; list-style: none; }
@@ -750,8 +756,6 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 
 /* /log: the list on the left, a filter rail on the right that stays in view. On phones the rail sits on top and tags fold away. */
 .feed { display: grid; gap: 24px; }
-.feed__eyebrow { margin: 0 0 8px; font-size: var(--t-ui); font-weight: 600; }
-.feed__title { margin: 0 0 12px; font-size: clamp(36px, 5.6vw, 72px); font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; }
 .feed__head .lede { font-size: 17px; line-height: 1.6; }
 .feed__count { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: var(--t-ui); }
 .feed__label { margin: 0 0 10px; font-size: var(--t-ui); font-weight: 600; }

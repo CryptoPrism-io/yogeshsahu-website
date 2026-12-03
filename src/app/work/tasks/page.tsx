@@ -31,22 +31,17 @@ export default function TasksPage() {
   return (
     <PageShell>
 
-      <header className="mx-auto max-w-[1100px] px-5 pt-10 pb-8 md:px-10">
-        <p className="mb-2 flex items-center gap-2 text-[14px]" style={{ color: "var(--muted)" }}>
+      <header className="page-head frame pb-8">
+        <p className="page-eyebrow">
           Work <span aria-hidden="true">/</span> Delivered tasks
         </p>
-        <h1
-          className="font-bold"
-          style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)", fontSize: "clamp(40px,6.5vw,84px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}
-        >
-          Ten delivered tasks, built to be hard
-        </h1>
-        <p className="mt-6 max-w-[680px]" style={{ fontFamily: "var(--font-body)", fontSize: "clamp(17px,1.8vw,20px)", lineHeight: 1.55, color: "var(--ys-text-soft)" }}>
+        <h1 className="page-title">Ten delivered tasks, built to be hard</h1>
+        <p className="max-w-[680px]" style={{ fontFamily: "var(--font-body)", fontSize: "clamp(17px,1.8vw,20px)", lineHeight: 1.55, color: "var(--ys-text-soft)" }}>
           {SHOWCASE_INTRO.source}, which I led from packaging to final QA. Each task below is anonymised. Open one to see what it asks,
           why it is hard and how it is graded.
         </p>
 
-        <div className="mt-8 grid grid-cols-3 gap-x-4" style={{ borderTop: "1px solid var(--ys-border)" }}>
+        <div className="mt-2 grid max-w-[1100px] grid-cols-3 gap-x-4" style={{ borderTop: "1px solid var(--ys-border)" }}>
           {stats.map((s, i) => (
             <div key={s.l} className="pt-4" style={{ paddingLeft: i === 0 ? 0 : undefined }}>
               <div style={{ fontFamily: "var(--font-headline)", fontWeight: 700, fontSize: "clamp(26px, 7.2vw, 36px)", lineHeight: 1, fontVariantNumeric: "tabular-nums", color: "var(--ys-accent-strong)" }}>{s.v}</div>
@@ -54,16 +49,16 @@ export default function TasksPage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-[760px] text-[16px] leading-[1.6]" style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}>
+        <p className="max-w-[760px] text-[16px] leading-[1.6]" style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}>
           {SHOWCASE_INTRO.model} {SHOWCASE_INTRO.withheld}
         </p>
       </header>
 
-      <section className="mx-auto max-w-[1100px] px-5 pb-14 md:px-10" aria-label="Tasks">
+      <section className="frame pb-14" aria-label="Tasks">
         <TaskShowcase />
       </section>
 
-      <section className="mx-auto max-w-[1100px] px-5 pb-16 md:px-10">
+      <section className="frame pb-16">
         <h2 className="mb-4 text-[22px] font-semibold" style={{ fontFamily: "var(--font-headline)", color: "var(--ys-text)" }}>
           The bar every task was packaged against
         </h2>

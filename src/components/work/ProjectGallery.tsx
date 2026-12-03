@@ -16,7 +16,7 @@ export default function ProjectGallery({
 
   return (
     <Reveal>
-      <section className="mx-auto max-w-4xl px-5 pb-12 pt-2">
+      <section className="max-w-4xl pb-12 pt-2">
       <p
         className="mb-3 text-[13px] font-bold"
         style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
