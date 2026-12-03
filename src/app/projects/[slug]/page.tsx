@@ -4,9 +4,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import LeadershipLens from "@/components/work/LeadershipLens";
-import RunCard from "@/components/work/RunCard";
+import RunCard, { type CaseCheck } from "@/components/work/RunCard";
 import Exhibit from "@/components/work/Exhibit";
 import CaseStudyBlocks from "@/components/work/CaseStudyBlocks";
+import { chapterId } from "@/lib/case-checks";
 import ProjectGallery from "@/components/work/ProjectGallery";
 import PageEvent from "@/components/ui/PageEvent";
 import TrackClick from "@/components/ui/TrackClick";
@@ -53,10 +54,18 @@ export default async function ProjectPage({
 
   if (!project || !card) notFound();
 
+  const study = project.caseStudy;
+  const checks: CaseCheck[] = [
+    ...(study?.exhibit ? [{ id: "exhibit", label: "Exhibit" }] : []),
+    ...(study ? [{ id: "lens", label: "Leadership lens" }] : []),
+    ...(study?.sections ?? []).map((s, i) => ({ id: chapterId(i), label: s.title })),
+  ];
+
   return (
     <PageShell>
       <PageEvent event="case_study_read" props={{ project: project.id }} />
 
+      <div className="case">
       <header className="case-head">
         <div>
           <p className="case-head__tags">{project.tags.join(" / ")}</p>
@@ -84,8 +93,9 @@ export default async function ProjectPage({
             </div>
           )}
         </div>
-        <RunCard p={card} lens={project.caseStudy?.leadershipLens} />
       </header>
+      <RunCard p={card} checks={checks} />
+      <div className="case__body">
 
       {project.caseStudy?.exhibit && <Exhibit exhibit={project.caseStudy.exhibit} />}
 
@@ -144,6 +154,8 @@ export default async function ProjectPage({
       {project.caseStudy && project.caseStudy.sections.length > 0 && (
         <CaseStudyBlocks sections={project.caseStudy.sections} shown={project.stat} />
       )}
+      </div>
+      </div>
 
     </PageShell>
   );

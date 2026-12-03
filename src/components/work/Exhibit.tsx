@@ -7,7 +7,7 @@ import { CheckBox } from "@/components/grader/Check";
  */
 export default function Exhibit({ exhibit }: { exhibit: ExhibitData }) {
   return (
-    <figure className="exhibit" aria-labelledby="exhibit-title">
+    <figure id="exhibit" className="exhibit" aria-labelledby="exhibit-title">
       <figcaption className="exhibit__head">
         <span className="mono">Exhibit</span>
         <h2 id="exhibit-title" className="h3">

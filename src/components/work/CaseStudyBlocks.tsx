@@ -11,6 +11,7 @@ import type {
   Tone,
 } from "@/data/case-studies/types";
 import Reveal from "@/components/ui/Reveal";
+import { chapterId } from "@/lib/case-checks";
 
 const TONE_BORDER: Record<Tone | 'light', string> = {
   navy: "var(--ys-text)",
@@ -269,7 +270,7 @@ export default function CaseStudyBlocks({ sections, shown }: { sections: CaseStu
     <Reveal>
       <div className="mx-auto max-w-[1100px] px-5 pb-16">
         {sections.map((section, si) => (
-        <section key={si} className="mb-12">
+        <section key={si} id={chapterId(si)} className="case__chapter mb-12">
           {(section.number || section.eyebrow) && (
             <p
               className="mb-2 text-[13px] font-bold"

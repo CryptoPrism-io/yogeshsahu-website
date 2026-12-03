@@ -21,7 +21,7 @@ export const lensId = (key: keyof LensData) => `lens-${key}`;
 
 export default function LeadershipLens({ lens }: { lens: LensData }) {
   return (
-    <section aria-labelledby="lens-title" className="lens">
+    <section id="lens" aria-labelledby="lens-title" className="lens">
       <h2 id="lens-title" className="h3 lens__title">
         Leadership lens
       </h2>

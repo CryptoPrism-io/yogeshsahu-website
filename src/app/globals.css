@@ -593,7 +593,17 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .case-head__title { margin: 0 0 20px; font-size: clamp(40px, 6.4vw, 84px); font-weight: 600; line-height: 1.03; letter-spacing: -0.03em; }
 .case-head__lede { margin: 0; max-width: 52ch; font-size: 20px; line-height: 1.5; color: var(--muted); }
 .case-head__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-@media (min-width: 1024px) { .case-head { grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: start; } }
+/* Case page: the reading column, and the run card beside it. On phones the card sits under the hero and scrolls. */
+.case__side { padding: 0 20px 56px; }
+@media (min-width: 1024px) {
+  .case {
+    display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "head side" "body side";
+    column-gap: 32px; max-width: 1240px; margin-inline: auto; padding-right: 20px;
+  }
+  .case > .case-head { grid-area: head; margin: 0; max-width: none; }
+  .case__side { grid-area: side; padding: 56px 0 64px; }
+  .case__body { grid-area: body; min-width: 0; }
+}
 
 .runcard { border: 1.5px solid var(--ink); background: var(--color-paper-muted); }
 .runcard__figure { container-type: inline-size; display: grid; gap: 16px; padding: 20px; border: 0; }
@@ -604,7 +614,9 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .runcard__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding: 14px 20px 6px; border-top: 1.5px solid var(--ink); font-size: var(--t-ui); font-weight: 600; }
 .runcard__head .mono { font-weight: 400; }
 .runcard__list { margin: 0; padding: 0 20px 10px; list-style: none; }
-.runcard__list .check { display: flex; min-height: 44px; font-size: var(--t-ui); font-weight: 500; }
+.runcard__list .check { display: flex; align-items: flex-start; min-height: 44px; padding: 12px 0; font-size: var(--t-ui); font-weight: 500; line-height: 1.35; }
+.runcard__list .check__box { margin-top: 2px; }
+.runcard__list .check__status { padding-left: 10px; }
 .runcard__list li + li .check { border-top: 1px solid var(--line-strong); }
 .runcard__list .check__label { transition: translate var(--d-m) var(--ease); }
 @media (hover: hover) { .runcard__list .check:hover .check__label { translate: 6px 0; } }
