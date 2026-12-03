@@ -5,6 +5,10 @@ import type { ClusterMeta } from "@/data/clusters";
 import { plural, type Project } from "@/lib/projects";
 import Claim from "@/components/grader/Claim";
 import CaseCard from "./CaseCard";
+import { fitItem, fitStyle, type Cols } from "@/lib/fit";
+
+/** Case cards: one column on phones, two on tablets, three on desktop. */
+const CARD_COLS: Cols = { sm: 1, md: 2, lg: 3 };
 import { trackEvent } from "@/lib/analytics";
 
 export default function ClusterSection({
@@ -47,9 +51,9 @@ export default function ClusterSection({
       <p className="mb-9 max-w-[760px]" style={{ color: "var(--muted)" }}>
         {cluster.thesis}
       </p>
-      <ul className="m-0 grid list-none gap-x-6 gap-y-12 p-0" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, 100%), 1fr))" }} data-stagger>
-        {projects.map((p) => (
-          <li key={p.id}>
+      <ul className="fit cards" style={fitStyle(CARD_COLS)} data-stagger>
+        {projects.map((p, i) => (
+          <li key={p.id} {...fitItem(CARD_COLS, projects.length, i)}>
             <CaseCard project={p} checks={checks[p.id] ?? 0} />
           </li>
         ))}

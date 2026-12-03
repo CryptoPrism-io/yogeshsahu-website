@@ -12,6 +12,7 @@ import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
 import { RUBRIC } from "@/data/rubric";
 import { SHOWCASE_TASKS, fullPasses } from "@/data/task-showcase";
 import { getProjectsByCluster, projectHref, projects, type Project } from "@/lib/projects";
+import { fitItem, fitStyle, type Cols } from "@/lib/fit";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -30,6 +31,9 @@ const clusters = CLUSTER_ORDER.map((id) => ({
   meta: CLUSTERS[id],
   projects: getProjectsByCluster(id).filter((p) => !SELECTED_IDS.includes(p.id)),
 })).filter((c) => c.projects.length > 0);
+
+/** Project tiles: two across on phones, three on tablets, four on desktop. */
+const TILE_COLS: Cols = { sm: 2, md: 3, lg: 4 };
 
 const runs = SHOWCASE_TASKS.flatMap((t) => t.modelScores.map((score, attempt) => ({ key: `${t.id}-${attempt}`, score })));
 const passes = SHOWCASE_TASKS.reduce((n, t) => n + fullPasses(t), 0);
@@ -62,9 +66,11 @@ function Tile({ p }: { p: Project }) {
   const body = (
     <>
       <Cover p={p} width={600} height={400} sizes="(min-width: 1024px) 22vw, 46vw" />
-      <span className="tile__name">{p.name}</span>
-      <span className="tile__stat">
-        {p.stat} {p.statLabel}
+      <span className="tile__text">
+        <span className="tile__name">{p.name}</span>
+        <span className="tile__stat">
+          {p.stat} {p.statLabel}
+        </span>
       </span>
     </>
   );
@@ -231,9 +237,9 @@ export default function Home() {
               {clusters.map(({ meta, projects: list }) => (
                 <div key={meta.id} className="cluster">
                   <h3 className="h3 cluster__name">{meta.name}</h3>
-                  <ul className="tiles" data-stagger>
-                    {list.map((p) => (
-                      <li key={p.id}>
+                  <ul className="fit" style={fitStyle(TILE_COLS)} data-stagger>
+                    {list.map((p, i) => (
+                      <li key={p.id} {...fitItem(TILE_COLS, list.length, i)}>
                         <Tile p={p} />
                       </li>
                     ))}

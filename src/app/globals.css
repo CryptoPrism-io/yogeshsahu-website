@@ -534,7 +534,46 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 .cluster { padding-top: 20px; border-top: 1px solid var(--ink); }
 .cluster + .cluster { margin-top: 56px; }
 .cluster__name { margin: 0 0 20px; }
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gutter); margin: 0; padding: 0; list-style: none; }
+/*
+ * Card grids (home tiles, /work cards). Columns come from --cols-sm/md/lg (src/lib/fit.ts). Each card spans two
+ * row tracks, cover then text, as a subgrid, so covers in a row share one height and captions start on one line.
+ * The last card spans the columns its row leaves empty: cover in the first, text across the rest.
+ */
+.fit {
+  --cols: var(--cols-sm); --row-gap: 32px;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter);
+  margin: 0; padding: 0; list-style: none;
+}
+.fit > li { --span: var(--span-sm, 1); display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-column: span var(--span); min-width: 0; }
+.fit .tile { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+.fit .tile__cover { align-self: stretch; width: 100%; }
+.fit.cards { --row-gap: 48px; }
+.tile__text { display: block; min-width: 0; padding-bottom: var(--row-gap); }
+.fit > li[data-wide] { grid-template-columns: subgrid; }
+@media (max-width: 639px) {
+  .fit > li[data-wide~="sm"] .tile { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .fit > li[data-wide~="sm"] .tile__cover { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .fit > li[data-wide~="sm"] .tile__text { grid-area: 1 / 2 / 3 / -1; }
+  .fit > li[data-wide~="sm"] .tile__text > :first-child { margin-top: 0; }
+}
+@media (min-width: 640px) {
+  .fit { --cols: var(--cols-md); }
+  .fit > li { --span: var(--span-md, 1); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .fit > li[data-wide~="md"] .tile { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .fit > li[data-wide~="md"] .tile__cover { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .fit > li[data-wide~="md"] .tile__text { grid-area: 1 / 2 / 3 / -1; }
+  .fit > li[data-wide~="md"] .tile__text > :first-child { margin-top: 0; }
+}
+@media (min-width: 1024px) {
+  .fit { --cols: var(--cols-lg); --row-gap: 40px; }
+  .fit > li { --span: var(--span-lg, 1); }
+  .fit > li[data-wide~="lg"] .tile { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .fit > li[data-wide~="lg"] .tile__cover { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .fit > li[data-wide~="lg"] .tile__text { grid-area: 1 / 2 / 3 / -1; }
+  .fit > li[data-wide~="lg"] .tile__text > :first-child { margin-top: 0; }
+}
 .tile { position: relative; display: block; color: inherit; text-decoration: none; }
 .tile__cover { position: relative; isolation: isolate; display: block; aspect-ratio: 3 / 2; overflow: clip; background: var(--color-paper-muted); }
 /* Screenshots print in ink on the paper of the drawn covers: grey, multiplied onto paper. Colour returns on hover. */
@@ -605,8 +644,6 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 }
 .tile:focus-visible .tile__cta { clip-path: inset(0 0 0 0); }
 .tile:focus-visible .grade[data-state="pending"] .check__fill { transform: scaleX(0.5); }
-@media (min-width: 720px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gutter); } }
 
 /* 6 Hire footer */
 .hire { container-type: inline-size; padding: 88px var(--margin) calc(var(--bar-h) + 40px); }

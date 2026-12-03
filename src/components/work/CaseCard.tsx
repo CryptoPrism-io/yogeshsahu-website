@@ -41,6 +41,7 @@ export default function CaseCard({ project, checks = 0 }: { project: Project; ch
   const body = (
     <>
       <Cover p={project} width={720} height={480} sizes="(min-width: 1024px) 360px, 100vw" cta={project.htmlHref ? "Open the deep dive" : "Read the case study"} />
+      <div className="tile__text">
       <span className="tile__meta">
         <span className="tile__tags">
           {project.tags.slice(0, 4).map((tag) => {
@@ -69,6 +70,7 @@ export default function CaseCard({ project, checks = 0 }: { project: Project; ch
           Internal tool, deep dive
         </span>
       )}
+      </div>
     </>
   );
   return project.htmlHref ? (
