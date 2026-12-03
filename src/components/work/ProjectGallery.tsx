@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import type { Gallery } from "@/lib/projects";
-import Reveal from "@/components/ui/Reveal";
 
 export default function ProjectGallery({
   gallery,
@@ -15,7 +14,7 @@ export default function ProjectGallery({
   const isMobile = gallery.layout === "mobile";
 
   return (
-    <Reveal>
+    <>
       <section className="max-w-4xl pb-12 pt-2">
       <p
         className="mb-3 text-[13px] font-bold"
@@ -75,6 +74,6 @@ export default function ProjectGallery({
         ))}
       </div>
     </section>
-    </Reveal>
+    </>
   );
 }

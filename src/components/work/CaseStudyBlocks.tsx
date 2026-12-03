@@ -10,7 +10,6 @@ import type {
   TagsBlock,
   Tone,
 } from "@/data/case-studies/types";
-import Reveal from "@/components/ui/Reveal";
 import { chapterId } from "@/lib/case-checks";
 
 const TONE_BORDER: Record<Tone | 'light', string> = {
@@ -267,7 +266,7 @@ function TagsBlockView({ block }: { block: TagsBlock }) {
 /** `shown` is the stat the page hero already carries. A stats block does not repeat it. */
 export default function CaseStudyBlocks({ sections, shown }: { sections: CaseStudySection[]; shown?: string }) {
   return (
-    <Reveal>
+    <>
       <div className="pb-16">
         {sections.map((section, si) => (
         <section key={si} id={chapterId(si)} className="case__chapter mb-12">
@@ -309,6 +308,6 @@ export default function CaseStudyBlocks({ sections, shown }: { sections: CaseStu
         </section>
       ))}
     </div>
-    </Reveal>
+    </>
   );
 }
