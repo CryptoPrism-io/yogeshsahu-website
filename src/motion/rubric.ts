@@ -43,12 +43,6 @@ export function startRubric() {
   onPage(() => {
     if (prefersReducedMotion()) return; // the server-rendered final state stands
 
-    // Timed checks (the hero facts): pending at boot, stamped to pass in reading order.
-    document.querySelectorAll<HTMLElement>('[data-check-timed]').forEach((check, i) => {
-      setState(check, 'pending');
-      gsap.delayedCall(0.35 + i * 0.18, () => setState(check, 'pass'));
-    });
-
     // Every check on the page, in reading order. A check's id is the id of the element it grades:
     // a home section, a /work cluster, or <main> itself for the title strip on inner pages.
     const ids = [...new Set([...document.querySelectorAll<HTMLElement>('[data-check]')].map((c) => c.dataset.check!))];
@@ -70,6 +64,19 @@ export function startRubric() {
     let reach = 0;
     let passed = -1;
     const done = new Set<number>();
+
+    // Timed checks (the hero facts): pending at boot, stamped to pass in reading order. The section that
+    // holds them passes with its last fact, so the rail never says "running" beside rows that say "pass".
+    const timed = [...document.querySelectorAll<HTMLElement>('[data-check-timed]')];
+    timed.forEach((check, i) => {
+      setState(check, 'pending');
+      gsap.delayedCall(0.35 + i * 0.18, () => {
+        setState(check, 'pass');
+        if (i < timed.length - 1) return;
+        const owner = sections.findIndex((s) => s?.contains(check));
+        if (owner >= 0) done.add(owner);
+      });
+    });
     const measure = () => {
       bounds = sections.map((s) => {
         const r = s?.getBoundingClientRect();
