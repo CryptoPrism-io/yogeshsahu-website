@@ -28,7 +28,7 @@ export function Engine({ setup }: { setup?: () => void }) {
       mode.current = 'push';
       const href = url.pathname + url.search + url.hash;
       router.prefetch(href);
-      await leave();
+      await leave(url.pathname);
       cleanup();
       router.push(href, { scroll: false });
       // If the route never commits (offline, chunk error), fall back to a full load.

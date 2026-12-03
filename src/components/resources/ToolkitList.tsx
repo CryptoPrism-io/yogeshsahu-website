@@ -149,7 +149,7 @@ export default function ToolkitList() {
                 />
               </div>
               <p
-                className="mb-3 text-[15px] leading-[1.5]"
+                className="mb-3 text-[16px] leading-[1.5]"
                 style={{ color: "var(--color-ink-2)" }}
               >
                 {item.oneLiner}

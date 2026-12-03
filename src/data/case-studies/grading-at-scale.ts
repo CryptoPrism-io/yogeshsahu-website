@@ -13,6 +13,21 @@ export const gradingAtScale: CaseStudyContent = {
     coordinated: 'Task authors, reviewers and delivery leads across teams.',
     nextStep: 'Turn recurring findings into checks that run before a package ships.',
   },
+  exhibit: {
+    title: 'Two questions for every grading criterion',
+    stages: [
+      { label: 'Sample', note: 'Take delivered packages.' },
+      { label: 'Ask', note: 'Two questions for each grading criterion.' },
+      { label: 'Group', note: 'What fails falls into a short list of repeating shapes.' },
+      { label: 'Sweep', note: 'Check every package for those shapes.' },
+    ],
+    checksTitle: 'What fails a grader',
+    checks: [
+      { label: 'Would a wrong or lazy answer still pass?', verdict: 'weak', state: 'fail' },
+      { label: 'Does the task text reveal the check?', verdict: 'leaky', state: 'fail' },
+    ],
+    caption: 'A yes to either question sends the grader back for fixing.',
+  },
   sections: [
     {
       number: '01',

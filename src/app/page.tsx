@@ -143,14 +143,19 @@ export default function Home() {
                   {selected.map((p) => (
                     <li key={p.id}>
                       <Link className="row" href={projectHref(p)}>
-                        <span className="row__title">{p.name}</span>
+                        <span className="row__title">
+                          <span className="check rowcheck" aria-hidden="true">
+                            <CheckBox />
+                          </span>
+                          {p.name}
+                        </span>
                         <span className="row__outcome">{firstSentence(p.description)}</span>
                         <span className="row__stat">
                           <b>{p.stat}</b>
                           <span>{p.statLabel}</span>
                         </span>
                         <span className="row__preview" aria-hidden="true">
-                          {p.image && <Image src={p.image} alt="" width={600} height={400} sizes="320px" loading="lazy" />}
+                          {p.thumb && <Image src={p.thumb} alt="" width={600} height={400} sizes="320px" loading="lazy" />}
                           <b>{p.stat}</b>
                           <span>{p.statLabel}</span>
                           <i>{p.tags.join(", ")}</i>

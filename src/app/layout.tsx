@@ -84,10 +84,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <div id="curtain" aria-hidden="true">
           <div className="curtain__panel" />
-          <span className="curtain__status check mono">
-            <CheckBox />
-            running
-          </span>
+          <p className="curtain__status mono">
+            <span className="curtain__path" data-curtain-path>
+              /
+            </span>
+            <span className="check" data-state="pending" data-curtain-check>
+              <CheckBox />
+              <span data-curtain-word>pending</span>
+            </span>
+          </p>
         </div>
         <SiteNav />
         {children}

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import LeadershipLens from "@/components/work/LeadershipLens";
 import RunCard from "@/components/work/RunCard";
+import Exhibit from "@/components/work/Exhibit";
 import CaseStudyBlocks from "@/components/work/CaseStudyBlocks";
 import ProjectGallery from "@/components/work/ProjectGallery";
 import PageEvent from "@/components/ui/PageEvent";
@@ -85,6 +86,8 @@ export default async function ProjectPage({
         </div>
         <RunCard p={card} lens={project.caseStudy?.leadershipLens} />
       </header>
+
+      {project.caseStudy?.exhibit && <Exhibit exhibit={project.caseStudy.exhibit} />}
 
       {project.image && (
       <div className="mx-auto max-w-[1100px] px-5 pb-8">

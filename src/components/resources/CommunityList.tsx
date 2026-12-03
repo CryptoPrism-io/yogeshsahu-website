@@ -153,7 +153,7 @@ function CommunityRow({ item }: { item: CommunityItem }) {
           </span>
         </div>
         <p
-          className="text-[14px] leading-[1.55]"
+          className="text-[16px] leading-[1.55]"
           style={{ color: "var(--color-ink-2)" }}
         >
           {item.oneLiner}

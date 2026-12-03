@@ -83,12 +83,35 @@ export interface CaseStudySection {
   blocks: CaseStudyBlock[];
 }
 
+/** One step of the method, in the study's own words. */
+export interface ExhibitStage {
+  label: string;
+  note: string;
+}
+
+/** One line of a rubric: what is asked, and the word the grader writes next to it. */
+export interface ExhibitCheck {
+  label: string;
+  verdict: string;
+  state: 'pass' | 'fail';
+}
+
+/** The drawn figure on a case page that has no screenshot. Every word comes from that study's own text. */
+export interface Exhibit {
+  title: string;
+  stages: ExhibitStage[];
+  checksTitle?: string;
+  checks?: ExhibitCheck[];
+  caption: string;
+}
+
 export interface CaseStudyContent {
   slug: string;
   cluster: ClusterId;
   archetype: string;          // e.g. "Founder-Operator"
   oneLineTagline: string;     // shown on /work card and detail header
   leadershipLens: LeadershipLens;
+  exhibit?: Exhibit;
   sections: CaseStudySection[];
   sourceFile: string;         // pointer to the static portfolio HTML
 }

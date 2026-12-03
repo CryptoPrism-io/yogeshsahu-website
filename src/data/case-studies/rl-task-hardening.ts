@@ -13,6 +13,23 @@ export const rlTaskHardening: CaseStudyContent = {
     coordinated: 'Task authors and first-line reviewers.',
     nextStep: 'Make difficulty checks part of authoring, not a fix after review.',
   },
+  exhibit: {
+    title: 'Close the shortcut, keep the goal',
+    stages: [
+      { label: 'Run', note: 'Current models attempt the task.' },
+      { label: 'Watch', note: 'Look at how they pass.' },
+      { label: 'Close', note: 'Shut the shortcut.' },
+      { label: 'Keep', note: 'The goal stays the same.' },
+      { label: 'Check', note: 'Still solvable and fairly graded.' },
+    ],
+    checksTitle: 'Second review on hidden grading checks',
+    checks: [
+      { label: 'The first reviewer gives a verdict', verdict: 'reviewer 1', state: 'pass' },
+      { label: 'I give mine as second reviewer', verdict: 'reviewer 2', state: 'pass' },
+      { label: 'We compare verdicts and settle the differences', verdict: 'calibrated', state: 'pass' },
+    ],
+    caption: 'Each hidden check is reviewed by two calibrated graders instead of one.',
+  },
   sections: [
     {
       number: '01',

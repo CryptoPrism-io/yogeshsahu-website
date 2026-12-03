@@ -59,12 +59,12 @@ export function Drawn({ p }: { p: Project }) {
   return <span className="tile__title">{noBreak(p.name)}</span>;
 }
 
-/** A project's cover: a real screenshot when one exists, otherwise the drawn cover. */
+/** A project's cover: one readable detail of a real screenshot when one was cut, otherwise the drawn cover. */
 export default function Cover({ p, width, height, sizes }: { p: Project; width: number; height: number; sizes: string }) {
-  if (p.image) {
+  if (p.thumb) {
     return (
       <span className="tile__cover">
-        <Image src={p.image} alt="" width={width} height={height} sizes={sizes} loading="lazy" />
+        <Image src={p.thumb} alt="" width={width} height={height} sizes={sizes} loading="lazy" />
       </span>
     );
   }

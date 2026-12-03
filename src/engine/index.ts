@@ -51,7 +51,7 @@ export function boot(setup?: () => void) {
   initPage();
 }
 
-export const leave = () => playLeave();
+export const leave = (path: string) => playLeave(path);
 
 export function cleanup() {
   if (!ready) return;

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { CheckBox } from "@/components/grader/Check";
 import { LayoutGrid, BookOpen } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { listedPosts as posts, ALL_TAGS, type PostKind } from "@/data/posts";
@@ -14,6 +15,15 @@ const KIND_META: Record<PostKind, { label: string; eyebrow: string; color: strin
   journal: { label: "Journal", eyebrow: "J", color: "var(--ys-highlight)" },
   review: { label: "Review", eyebrow: "W", color: "var(--ys-text)" },
 };
+
+/** A filter pill. Hover floods it with ink from the left; the pressed one stays flooded. */
+function Filter({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" className="filter" aria-pressed={active} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
 
 export default function LogList() {
   const [tagFilter, setTagFilter] = useState<TagFilter>("all");
@@ -48,7 +58,7 @@ export default function LogList() {
           Log
         </h1>
         <p
-          className="mb-6 max-w-[60ch] text-[15px] leading-[1.8]"
+          className="mb-6 max-w-[60ch] text-[17px] leading-[1.6]"
           style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
         >
           Architecture notes, cost lessons, decision logs, and weekly
@@ -67,38 +77,21 @@ export default function LogList() {
         {/* kind filter */}
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <LayoutGrid size={13} style={{ color: "var(--ys-text-soft)" }} />
-          <button
-            onClick={() => setKindFilter("all")}
-            className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors"
-            style={
-              kindFilter === "all"
-                ? { background: "var(--ys-text)", color: "var(--ys-surface)", borderColor: "var(--ys-text)" }
-                : { background: "transparent", color: "var(--ys-text-soft)", borderColor: "var(--ys-border)" }
-            }
-          >
+          <Filter active={kindFilter === "all"} onClick={() => setKindFilter("all")}>
             All ({posts.length})
-          </button>
-          {(["thinking", "journal", "review"] as PostKind[]).map((kind) => {
-            const count = posts.filter((p) => p.kind === kind).length;
-            const active = kindFilter === kind;
-            return (
-              <button
-                key={kind}
-                onClick={() => {
-                  trackEvent("log_filter", { kind });
-                  setKindFilter(kind);
-                }}
-                className="rounded-full border px-3 py-1 text-[13px] font-sans transition-colors"
-                style={
-                  active
-                    ? { background: "var(--ys-accent)", color: "var(--ys-surface)", borderColor: "var(--ys-accent)" }
-                    : { background: "transparent", color: "var(--ys-text-soft)", borderColor: "var(--ys-border)" }
-                }
-              >
-                {KIND_META[kind].label} ({count})
-              </button>
-            );
-          })}
+          </Filter>
+          {(["thinking", "journal", "review"] as PostKind[]).map((kind) => (
+            <Filter
+              key={kind}
+              active={kindFilter === kind}
+              onClick={() => {
+                trackEvent("log_filter", { kind });
+                setKindFilter(kind);
+              }}
+            >
+              {KIND_META[kind].label} ({posts.filter((p) => p.kind === kind).length})
+            </Filter>
+          ))}
         </div>
 
         {/* tag filter */}
@@ -109,42 +102,25 @@ export default function LogList() {
           >
             Tags
           </span>
-          <button
-            onClick={() => setTagFilter("all")}
-            className="rounded border px-2 py-0.5 text-[13px] font-sans transition-colors"
-            style={
-              tagFilter === "all"
-                ? { background: "var(--ys-highlight)", color: "var(--ys-surface)", borderColor: "var(--ys-highlight)" }
-                : { background: "transparent", color: "var(--ys-text-soft)", borderColor: "var(--ys-border)" }
-            }
-          >
+          <Filter active={tagFilter === "all"} onClick={() => setTagFilter("all")}>
             all
-          </button>
-          {ALL_TAGS.map((tag) => {
-            const count = posts.filter((p) => p.tags.includes(tag)).length;
-            const active = tagFilter === tag;
-            return (
-              <button
-                key={tag}
-                onClick={() => {
-                  trackEvent("log_filter", { tag });
-                  setTagFilter(active ? "all" : tag);
-                }}
-                className="rounded border px-2 py-0.5 text-[13px] font-sans transition-colors"
-                style={
-                  active
-                    ? { background: "var(--ys-highlight)", color: "var(--ys-surface)", borderColor: "var(--ys-highlight)" }
-                    : { background: "transparent", color: "var(--ys-text-soft)", borderColor: "var(--ys-border)" }
-                }
-              >
-                {tag} ({count})
-              </button>
-            );
-          })}
+          </Filter>
+          {ALL_TAGS.map((tag) => (
+            <Filter
+              key={tag}
+              active={tagFilter === tag}
+              onClick={() => {
+                trackEvent("log_filter", { tag });
+                setTagFilter(tagFilter === tag ? "all" : tag);
+              }}
+            >
+              {tag} ({posts.filter((p) => p.tags.includes(tag)).length})
+            </Filter>
+          ))}
         </div>
 
         {/* posts */}
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-4">
             {filtered.map((post) => {
               const kind = KIND_META[post.kind];
               return (
@@ -152,10 +128,10 @@ export default function LogList() {
                   <Link
                     href={`/log/${post.slug}`}
                     style={{ textDecoration: "none", color: "inherit" }}
-                    className="entry block"
+                    className="entry flood block"
                     onClick={() => trackEvent("journal_read", { post: post.slug })}
                   >
-                    <article className="border-t pt-6" style={{ borderColor: "var(--ys-border)" }}>
+                    <article className="border-t pt-6 pb-6" style={{ borderColor: "var(--ys-border)" }}>
                       <div className="mb-3 flex flex-wrap items-center gap-3">
                         <span
                           className="flex h-5 w-5 items-center justify-center rounded text-[13px] font-bold"
@@ -197,10 +173,13 @@ export default function LogList() {
                           letterSpacing: "-0.02em",
                         }}
                       >
+                        <span className="check rowcheck" aria-hidden="true">
+                          <CheckBox />
+                        </span>
                         {post.title}
                       </h2>
                       <p
-                        className="mb-3 text-[14.5px] leading-[1.7]"
+                        className="mb-3 text-[16px] leading-[1.6]"
                         style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
                       >
                         {post.excerpt}

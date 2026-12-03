@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ClusterMeta } from "@/data/clusters";
-import type { Project } from "@/lib/projects";
+import { plural, type Project } from "@/lib/projects";
 import Claim from "@/components/grader/Claim";
 import CaseCard from "./CaseCard";
 import { trackEvent } from "@/lib/analytics";
@@ -26,7 +26,7 @@ export default function ClusterSection({ cluster, projects, n, of }: { cluster: 
     <section ref={ref} id={cluster.slug} className="cluster-sec scroll-mt-28 border-t pt-6" style={{ borderColor: "var(--ink)" }}>
       <div className="mb-5">
         <Claim id={cluster.slug}>
-          Check {n} of {of}: {projects.length} {projects.length === 1 ? "case study" : "case studies"}
+          Check {n} of {of}: {cluster.name}, {plural(projects.length, "case study", "case studies")}
         </Claim>
       </div>
       <h2 className="mb-3.5 font-semibold" style={{ fontSize: "clamp(30px,4vw,46px)", lineHeight: 1.05, letterSpacing: "-0.02em" }}>

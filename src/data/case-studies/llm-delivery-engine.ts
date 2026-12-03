@@ -13,6 +13,17 @@ export const llmDeliveryEngine: CaseStudyContent = {
     coordinated: 'Delivery teams, reviewers and client-facing leads for frontier AI-lab and AI-research clients.',
     nextStep: 'Feed model stress-test findings into new client proposals.',
   },
+  exhibit: {
+    title: 'One path for every package',
+    stages: [
+      { label: 'Proposal', note: 'Scope the engagement.' },
+      { label: 'Packaging standard', note: 'One standard for every team.' },
+      { label: 'QA gates', note: 'Every package passes before it moves on.' },
+      { label: 'Handoffs', note: 'Clear handoffs between teams.' },
+      { label: 'Final deliverable', note: '10,000+ tasks delivered.' },
+    ],
+    caption: 'The delivery path, drawn from the method below.',
+  },
   sections: [
     {
       number: '01',

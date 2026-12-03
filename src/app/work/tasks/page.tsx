@@ -56,7 +56,7 @@ export default function TasksPage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-[760px] text-[13.5px] leading-[1.6]" style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}>
+        <p className="mt-6 max-w-[760px] text-[16px] leading-[1.6]" style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}>
           {SHOWCASE_INTRO.model} {SHOWCASE_INTRO.withheld}
         </p>
       </header>
@@ -71,7 +71,7 @@ export default function TasksPage() {
         </h2>
         <ol className="grid gap-3 md:grid-cols-2" style={{ margin: 0, padding: 0, listStyle: "none" }}>
           {QA_GATES.map((g, i) => (
-            <li key={g} className="flex gap-3" style={{ fontFamily: "var(--font-body)", fontSize: 15, lineHeight: 1.5, color: "var(--ys-text)" }}>
+            <li key={g} className="flex gap-3" style={{ fontFamily: "var(--font-body)", fontSize: 16, lineHeight: 1.5, color: "var(--ys-text)" }}>
               <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--ys-text-soft)", paddingTop: 3 }}>{String(i + 1).padStart(2, "0")}</span>
               {g}
             </li>

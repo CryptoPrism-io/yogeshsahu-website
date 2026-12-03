@@ -23,7 +23,7 @@ export default function CaseCard({ project }: { project: Project }) {
         })}
       </span>
       <h3 className="tile__name h3">{project.name}</h3>
-      <span className="mt-2 block text-[15px] leading-[1.5]" style={{ color: "var(--muted)" }}>
+      <span className="mt-2 block text-[16px] leading-[1.5]" style={{ color: "var(--muted)" }}>
         {project.description}
       </span>
       {hasNumber(project.stat) && (

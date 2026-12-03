@@ -29,6 +29,8 @@ export interface Project {
   hideGithub?: boolean;
   htmlHref?: string;
   image?: string;
+  /** One readable detail cut from a screenshot for the tile cover (scripts/make-thumbs.mjs), 960x640. */
+  thumb?: string;
   gallery?: Gallery;
   reportHref?: string;
   reports?: { label: string; href: string }[];
@@ -43,6 +45,9 @@ export interface Project {
 
 /** "DB-H" stays on one line: hyphens inside a word become non-breaking hyphens. */
 export const noBreak = (text: string) => text.replace(/(?<=\w)-(?=\w)/g, '\u2011');
+
+/** "1 case study", "5 case studies". */
+export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** A stat is a number ("28", "10,000+", "<50ms") or a word ("Daily", "Signal"). Words are never shown as figures. */
 export const hasNumber = (stat: string) => /\d/.test(stat);
@@ -110,6 +115,7 @@ export const projects: Project[] = [
     githubHref: 'https://github.com/CryptoPrism-io/cryptoprism-onchain',
     hideGithub: true,
     image: '/images/projects/cryptoprism-onchain/02-onchain.webp',
+    thumb: '/images/thumbs/cryptoprism-onchain.webp',
     gallery: {
       layout: 'wide',
       intro: 'Three screens from the on-chain analytics surface, discovery feed, on-chain primary view, and cross-chain intelligence.',
@@ -136,6 +142,7 @@ export const projects: Project[] = [
     githubHref: 'https://github.com/CryptoPrism-io/cryptoprism-api',
     hideGithub: true,
     image: '/images/projects/cryptoprism-api/01-dashboard.webp',
+    thumb: '/images/thumbs/cryptoprism-api.webp',
     gallery: {
       layout: 'wide',
       intro: 'The consumer-facing dashboard powered by the API, the primary integration target for downstream products.',
@@ -158,6 +165,7 @@ export const projects: Project[] = [
     href: 'https://github.com/CryptoPrism-io/times-fm-100-coin-bot',
     githubHref: 'https://github.com/CryptoPrism-io/times-fm-100-coin-bot',
     image: '/images/projects/timesfm-trading-bot/01-tier1-wide-swing.webp',
+    thumb: '/images/thumbs/timesfm-trading-bot.webp',
     gallery: {
       layout: 'wide',
       intro: "Five reports from the actual c3 OOS validation run (Apr 1-19, 2026) plus a live PnL snapshot. All numbers are pulled from the bot's Postgres state, no synthetic data.",
@@ -185,6 +193,7 @@ export const projects: Project[] = [
     href: 'https://github.com/CryptoPrism-io/CryptoPrism-News-Fetcher',
     githubHref: 'https://github.com/CryptoPrism-io/CryptoPrism-News-Fetcher',
     image: '/images/projects/news-fetcher-cover.webp',
+    stages: ['News sentiment', 'Spot trading decisions', 'Binance API'],
     reportHref: '/reports/ml-signal-architecture.html',
     reports: [
       { label: 'ML Architecture', href: '/reports/ml-signal-architecture.html' },
@@ -207,6 +216,7 @@ export const projects: Project[] = [
     href: 'https://ai-becoming.web.app',
     githubHref: 'https://github.com/CryptoPrism-io/pratyaksha',
     image: '/images/projects/pratyaksha/02-soul-mapping.webp',
+    thumb: '/images/thumbs/pratyaksha.webp',
     gallery: {
       layout: 'mobile',
       intro: 'Five screens from the "Becoming" cognitive-mirror experience, soul mapping, journaling, conversational analysis, and the visual identity.',
@@ -233,6 +243,7 @@ export const projects: Project[] = [
     href: 'https://ai-polymind.web.app',
     githubHref: 'https://github.com/CryptoPrism-io/gyanmarg',
     image: '/images/projects/gyanmarg/04-visualizations.webp',
+    thumb: '/images/thumbs/gyanmarg.webp',
     gallery: {
       layout: 'wide',
       intro: 'Four screens from the GyanMarg adaptive learning platform, chapter timeline, library, scroll-based reading, and visualization workspace.',
@@ -258,6 +269,7 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     image: '/images/projects/ai-bharatverse/01-landing.webp',
+    thumb: '/images/thumbs/ai-bharatverse.webp',
     gallery: {
       layout: 'wide',
       intro: 'Four screens from the AI Bharatverse experience for Times of India, landing, conversational exploration, long-form deep dive, and the editorial fact-check console used by historians.',
@@ -283,6 +295,7 @@ export const projects: Project[] = [
     href: 'https://apps.apple.com/us/app/kari-and-the-lost-shrines/id1561474376',
     githubHref: '',
     image: '/images/projects/kari/01-collect-relics.webp',
+    thumb: '/images/thumbs/kari.webp',
     gallery: {
       layout: 'mobile',
       intro: 'Promotional captures from Kari: Lost Shrines, 2D side-scrolling exploration with light-puzzle mechanics, Indian mythology art direction.',
@@ -321,6 +334,7 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     image: '/images/projects/trinetry-erp/01-mission-control.webp',
+    thumb: '/images/thumbs/trinetry-erp.webp',
     gallery: {
       layout: 'wide',
       intro: 'Four screens illustrating the agentic AI surface, Mission Control, autonomous decision audit trail, AI-augmented inventory, and progressive trust configuration.',
@@ -361,6 +375,7 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     image: '/images/projects/fxsaarthi/01-saarthi.webp',
+    thumb: '/images/thumbs/fxsaarthi.webp',
     gallery: {
       layout: 'wide',
       intro: 'The Saarthi AI conversational surface for FX traders.',
@@ -383,6 +398,7 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     image: '/images/projects/pgg-erp/01-sales-dashboard.webp',
+    thumb: '/images/thumbs/pgg-erp.webp',
     gallery: {
       layout: 'wide',
       intro: 'Four screens from the production GST invoicing system serving Pune Global Group, Express + EJS + Prisma + PostgreSQL on Cloud Run.',
@@ -408,6 +424,7 @@ export const projects: Project[] = [
     href: '',
     githubHref: '',
     image: '/images/projects/pgg-crm/01-pipeline-kanban.webp',
+    thumb: '/images/thumbs/pgg-crm.webp',
     gallery: {
       layout: 'wide',
       intro: 'Four screens from the live PGG Outreach CRM, generated from the production EJS templates and Express routes.',
@@ -539,6 +556,9 @@ export const featuredProjects = projects.filter(p => p.featured);
 export function projectHref(p: Project): string {
   return p.internalHref ?? p.htmlHref ?? `/projects/${p.id}`;
 }
+
+/** Every project shown on /work: the ones filed under a cluster. */
+export const clusteredProjects = projects.filter((p) => p.cluster);
 
 export function getProjectsByCluster(cluster: ClusterId): Project[] {
   return projects.filter((p) => p.cluster === cluster);
