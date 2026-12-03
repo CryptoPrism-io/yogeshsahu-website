@@ -211,7 +211,7 @@ export const projects: Project[] = [
     featured: false,
     href: '',
     githubHref: 'https://github.com/CryptoPrism-io/CryptoPrism-News-Fetcher',
-    stages: ['3-day label', 'Residual and cross-coin features', 'LightGBM ranking', 'Regime gate'],
+    stages: ['3-day label', 'Cross-coin features', 'LightGBM ranking', 'Regime gate'],
     reportHref: '/reports/ml-signal-architecture.html',
     reports: [
       { label: 'ML architecture (April 2026)', href: '/reports/ml-signal-architecture.html' },
