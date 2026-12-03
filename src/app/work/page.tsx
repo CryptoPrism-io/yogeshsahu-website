@@ -25,7 +25,7 @@ export default function WorkPage() {
 
       <WorkPageHeader />
 
-      <div className="dense mx-auto max-w-[1180px] px-5 pb-[100px] md:px-10">
+      <div className="mx-auto max-w-[1180px] px-5 pb-[100px] md:px-10">
         {CLUSTER_ORDER.map((id, i) => (
           <ClusterSection
             key={id}

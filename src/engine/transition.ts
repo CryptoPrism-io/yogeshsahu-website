@@ -16,6 +16,7 @@ function setCheck(c: HTMLElement, state: 'pending' | 'running') {
 export function playLeave(path: string): Promise<unknown> {
   const c = curtain();
   if (!c) return Promise.resolve();
+  c.hidden = false;
   const dest = c.querySelector('[data-curtain-path]');
   if (dest) dest.textContent = path;
   setCheck(c, 'pending');
@@ -36,13 +37,16 @@ export function playLeave(path: string): Promise<unknown> {
 export function playEnter(): Promise<unknown> {
   const c = curtain();
   if (!c) return Promise.resolve();
-  if (prefersReducedMotion()) return Promise.resolve(gsap.to(c, { autoAlpha: 0, duration: 0.15 }));
+  // Between transitions the curtain is out of the layout, so nothing hidden sits on the page.
+  const hide = () => { c.hidden = true; };
+  if (prefersReducedMotion()) return Promise.resolve(gsap.to(c, { autoAlpha: 0, duration: 0.15, onComplete: hide }));
   const panel = c.querySelector('.curtain__panel');
   return Promise.resolve(
     gsap.timeline()
       // "running" stays up for a beat so it can be read before the curtain clears.
       .to(c.querySelector('.curtain__status'), { autoAlpha: 0, duration: 0.12, delay: 0.14 })
       .to(panel, { clipPath: 'inset(0% 0% 0% 100%)', duration: DUR.l, ease: EASE })
-      .set(c, { autoAlpha: 0 }),
+      .set(c, { autoAlpha: 0 })
+      .call(hide),
   );
 }

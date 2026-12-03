@@ -178,7 +178,7 @@ export default function InvestorPool({ initialFilters }: { initialFilters?: { ty
               Explore Investors & Export Lead Lists
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: "var(--ys-text-soft)" }}>
-              Curated, verified pool of global angel investors, VCs, individual family offices, and tech incubators. Search, filter, and export into CSV or Excel for outreach. <span className="opacity-60">High = 4+ data fields filled · Med = 3 fields · Basic {"<"}3 fields</span>
+              Curated, verified pool of global angel investors, VCs, individual family offices, and tech incubators. Search, filter, and export into CSV or Excel for outreach. <span>High = 4+ data fields filled · Med = 3 fields · Basic {"<"}3 fields</span>
             </p>
           </div>
 

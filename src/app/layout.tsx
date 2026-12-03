@@ -82,7 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div id="curtain" aria-hidden="true">
+        <div id="curtain" aria-hidden="true" hidden>
           <div className="curtain__panel" />
           <p className="curtain__status mono">
             <span className="curtain__path" data-curtain-path>
