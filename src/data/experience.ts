@@ -46,7 +46,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: "Sep 2023 - Mar 2024",
     role: "ML Engineer, Credit-Card Fraud Analytics",
     company: "Barclays",
-    desc: "ML pipelines for credit card fraud detection. Fine-tuned models for real-time transaction anomaly detection on large-scale financial datasets.",
+    desc: "Fine-tuned fraud models to flag card transactions in real time on large-scale financial datasets. Built the ML pipelines that fed them.",
     tags: ["Python", "ML", "Data Pipelines", "SQL"],
     active: false,
     brandSlug: "barclays",

@@ -158,7 +158,7 @@ export const projects: Project[] = [
   {
     id: 'timesfm-trading-bot',
     name: 'TimesFM 100-Coin Trading Bot',
-    description: "ML-powered trading bot using Google TimesFM for signal generation across 100 coins. Automated execution via Binance API.",
+    description: "Fine-tuned Google TimesFM on a CPU-only VM, with no GPUs, and ran its signals live on Binance across 100 coins in 4 tiers.",
     stat: '100',
     statLabel: 'coins tracked',
     tags: ['Python', 'TimesFM', 'Binance API', 'BigQuery'],
