@@ -32,11 +32,11 @@ function Stages({ p, stages }: { p: Project; stages: string[] }) {
 }
 
 /**
- * What a project draws when it has no screenshot, in the run-grid style: the stat and one box per unit
- * when the stat is a number, its pipeline stages when it lists them, the title alone otherwise.
+ * What a project draws when it has no screenshot, in the run-grid style: a number stat with one box per unit
+ * or, failing that, its stages; a word stat draws only the stages; the title alone otherwise.
  * No word is shown as a figure.
  */
-export function Drawn({ p }: { p: Project }) {
+export function Drawn({ p, figureOnly = false }: { p: Project; figureOnly?: boolean }) {
   if (hasNumber(p.stat)) {
     const units = unitCount(p.stat);
     return (
@@ -45,12 +45,14 @@ export function Drawn({ p }: { p: Project }) {
           <b>{p.stat}</b>
           <span>{p.statLabel}</span>
         </span>
-        {units > 0 && (
+        {units > 0 ? (
           <span className="units">
             {Array.from({ length: units }, (_, i) => (
               <i key={i} />
             ))}
           </span>
+        ) : (
+          p.stages && !figureOnly && <Stages p={p} stages={p.stages} />
         )}
       </>
     );

@@ -523,6 +523,9 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .units i { width: 12px; height: 12px; border: 1.5px solid var(--ink); background: var(--ink); transition: background-color var(--d-s) var(--ease); }
 /* Pipeline stages: passed checks joined by a line. Then a tick row for how often it runs. */
 .tile__cover--drawn:has(.stages) { grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; align-content: stretch; }
+/* A number stat with stages: the figure on top, the stages fill the rest of the box. */
+.tile__cover--drawn:has(.tile__figure + .stages) { grid-template-rows: auto minmax(0, 1fr); }
+.tile__figure + .stages { font-size: clamp(12px, 4.6cqi, 17px); }
 .stages { display: flex; flex-direction: column; font-size: clamp(12px, 5.6cqi, 20px); font-weight: 500; line-height: 14px; }
 .stage { position: relative; align-items: flex-start; gap: 10px; }
 .stage:not(:last-child) { flex: 1; min-height: 24px; }

@@ -37,7 +37,7 @@ export interface Project {
   cluster?: ClusterId;
   /** Link straight to an internal page instead of /projects/[id] (e.g. /resources/analytics). */
   internalHref?: string;
-  /** What the pipeline does, in order, in words taken from the description. Drawn on the cover when there is no screenshot. */
+  /** What the work does, in order, in words taken from the description or the case study's exhibit. Drawn on the cover when there is no screenshot. */
   stages?: string[];
   /** How often it runs, when the stat says so. Drawn as a tick row. */
   cadence?: 'daily' | 'scheduled';
@@ -65,6 +65,7 @@ export const projects: Project[] = [
     description: 'Led org-wide packaging and delivery for frontier AI-lab clients: one packaging standard, QA gates and handoffs, from proposal to final deliverable.',
     stat: '10,000+',
     statLabel: 'tasks delivered',
+    stages: ['Proposal', 'Packaging standard', 'QA gates', 'Handoffs', 'Final deliverable'],
     tags: ['LLM Training', 'Delivery QA', 'Packaging'],
     category: ['ai'],
     language: 'Python',
@@ -79,6 +80,7 @@ export const projects: Project[] = [
     description: 'Audited delivered task packages for weak or leaky graders: checks that pass wrong answers or give the answer away.',
     stat: '50,000+',
     statLabel: 'criteria audited',
+    stages: ['Sample', 'Ask', 'Group', 'Sweep'],
     tags: ['Grader Audits', 'Rubrics', 'Verifiers'],
     category: ['ai'],
     language: 'Python',
@@ -93,6 +95,7 @@ export const projects: Project[] = [
     description: 'Made too-easy RL tasks measure real skill, and acted as calibrated second reviewer on hidden grading checks.',
     stat: '2×',
     statLabel: 'review on hidden checks',
+    stages: ['Run', 'Watch', 'Close', 'Keep', 'Check'],
     tags: ['RL Environments', 'Coding Agents', 'Calibration'],
     category: ['ai'],
     language: 'Python',
@@ -353,6 +356,7 @@ export const projects: Project[] = [
     description: 'React-based analytics dashboard for crypto portfolio tracking and market visualization.',
     stat: '1K+',
     statLabel: 'coins tracked',
+    stages: ['Portfolio tracking', 'Market visualization'],
     tags: ['React', 'TypeScript', 'Chart.js', 'Tailwind CSS'],
     category: ['fintech', 'web'],
     language: 'TypeScript',
@@ -443,6 +447,7 @@ export const projects: Project[] = [
     description: 'Daily 1,000-coin OHLCV ingestion with 130+ technical indicators across a 3-database Postgres cluster. The market-data foundation every CryptoPrism product reads from.',
     stat: '1,000',
     statLabel: 'coins daily',
+    stages: ['Daily OHLCV ingestion', '130+ technical indicators', '3-database Postgres cluster'],
     tags: ['Python', 'PostgreSQL', 'Indicators'],
     category: ['tools'],
     language: 'Python',

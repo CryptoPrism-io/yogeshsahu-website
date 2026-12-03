@@ -16,7 +16,7 @@ export default function RunCard({ p, checks }: { p: Project; checks: CaseCheck[]
       <div className="runcard pinned" data-rail>
         <div className="runcard__figure">
           {drawn ? (
-            <Drawn p={p} />
+            <Drawn p={p} figureOnly />
           ) : (
             <p className="runcard__word">
               <b>{p.stat}</b> {p.statLabel}
