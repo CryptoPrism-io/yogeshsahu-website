@@ -518,14 +518,84 @@ Branch `redesign/grader-pass5`, commits `2e2ae96` to `23deacc`. The round 4 revi
 ### 7.10 One back link per page (commit `53ce577`)
 - **What.** Log posts lost their "← Log" link. Resource pages, `/resources/analytics` and `/work/tasks` show their breadcrumb as plain text. The strip's "Back to ..." link is the only one.
 
+### 7.11 Narrow number covers drop their stage list (commit `93e178c`)
+- **What.** Below 220 px wide, a number cover shows the number alone. Desktop keeps the stage list.
+- **Why.** On a 390 px phone the CryptoPrism DB cover is 169 px wide. The stage list added in 7.5 was clipped inside the fixed 3:2 cover and overlapped the number.
+- **How.** One container query in `globals.css`: `@container (max-width: 220px) { .tile__figure + .stages { display: none; } }`.
+
 **Round 5 result.** Audit: 0 FAIL, 5 WARN (four log post titles over 70 characters, one 501 KB image). Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.36 to 2.15 s. Largest page JavaScript: 280 KB gzipped, on case pages.
+
+## Phase 8. Round 6 fixes (3 Dec)
+
+Branch `redesign/grader-pass6`, commits `c9844dc` to `bb96278`. The round 5 reviewer's eleven fixes, in their order. The reviewer's idea to move or reframe /resources was skipped on purpose.
+
+### 8.1 Case cards show how much of their case page was read (commit `c9844dc`)
+- **What.**
+  - Every /work card that opens a case page shows that page's rubric beside its tags. Unread, it reads "3 checks, pending" with an empty box. Part read, "2 of 3, running" with the box filled to that share. Fully read, "3 of 3, pass" with a tick.
+  - Hovering or focusing an unread card half fills its box, like the home rows.
+  - Cards that open an internal deep dive or a resource page have no rubric, so they show none.
+- **Why.** The rubric stopped at the hub pages. The reviewer asked for a check on each card, but only for states that are true.
+- **How.**
+  - The rubric driver in `src/motion/rubric.ts` already grades each case-page section. It now also keeps the highest passed count per page in `localStorage` (`rubric:/projects/<id>`). The card reads it after load. Nothing new listens to scroll.
+  - The case-page rubric builder moved to `caseChecks()` in `src/lib/case-checks.ts`, so the run card and the /work count come from one place. `src/app/work/page.tsx` passes each card its count.
+  - With storage blocked, under reduced motion, or before the page runs, every card stays "pending". The /log rows still carry no check.
+
+### 8.2 Hovers keep rows aligned (commit `2a4df77`)
+- **What.** Titles no longer slide 8 px right on hover on home rows, case cards, log rows, task rows and resource rows. The band, the half-filled row check, the thicker rule and the ink call-to-action bar stay. Log prev/next links and the toolkit and community lists gain the band.
+- **Why.** Only the title moved, so it fell out of line with its eyebrow, caption and stat.
+- **How.** The `translate: 8px 0` rules are gone from `globals.css`. `flood` added in `src/app/log/[slug]/page.tsx`, `CommunityList.tsx` and `ToolkitList.tsx`.
+
+### 8.3 Shorter phone chrome (commit `1728946`)
+- **What.** Below 600 px the strip names the page by its last path segment ("llm-delivery-engine", was "projects/llm-deli...") and the back link reads "Work". Screen readers still hear the full path and "Back to work".
+- **Why.** The path was cut off on phones.
+- **How.** `src/components/site/TitleStrip.tsx` renders both forms; CSS picks one. The nav already steps away while scrolling down and returns on scroll up (`src/motion/setup.ts`), so the strip is the only bar while reading. The round 5 phone shot that showed both bars was taken right after a jump back up the page, which counts as scrolling up.
+
+### 8.4 Less empty space between home sections (commit `9fa8111`)
+- **What.** Sections pad 72 px on phones and 96 px on desktop (were 96 and 136). Two plain sections in a row share one gap of about 120 px. Experience to Projects drops from about 270 px to about 120 px. The orange band keeps 96 px inside, down from 136.
+- **How.** `.sec` in `globals.css`, with `.sec:not(.on-field) + .sec:not(.on-field) { padding-top: 24px }`.
+
+### 8.5 One look for every project cover (commit `029d259`)
+- **What.** Screenshots render in greyscale, multiplied onto the same paper as the drawn covers, inside the same 1.5 px ink frame. Dark product screens read as ink, light ones as paper. Colour comes back on hover or focus.
+- **Why.** Navy and black screenshots sat beside beige drawn cards and looked like two sites.
+- **How.** `filter: grayscale(1) contrast(1.06)` and `mix-blend-mode: multiply` on `.tile__cover img`, `isolation: isolate` on the cover. The images are the same real screenshots. Case pages still show them in full colour.
+
+### 8.6 Two one-liners say what was decided (commit `8742aba`)
+- **What.**
+  - TimesFM: "Fine-tuned Google TimesFM on a CPU-only VM, with no GPUs, and ran its signals live on Binance across 100 coins in 4 tiers."
+  - Barclays: "Fine-tuned fraud models to flag card transactions in real time on large-scale financial datasets. Built the ML pipelines that fed them."
+- **Why.** The old lines named a technology but no decision or result.
+- **How.** `src/lib/projects.ts` and `src/data/experience.ts`. Every fact was already in that project's case study or entry. No new numbers.
+
+### 8.7 Log posts first on phones (commits `e7b25f2`, `bb96278`)
+- **What.** On phones the post count and one Filter button sit above the first post. Type and Tags open under it. The button shows how many filters are on, for example "Filter (1)". The first post starts about 395 px down, was about 665 px. Desktop keeps the sticky rail.
+- **How.** `src/components/log/LogList.tsx`: one button with `aria-expanded` and `aria-controls`, one panel. `.feed__bar` and `.feed__panel` in `globals.css`.
+
+### 8.8 Task stats in one row on phones (commit `498b599`)
+- **What.** The three stats on /work/tasks are a 3-column row at 390 px, numbers at about 28 px. They took about 250 px stacked.
+- **How.** `src/app/work/tasks/page.tsx`.
+
+### 8.9 Titles and one heavy image (commit `8833b25`)
+- **What.**
+  - Four log titles were trimmed so the page title with " | Yogesh Sahu" is 70 characters or fewer: "What happens with no CI: the pratyaksha deploy", "Firebase Auth vs custom JWT: what CryptoPrism chose", "Why CryptoScore weights are a product decision", "Building a 72 PB pipeline instead of buying Glassnode". URLs are unchanged.
+  - The TimesFM live PnL screenshot is 1280 px wide and 208 KB, was 1600 px and 501 KB.
+- **Why.** The audit warned on both.
+- **How.** `src/data/posts.ts`. The image is a long report (1600 x 11344), so even quality 25 at 1600 px stayed at 259 KB. It shows at most about 860 px wide, so 1280 px keeps it sharp.
+
+### 8.10 Code wraps at every width (commit `eeab4f0`)
+- **What.** Code boxes on /resources/analytics wrap inside the box on desktop too. `===` and `!==` show as typed, not as ligatures.
+- **How.** `.page pre` in `globals.css`: `white-space: pre-wrap`, `overflow-wrap: anywhere`, `font-variant-ligatures: none`.
+
+### 8.11 Nav links carry the row check (commits `5f1edcf`, `4182eee`)
+- **What.** On wide pointer screens each nav link has the row check before its label. It half fills on hover, on focus and for the current page. The underline still draws.
+- **Why.** The nav hover only drew an underline.
+- **How.** `src/components/site/SiteNav.tsx` and `.navcheck` in `globals.css`, shown only with `(hover: hover) and (min-width: 1024px)` so the phone nav keeps its width. The rule is scoped to `.nav`, because the shared `.check` rule comes later and had shown the boxes on phones.
+
+**Round 6 result.** Audit: 0 FAIL, 0 WARN on 40 pages. Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.37 to 2.19 s (home is the slowest). Largest page JavaScript: 281 KB gzipped, on case pages. The crawl's request "errors" are aborted link prefetches only, the same counts as round 5.
 
 ## Known open items
 
 - The inside of the investor directory still uses boxed cards and square buttons.
 - The `public/reports/*.html` pages still load Google Fonts.
 - The weekly bot still runs. New weeks need a read before they stay listed.
-- Four log post `<title>`s are over 70 characters.
-- One image is 501 KB: `public/images/projects/timesfm-trading-bot/05-live-pnl-apr24.webp`.
 - Eslint errors that existed before this work (about 20) are untouched.
 - Colleague quotes are not on the site yet. They will be added only from real recommendations.
