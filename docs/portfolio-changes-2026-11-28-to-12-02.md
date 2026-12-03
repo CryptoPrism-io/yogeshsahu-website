@@ -652,10 +652,63 @@ Branch `redesign/grader-pass7`, commits `76b9beb` to `bfff4dc`. The round 6 revi
 
 **Round 7 result.** Audit: 0 FAIL, 0 WARN on 40 pages. Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.43 to 2.22 s (home is the slowest). Largest page JavaScript: 255 KB gzipped (/resources/playbooks). Case pages 242 KB. The crawl's request "errors" are aborted link prefetches only.
 
+## Phase 10. Round 8 fixes (3 Dec)
+
+Branch `redesign/grader-pass8`, commits `ad1f381` to `527d6b8`. The round 7 reviewer's nine fixes, in their order. Round 7's frame (one left edge, `.fit` grids) is kept.
+
+### 10.1 Inner page heads open on the field (commit `ad1f381`)
+- **What.**
+  - Every inner page head is a terracotta block, edge to edge under the title strip, like the home hero: /work, /work/tasks, case pages, /log, log posts, /resources and every resource page.
+  - Titles are poster size: 8vw on desktop (115 px at 1440), 11.5vw on phones (45 px at 390). Titles over 40 characters, and the two long resource titles, are one step down.
+  - The lede under the title is 22 px on desktop and 19 px on phones, in ink. Eyebrows are 15 px.
+  - Case pages: the head spans both columns. Below it, the reading column and the run card, pinned beside it, start on one line.
+  - Body copy on inner pages is 17 to 18 px: case prose, callouts and lens text, log excerpts and posts, resource rows, playbook, toolkit and community lists, /work card text. /work card names are 22 px.
+- **Why.** The reviewer said inner pages lost the home's poster: titles near 48 px, body near 14 px, content stopping halfway across.
+- **How.** `.page-head`, `.page-title`, `.page-title--long` and `.page-lede` in `globals.css`. Inside the head the muted colour tokens are set to ink, so older inline styles stay AA on the field. The head steps out of `.frame` with a negative margin, so the text keeps the frame's left edge.
+
+### 10.2 Task runs at the home grid's size (commit `0073550`)
+- **What.** Each task on /work/tasks draws its four runs as boxes, 44 px on desktop and 40 px on phones, filled to the run score. A full pass is solid ink with a tick, as on home. Task titles are 24 to 30 px. The stats and the model note sit below the field head.
+- **Why.** The page's strongest proof was drawn as 20 px bars.
+- **How.** `components/grader/RunCell.tsx` is the one run box. Home's 40-run grid and the task rows both use it. On paper a score fills in the field colour.
+
+### 10.3 Hovers on text rows (commit `2dfa7bf`)
+- **What.**
+  - The footer email floods paper from the left and turns ink, like the primary button.
+  - Case-page rubric rows tint, a pending box half fills, and the label steps in. They no longer pick up the generic underline.
+  - Resource rows tint, as log rows do. A passed check stays full.
+- **Why.** These links only thickened an underline or darkened a rule.
+
+### 10.4 Home scroll frame rate (commit `527d6b8`)
+- **What.** Tile images on home animate scale only. The colour swap on hover no longer transitions the filter.
+- **Measured.** In the full crawl, home on desktop scrolls at 54 fps with a worst frame of 300 ms (round 7: 47 fps, 567 ms). Every other page is 60. Alone, outside the crawl, home measured 60 fps with an 18 ms worst frame in most runs, before and after this change. The long frame comes rarely, has no script behind it (it is in the paint phase), and could not be tied to one effect. The 60 fps target is not met yet.
+- **How.** Every home image already had `decoding="async"`, a width and a height. The filter transition was the one non-transform animation a moving pointer triggers on blended images.
+
+### 10.5 Decks are not a link yet (commit `2dfa7bf`)
+- **What.** On /resources, "Decks & Templates" stays in the list with "pending", but it is plain text with no arrow. `/resources/decks` still builds.
+
+### 10.6 Check output on the field (commit `e093d68`)
+- **What.** Mono status words and paths on terracotta go from 13 to 14 px: title strips, hero facts, the runs band. Ink on the field is 4.65:1.
+
+### 10.7 /work on phones (commit `51352c1`)
+- **What.** Below 640 px each group shows three case cards and a "Show all 5" button. The button has `aria-expanded` and `aria-controls`. Without JS every card shows.
+- **Result.** /work on a phone is 10,341 px tall, down from 13,814.
+
+### 10.8 Mood on its own line (commit `b559d22`)
+- **What.** On phones a /log row puts "mood: ..." on its own line, so the read time stays on the meta line.
+
+### 10.9 The 404 lists its checks (commit `b559d22`)
+- **What.** Under "Task not found." the page lists two failed checks as rows: "A page exists at this address" and "A redirect exists for this address". Then "0 of 2 checks passed." Both are true of any address that lands there.
+
+### Skipped
+- New exhibits, charts or screenshots on case studies, and evidence in log posts. They need facts the site does not have yet.
+
+**Round 8 result.** Audit: 0 FAIL, 0 WARN on 40 pages. Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.44 to 2.33 s (home is the slowest). Desktop scroll: 60 fps on 8 page types, 54 on home. Largest page JavaScript: 255 KB gzipped (/resources/playbooks). Changed components at 390 px: no clipping, no overlap, nothing past the edge. The crawl's request "errors" are aborted link prefetches only.
+
 ## Known open items
 
 - The inside of the investor directory still uses boxed cards and square buttons.
 - The `public/reports/*.html` pages still load Google Fonts.
 - The weekly bot still runs. New weeks need a read before they stay listed.
 - Eslint errors that existed before this work (about 20) are untouched.
+- Home desktop scroll still shows one rare long frame in the full crawl (54 fps, 300 ms). It did not reproduce alone.
 - Colleague quotes are not on the site yet. They will be added only from real recommendations.
