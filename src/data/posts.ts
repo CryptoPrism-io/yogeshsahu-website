@@ -148,7 +148,7 @@ The architecture lesson: don't treat inference as a binary self-host-vs-API choi
   },
   {
     slug: "what-happens-when-theres-no-ci-pratyaksha-deploy",
-    title: "What happens when there's no CI: the pratyaksha deploy",
+    title: "What happens with no CI: the pratyaksha deploy",
     date: "2026-07-03",
     tags: ["DevOps", "CI/CD"],
     excerpt: "A production app with no push-to-deploy pipeline is an incident waiting to happen.",
@@ -165,7 +165,7 @@ Also: CLI login tokens rot independently of browser sessions. firebase login --r
   },
   {
     slug: "firebase-auth-vs-custom-jwt",
-    title: "Firebase Auth vs custom JWT: what we chose at CryptoPrism",
+    title: "Firebase Auth vs custom JWT: what CryptoPrism chose",
     date: "2026-07-06",
     tags: ["Security", "Auth"],
     excerpt: "Firebase for identity, our own JWT for authorisation. Don't outsource authorisation.",
@@ -182,7 +182,7 @@ The lesson: don't outsource authorisation to an identity provider. Use them for 
   },
   {
     slug: "cryptoscore-weights-are-a-product-decision",
-    title: "Why CryptoScore weights are a product decision, not an engineering one",
+    title: "Why CryptoScore weights are a product decision",
     date: "2026-07-10",
     tags: ["Architecture", "Product"],
     excerpt: "The composite token rating weights change what users see. That makes them a product decision.",
@@ -220,7 +220,7 @@ The principle generalises: if you query the same shape of data more than once, m
   },
   {
     slug: "why-we-built-a-72-pb-pipeline-instead-of-buying-glassnode",
-    title: "Why we built a 72 PB pipeline instead of buying Glassnode",
+    title: "Building a 72 PB pipeline instead of buying Glassnode",
     date: "2026-07-20",
     tags: ["Architecture", "Build vs Buy"],
     excerpt: "Glassnode charges $800/mo for data we serve at $30/mo. The moat isn't the data, it's the pipeline.",
