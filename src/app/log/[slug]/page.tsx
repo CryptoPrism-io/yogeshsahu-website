@@ -52,69 +52,25 @@ export default async function LogPostPage({
   return (
     <PageShell>
 
-      <article className="mx-auto max-w-[760px] px-5 pt-12 pb-16">
-        <div className="mb-3 flex flex-wrap items-center gap-3">
-          <span
-            className="text-[13px]"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-accent-strong)" }}
-          >
-            {post.date}
-          </span>
-          <span
-            className="rounded px-2 py-0.5 text-[13px] font-bold"
-            style={{
-              fontFamily: "var(--font-sans)",
-              background: post.kind === "journal" ? "var(--ys-highlight)" : "var(--ys-accent)",
-              color: "var(--ys-surface)",
-            }}
-          >
-            {KIND_LABEL[post.kind]}
-          </span>
-          {post.mood && (
-            <span
-              className="text-[13px]"
-              style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)", }}
-            >
-              mood: {post.mood}
-            </span>
-          )}
-        </div>
-
-        <h1
-          className="mb-6 font-bold"
-          style={{
-            fontFamily: "var(--font-headline)",
-            color: "var(--ys-text)",
-            fontSize: "clamp(32px,5vw,56px)",
-            lineHeight: 1,
-            letterSpacing: "-0.025em",
-          }}
-        >
-          {post.title}
-        </h1>
-
-        <div className="mb-10 flex flex-wrap items-center gap-3">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-[13px]"
-              style={{
-                fontFamily: "var(--font-sans)",
-                color: "var(--ys-accent-strong)",
-                border: "1px solid var(--ys-border)",
-                padding: "2px 6px",
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-          <span
-            className="text-[13px]"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
-          >
-            {post.readTime} min read
-          </span>
-        </div>
+      <article className="post frame pb-16">
+        <header className="page-head mb-10">
+          <p className="page-eyebrow">
+            <span className="mono">{post.date}</span>
+            <span className="post__kind">{KIND_LABEL[post.kind]}</span>
+            {post.mood && <span>mood: {post.mood}</span>}
+          </p>
+          <h1 className="page-title post__title">{post.title}</h1>
+          <p className="page-eyebrow">
+            {post.tags
+              .filter((tag) => tag.toLowerCase() !== post.kind)
+              .map((tag) => (
+                <span key={tag} className="post__tag">
+                  {tag}
+                </span>
+              ))}
+            <span>{post.readTime} min read</span>
+          </p>
+        </header>
 
         <div className="border-t pt-8" style={{ borderColor: "var(--ys-border)" }}>
           <div className="prose">
@@ -159,7 +115,7 @@ export default async function LogPostPage({
                 className="block text-[13px]"
                 style={{ fontFamily: "var(--font-sans)", color: "var(--ys-text-soft)" }}
               >
-                ← Older
+                <span className="arrow-back" aria-hidden="true">&larr;</span> Older
               </span>
               <span
                 className="entry__title mt-1 block font-bold"

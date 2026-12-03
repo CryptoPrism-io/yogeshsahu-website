@@ -767,6 +767,10 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 @media (min-width: 640px) { .lens__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Log posts: paragraphs, real headings, real lists. */
+.post > * { max-width: 760px; }
+.post__title { max-width: 22ch; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; }
+.post__kind { padding: 2px 8px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 600; }
+.post__tag { padding: 2px 6px; border: 1px solid var(--line-strong); color: var(--ink); font-size: 13px; }
 .prose { max-width: 68ch; font-size: 17px; line-height: 1.65; }
 .prose p { margin: 0 0 20px; }
 .prose h2 { margin: 44px 0 16px; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
