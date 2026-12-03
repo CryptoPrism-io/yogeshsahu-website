@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ClusterMeta } from "@/data/clusters";
 import { plural, type Project } from "@/lib/projects";
 import Claim from "@/components/grader/Claim";
 import CaseCard from "./CaseCard";
 import { fitItem, fitStyle, type Cols } from "@/lib/fit";
 
+import { trackEvent } from "@/lib/analytics";
+
 /** Case cards: one column on phones, two on tablets, three on desktop. */
 const CARD_COLS: Cols = { sm: 1, md: 2, lg: 3 };
-import { trackEvent } from "@/lib/analytics";
+/** Phones show this many cards per group until the reader asks for the rest (CSS does the hiding, so no-JS shows all). */
+const PHONE_SHOWN = 3;
 
 export default function ClusterSection({
   cluster,
@@ -25,6 +28,8 @@ export default function ClusterSection({
   of: number;
 }) {
   const ref = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const listId = `${cluster.slug}-cards`;
 
   useEffect(() => {
     const el = ref.current;
@@ -39,7 +44,7 @@ export default function ClusterSection({
   }, [cluster.id, cluster.archetype]);
 
   return (
-    <section ref={ref} id={cluster.slug} className="cluster-sec scroll-mt-28 border-t pt-6" style={{ borderColor: "var(--ink)" }}>
+    <section ref={ref} id={cluster.slug} className={`cluster-sec scroll-mt-28 border-t pt-6${open ? " is-open" : ""}`} style={{ borderColor: "var(--ink)" }}>
       <div className="mb-5">
         <Claim id={cluster.slug}>
           Check {n} of {of}: {cluster.name}, {plural(projects.length, "case study", "case studies")}
@@ -51,13 +56,18 @@ export default function ClusterSection({
       <p className="mb-9 max-w-[760px]" style={{ color: "var(--muted)" }}>
         {cluster.thesis}
       </p>
-      <ul className="fit cards" style={fitStyle(CARD_COLS)} data-stagger>
+      <ul id={listId} className="fit cards" style={fitStyle(CARD_COLS)} data-stagger>
         {projects.map((p, i) => (
           <li key={p.id} {...fitItem(CARD_COLS, projects.length, i)}>
             <CaseCard project={p} checks={checks[p.id] ?? 0} />
           </li>
         ))}
       </ul>
+      {projects.length > PHONE_SHOWN && (
+        <button type="button" className="btn btn--ghost cluster-more" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}>
+          {open ? "Show fewer" : `Show all ${projects.length}`}
+        </button>
+      )}
     </section>
   );
 }

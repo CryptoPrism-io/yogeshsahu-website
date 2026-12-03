@@ -820,6 +820,12 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 .prose li li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--ink); }
 
 /* /work: one graded section per cluster. */
+/* Phones: three cards per group, then a real button for the rest. Without JS every card shows and the button stays hidden. */
+.cluster-more { display: none; }
+@media (max-width: 639px) {
+  .js .cluster-more { display: inline-flex; margin-top: 8px; }
+  .js .cluster-sec:not(.is-open) .fit > li:nth-child(n+4) { display: none; }
+}
 .cluster-sec { margin-top: 64px; }
 .cluster-sec:first-child { margin-top: 0; }
 @media (min-width: 768px) { .cluster-sec { margin-top: 96px; } .cluster-sec:first-child { margin-top: 24px; } }
