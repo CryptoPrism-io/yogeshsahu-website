@@ -59,7 +59,7 @@ export default async function LogPostPage({
             <span className="post__kind">{KIND_LABEL[post.kind]}</span>
             {post.mood && <span>mood: {post.mood}</span>}
           </p>
-          <h1 className="page-title post__title">{post.title}</h1>
+          <h1 className={post.title.length > 40 ? "page-title page-title--long" : "page-title"}>{post.title}</h1>
           <p className="page-eyebrow">
             {post.tags
               .filter((tag) => tag.toLowerCase() !== post.kind)

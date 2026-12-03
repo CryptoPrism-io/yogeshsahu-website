@@ -8,7 +8,7 @@ export default function WorkPageHeader() {
     <header className="page-head frame pb-10">
       <h1 className="page-title">Work</h1>
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <p className="max-w-[640px]" style={{ color: "var(--muted)", fontSize: "clamp(18px,2vw,22px)", lineHeight: 1.5 }}>
+        <p className="page-lede">
           {plural(clusteredProjects.length, "case study", "case studies")} in {CLUSTER_ORDER.length} groups, from LLM training delivery,
           applied AI products and fintech data. Each one starts with the decision I made and what came of it.
         </p>

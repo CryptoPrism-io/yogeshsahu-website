@@ -63,7 +63,7 @@ export default function PlaybookCard({
               {playbook.title}
             </h2>
             <p
-              className="text-[14px] leading-[1.6]"
+              className="text-[17px] leading-[1.55]"
               style={{ color: "var(--color-ink-2)" }}
             >
               {playbook.summary}
@@ -92,7 +92,7 @@ export default function PlaybookCard({
             {playbook.body.split("\n\n").map((para, i) => (
               <p
                 key={i}
-                className="mb-3 text-[14px] leading-[1.7]"
+                className="mb-3 text-[17px] leading-[1.6]"
                 style={{ color: "var(--color-ink-2)" }}
               >
                 {para}

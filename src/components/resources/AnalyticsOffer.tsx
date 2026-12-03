@@ -70,7 +70,7 @@ export default function AnalyticsOffer() {
         <p className="page-eyebrow">
           Resources <span aria-hidden="true">/</span> AI product analyst
         </p>
-        <h1 className="page-title">
+        <h1 className="page-title page-title--long">
           Your analytics tell you what happened. This tells you what to do next.
         </h1>
         <p className="lede">
@@ -132,7 +132,7 @@ export default function AnalyticsOffer() {
         </p>
         <ul className="mt-6 max-w-[58ch] list-none p-0" style={{ borderTop: "1px solid var(--line-strong)" }}>
           {OFFER.map((line) => (
-            <li key={line} className="py-3 text-[16px]" style={{ borderBottom: "1px solid var(--line-strong)" }}>
+            <li key={line} className="py-3 text-[17px]" style={{ borderBottom: "1px solid var(--line-strong)" }}>
               {line}
             </li>
           ))}
@@ -146,7 +146,7 @@ export default function AnalyticsOffer() {
             3 spots, 3 weeks, zero cost while validating
           </span>
         </div>
-        <p className="mt-4 text-[16px]" style={{ color: "var(--muted)" }}>
+        <p className="mt-4 text-[17px]" style={{ color: "var(--muted)" }}>
           Your data stays yours: cookieless tracking, self-hosted, no third-party data.
         </p>
       </section>
@@ -188,7 +188,7 @@ export default function AnalyticsOffer() {
         </div>
       </section>
 
-      <p className="m-0 max-w-[62ch] text-[16px]" style={{ color: "var(--muted)" }}>
+      <p className="m-0 max-w-[62ch] text-[17px]" style={{ color: "var(--muted)" }}>
         Built on a self-hosted, cookieless stack. No consent banners, no third-party data, no dark patterns.
       </p>
     </div>

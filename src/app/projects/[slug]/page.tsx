@@ -62,11 +62,10 @@ export default async function ProjectPage({
       <PageEvent event="case_study_read" props={{ project: project.id }} />
 
       <div className="case frame">
-      <header className="case-head">
-        <div>
+      <header className="page-head case-head">
           <p className="page-eyebrow case-head__tags">{project.tags.join(" / ")}</p>
           <h1 className="page-title case-head__title">{noBreak(project.name)}</h1>
-          <p className="case-head__lede">{project.tagline}</p>
+          <p className="page-lede case-head__lede">{project.tagline}</p>
           {card.stat && (
             <p className="case-head__stat">
               <b>{card.stat}</b>
@@ -94,7 +93,6 @@ export default async function ProjectPage({
               )}
             </div>
           )}
-        </div>
       </header>
       <RunCard p={card} checks={checks} />
       <div className="case__body">

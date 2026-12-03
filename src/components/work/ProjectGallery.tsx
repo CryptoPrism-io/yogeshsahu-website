@@ -30,7 +30,7 @@ export default function ProjectGallery({
       </h2>
       {gallery.intro && (
         <p
-          className="mb-7 max-w-[68ch] text-[14px] leading-[1.8]"
+          className="mb-7 max-w-[68ch] text-[17px] leading-[1.6]"
           style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
         >
           {gallery.intro}

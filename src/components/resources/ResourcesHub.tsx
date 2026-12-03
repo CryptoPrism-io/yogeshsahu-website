@@ -55,7 +55,7 @@ export default function ResourcesHub() {
   return (
     <div className="pb-12">
       <header className="page-head mb-12">
-        <h1 className="page-title">
+        <h1 className="page-title page-title--long">
           Tools I&apos;ve built and collected while building companies.
         </h1>
         <p className="lede">

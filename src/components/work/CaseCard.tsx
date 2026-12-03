@@ -57,7 +57,7 @@ export default function CaseCard({ project, checks = 0 }: { project: Project; ch
         {checks > 0 && <Grade href={projectHref(project)} total={checks} />}
       </span>
       <h3 className="tile__name h3">{project.name}</h3>
-      <span className="mt-2 block text-[16px] leading-[1.5]" style={{ color: "var(--muted)" }}>
+      <span className="mt-2 block text-[17px] leading-[1.5]" style={{ color: "var(--muted)" }}>
         {project.description}
       </span>
       {hasNumber(project.stat) && (

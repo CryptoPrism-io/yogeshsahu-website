@@ -209,7 +209,7 @@ function CalloutBlockView({ block }: { block: CalloutBlock }) {
         </p>
       )}
       <p
-        className="text-[16px] leading-[1.6]"
+        className="text-[18px] leading-[1.6]"
         style={{ fontFamily: "var(--font-body)", color: "var(--ys-text)" }}
       >
         {block.body}
