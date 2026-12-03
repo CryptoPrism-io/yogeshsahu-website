@@ -592,6 +592,66 @@ Branch `redesign/grader-pass6`, commits `c9844dc` to `bb96278`. The round 5 revi
 
 **Round 6 result.** Audit: 0 FAIL, 0 WARN on 40 pages. Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.37 to 2.19 s (home is the slowest). Largest page JavaScript: 281 KB gzipped, on case pages. The crawl's request "errors" are aborted link prefetches only, the same counts as round 5.
 
+## Phase 9. Round 7 fixes (3 Dec)
+
+Branch `redesign/grader-pass7`, commits `76b9beb` to `bfff4dc`. The round 6 reviewer's ten fixes, in their order. Design had stayed at 7 for three rounds, so the first three got the most work.
+
+### 9.1 One frame for every page (commits `76b9beb`, `3e29220`, `bfff4dc`)
+- **What.**
+  - Every inner page starts its text on the nav's margin: 64 px on desktop, 16 px on phones. Before, the first heading started at 120, 170, 210 or 360 px at 1440.
+  - Page heads share one top space, one eyebrow line (breadcrumb, tags or date) and one title scale.
+  - On home, content starts on grid column 3, beside the rail in columns 1 and 2.
+  - Case pages put the run card on the last three grid columns, so it ends on the same right edge as the nav and the strip.
+  - Measured left edge of the first heading at 1440: 64 px on /work, /work/tasks, case pages, /log, log posts, /resources and resource pages. Home content is at 287 px (column 3). At 1280: 64 and 260. At 390: 16 everywhere.
+- **Why.** The reviewer read five centred max-widths as five templates.
+- **How.** `.frame`, `.page-head`, `.page-eyebrow` and `.page-title` in `globals.css` replace the `mx-auto max-w-[...] px-5` wrappers. Reading columns keep their max-width, but start on the margin. `--content-l` on desktop is two gutters, which lands home content on column 3.
+
+### 9.2 Card grids end on a full row (commit `8e88619`)
+- **What.** On home and /work, the last card spans the columns its row would leave empty. It lays out across them: cover in the first column, text beside it. Examples: FxSaarthi and PGG CRM on home, AI Product Analyst and the last backend card on /work, FxSaarthi on a phone.
+- **Why.** Rows of 3 cards in a 4-column grid, and a lone card in a 2-column phone grid, left blank cells.
+- **How.** One `.fit` grid. `src/lib/fit.ts` holds the column counts per width (home 2/3/4, /work 1/2/3) and gives the last card its span for each width. Cards span two row tracks as a subgrid, cover then text, so covers in a row share one height.
+
+### 9.3 The rail agrees with the hero (commit `6aa012e`)
+- **What.** "Role" passes when the last of its three facts stamps "pass". The rail reads "1 of 5 passed" beside three passed rows.
+- **Why.** The rail said "Role running, 0 of 5" while the rows beside it said "pass".
+- **How.** `src/motion/rubric.ts`: the section that holds the timed facts is marked done with its last fact. Reduced motion keeps the server render, all passed.
+
+### 9.4 Case pages on phones (commit `3e29220`)
+- **What.** Below 1024 px the run card is gone. The strip shows "0 of 3 passed" in place of the status word, and the headline stat sits under the lede. Desktop keeps the card.
+- **Why.** The card took the whole second phone screen before any content.
+- **How.** `PageShell` takes `rubric`, and `TitleStrip` draws the count. The driver writes the count to every `[data-rail-count]`.
+
+### 9.5 Covers (commit `e141a22`)
+- **What.**
+  - Every word on a cover is 14 px at every width. Stage lists had scaled to about 20 px on wide covers.
+  - Unit squares are a grid with full rows: 10 is one row of 10, or two of 5 on a narrow cover. 28 is two rows of 14, or four of 7.
+  - A drawn cover may grow past 3:2 when its stages need the room. The CryptoPrism DB stage list shows on phones again, and its row grows with it, so the grid stays even.
+- **How.** `Cover.tsx` sets the square columns. The 220 px rule from 7.11 is gone.
+
+### 9.6 "Review" once on a log post (commit `03c2664`)
+- **What.** The tag that repeats the post type is dropped. The black badge by the date stays. No outcome lines were added.
+
+### 9.7 Contrast (commit `07541fa`)
+- **What.**
+  - Every check status was tested in every state on every page type. None is under 4.5:1. Ink on the orange field is 4.65:1, pass green on paper 6.89:1 and on the card panel 6.19:1.
+  - Flood layers behind buttons, rows and cards are transparent until shown. axe could not judge text above them.
+- **Result.** Contrast left for review: home 57 to 18, /work 190 to 40, /log 163 to 30. What is left is mostly the ink rule under rows and the filter pill gradient.
+
+### 9.8 Back links step back (commit `3e29220`)
+- **What.** The arrow on "Back to ..." and on "Older" moves 4 px left on hover and focus, with the same timing as the CTA arrow moving right.
+
+### 9.9 A true status on log and resource rows (commit `5813593`)
+- **What.**
+  - /log rows show the row check with the post type in mono, for example "review". The box half fills on hover and claims nothing.
+  - /resources rows show a passed check with "live" for the five resources that work today. Decks show an empty box and "pending".
+- **Why.** The reviewer wanted the check language on these rows, but only for a status that is true.
+
+### 9.10 Less JavaScript on case pages (commit `e79653e`)
+- **What.** Case pages ship 242 KB gzipped, down from 281 KB.
+- **How.** `Reveal` wrapped case chapters and galleries in a framer-motion div with `initial={false}`, so it never hid or moved anything. The two case components no longer use it.
+
+**Round 7 result.** Audit: 0 FAIL, 0 WARN on 40 pages. Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.43 to 2.22 s (home is the slowest). Largest page JavaScript: 255 KB gzipped (/resources/playbooks). Case pages 242 KB. The crawl's request "errors" are aborted link prefetches only.
+
 ## Known open items
 
 - The inside of the investor directory still uses boxed cards and square buttons.
