@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckBox, CheckStatus } from "@/components/grader/Check";
 import ClaimLine from "@/components/grader/Claim";
 import Rail from "@/components/grader/Rail";
+import RunCell from "@/components/grader/RunCell";
 import SiteFooter from "@/components/site/SiteFooter";
 import Cover from "@/components/work/Cover";
 import { CLUSTERS, CLUSTER_ORDER } from "@/data/clusters";
@@ -199,14 +200,7 @@ export default function Home() {
                 <div className="runs__grid">
                   <ul className="cells" data-stagger="0.018" aria-label={`${runs.length} runs, ${passes} full pass`}>
                     {runs.map((r) => (
-                      <li key={r.key} className={r.score === 1 ? "cell cell--pass" : "cell"}>
-                        <span className="cell__fill" style={{ transform: `scaleY(${r.score})` }} />
-                        {r.score === 1 && (
-                          <svg className="cell__tick" viewBox="0 0 14 14" aria-hidden="true">
-                            <path d="M3 7.4 6 10.2 11 4" />
-                          </svg>
-                        )}
-                      </li>
+                      <RunCell key={r.key} score={r.score} />
                     ))}
                   </ul>
                   <p className="runs__legend">

@@ -814,10 +814,34 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 :is(.task-row, .flood, .row):is(:hover, :focus-visible)::before, .task-row[aria-expanded="true"]::before {
   background-color: var(--color-paper-muted); transition: clip-path var(--d-m) var(--ease), background-color 0s;
 }
-.bars { display: flex; align-items: flex-end; gap: 4px; }
-.bar { position: relative; display: inline-block; width: 10px; height: 28px; box-shadow: inset 0 0 0 1px var(--ink); transform-origin: center bottom; transition: scale var(--d-m) var(--ease); }
-.bar__fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); }
-.bar--pass .bar__fill { background: var(--pass); }
+/* A task's four runs, at the size of the home grid. */
+.task-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "setting score"; gap: 14px 16px; align-items: center;
+  width: 100%; padding: 24px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit;
+}
+.task-row__n { display: none; color: var(--muted); }
+.task-row__name { grid-area: name; display: grid; gap: 6px; min-width: 0; }
+.task-row__domain { font-size: 15px; font-weight: 500; color: var(--muted); }
+.task-row__title { font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.task-row__setting { grid-area: setting; color: var(--muted); font-size: 15px; }
+.task-row__score { grid-area: score; display: flex; align-items: center; gap: 12px; }
+.task-row__count { min-width: 3ch; font-size: 15px; color: var(--ink); }
+.task-runs { display: grid; grid-template-columns: repeat(4, 40px); gap: 6px; }
+.task-runs .cell { display: block; }
+/* On paper the score fills in the field colour; a full pass stays solid ink, as on home. */
+.task-runs .cell:not(.cell--pass) .cell__fill { background: var(--field); opacity: 1; transition: opacity var(--d-m) var(--ease); }
+@media (min-width: 768px) {
+  .task-row { grid-template-columns: 40px minmax(0, 1fr) 190px auto; grid-template-areas: "n name setting score"; column-gap: 24px; padding: 28px 0; }
+  .task-row__n { display: block; grid-area: n; }
+  .task-runs { grid-template-columns: repeat(4, 44px); gap: 8px; }
+}
+.tasks-intro { display: grid; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+.tasks-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; border-top: 1px solid var(--ink); }
+.tasks-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding-top: 16px; }
+.tasks-stats dd { margin: 0; font-size: clamp(28px, 4vw, 56px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.tasks-stats dt { color: var(--muted); font-size: 14px; line-height: 1.35; }
+.tasks-note { margin: 0; max-width: 68ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
+@media (min-width: 1024px) { .tasks-stats dt { font-size: 15px; } .tasks-note { font-size: 18px; } }
 @media (hover: hover) {
   :is(.task-row, .flood, .row):hover::before { clip-path: inset(0 0 0 0); }
   :is(.flood, .row):hover .rowcheck .check__fill { transform: scaleX(0.5); }
@@ -884,7 +908,7 @@ a:focus-visible .arrow-back { translate: -4px 0; }
   .filter:hover { background-size: 100% 100%; color: var(--paper); border-color: var(--ink); }
   .filter[aria-pressed="true"]:hover { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
 }
-.task-row:focus-visible .bar { scale: 1 1.3; }
+.task-row:focus-visible .cell:not(.cell--pass) .cell__fill { opacity: 0.7; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 0 0 12px; color: var(--muted); font-size: var(--t-ui); }
 
 /* Resource rows (/resources and its lists): rule-separated, the title slides, the rule thickens. */
