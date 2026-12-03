@@ -527,6 +527,7 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 /* A number stat with stages: the figure on top, the stages fill the rest of the box. */
 .tile__cover--drawn:has(.tile__figure + .stages) { grid-template-rows: auto minmax(0, 1fr); }
 .tile__figure + .stages { font-size: clamp(12px, 4.6cqi, 17px); }
+@container (max-width: 220px) { .tile__figure + .stages { display: none; } }
 .stages { display: flex; flex-direction: column; font-size: clamp(12px, 5.6cqi, 20px); font-weight: 500; line-height: 14px; }
 .stage { position: relative; align-items: flex-start; gap: 10px; }
 .stage:not(:last-child) { flex: 1; min-height: 24px; }
