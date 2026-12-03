@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CheckBox } from "@/components/grader/Check";
 import { hasNumber, noBreak, unitCount, type Project } from "@/lib/projects";
 
@@ -31,6 +32,13 @@ function Stages({ p, stages }: { p: Project; stages: string[] }) {
   );
 }
 
+/** Squares per row so every row is full: up to 14 across, half that on a narrow cover when the count allows. */
+function unitGrid(units: number) {
+  const cols = Math.ceil(units / Math.ceil(units / 14));
+  const narrow = cols > 7 && cols % 2 === 0 ? cols / 2 : cols;
+  return { "--units-cols": cols, "--units-cols-narrow": narrow } as CSSProperties;
+}
+
 /**
  * What a project draws when it has no screenshot, in the run-grid style: a number stat with one box per unit
  * or, failing that, its stages; a word stat draws only the stages; the title alone otherwise.
@@ -46,7 +54,7 @@ export function Drawn({ p, figureOnly = false }: { p: Project; figureOnly?: bool
           <span>{p.statLabel}</span>
         </span>
         {units > 0 ? (
-          <span className="units">
+          <span className="units" style={unitGrid(units)}>
             {Array.from({ length: units }, (_, i) => (
               <i key={i} />
             ))}

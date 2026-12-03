@@ -583,23 +583,26 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 }
 .tile__cover:not(.tile__cover--drawn)::before { content: ""; position: absolute; inset: 0; z-index: 1; border: 1.5px solid var(--ink); pointer-events: none; }
 /* Drawn cover, for projects with no screenshot: run-grid ink on paper. */
-.tile__cover--drawn { container-type: inline-size; display: grid; align-content: space-between; gap: 12px; padding: 14px; border: 1.5px solid var(--ink); color: var(--ink); }
+/* It may grow past 3:2 when its stages need the room (a narrow phone column); its row grows with it. */
+.tile__cover--drawn { container-type: inline-size; display: grid; align-content: space-between; gap: 12px; padding: 14px; overflow: visible; border: 1.5px solid var(--ink); color: var(--ink); }
 .tile__figure b { display: block; font-size: clamp(26px, 19cqi, 76px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.tile__figure span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.tile__figure span { display: block; margin-top: 6px; font-size: var(--t-ui); color: var(--muted); }
 .tile__title { max-width: 14ch; font-size: clamp(20px, 11cqi, 40px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; }
-.units { display: flex; flex-wrap: wrap; gap: 4px; }
-.units i { width: 12px; height: 12px; border: 1.5px solid var(--ink); background: var(--ink); transition: background-color var(--d-s) var(--ease); }
+/* One square per unit, in full rows: --units-cols divides the count. Narrow covers halve it. */
+.units { display: grid; grid-template-columns: repeat(var(--units-cols), minmax(0, 12px)); gap: 4px; }
+@container (max-width: 240px) { .units { grid-template-columns: repeat(var(--units-cols-narrow), minmax(0, 12px)); } }
+.units i { aspect-ratio: 1; border: 1.5px solid var(--ink); background: var(--ink); transition: background-color var(--d-s) var(--ease); }
 /* Pipeline stages: passed checks joined by a line. Then a tick row for how often it runs. */
-.tile__cover--drawn:has(.stages) { grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; align-content: stretch; }
+.tile__cover--drawn:has(.stages) { grid-template-rows: 1fr; grid-auto-rows: auto; align-content: stretch; }
 /* A number stat with stages: the figure on top, the stages fill the rest of the box. */
-.tile__cover--drawn:has(.tile__figure + .stages) { grid-template-rows: auto minmax(0, 1fr); }
-.tile__figure + .stages { font-size: clamp(12px, 4.6cqi, 17px); }
-@container (max-width: 220px) { .tile__figure + .stages { display: none; } }
-.stages { display: flex; flex-direction: column; font-size: clamp(12px, 5.6cqi, 20px); font-weight: 500; line-height: 14px; }
+.tile__cover--drawn:has(.tile__figure + .stages) { grid-template-rows: auto 1fr; }
+/* Every word on a cover is one size, the UI size, whatever the cover width. */
+.stages { display: flex; flex-direction: column; font-size: var(--t-ui); font-weight: 500; line-height: 1.3; }
 .stage { position: relative; align-items: flex-start; gap: 10px; }
-.stage:not(:last-child) { flex: 1; min-height: 24px; }
-.stage:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 0; width: 1.5px; background: var(--ink); }
-.cadence { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.stage .check__box { margin-top: 2px; }
+.stage:not(:last-child) { flex: 1; min-height: 24px; padding-bottom: 6px; }
+.stage:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: 16px; bottom: 0; width: 1.5px; background: var(--ink); }
+.cadence { display: flex; align-items: center; gap: 10px; font-size: var(--t-ui); color: var(--muted); }
 .ticks { display: flex; align-items: center; gap: 4px; }
 .ticks i { width: 1.5px; height: 12px; background: var(--ink); }
 .cadence--daily .ticks i { width: 8px; height: 8px; }
