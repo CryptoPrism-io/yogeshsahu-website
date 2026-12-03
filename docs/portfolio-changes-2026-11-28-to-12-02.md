@@ -315,26 +315,73 @@ The round 1 reviewer's top fixes were:
 
 ---
 
-## Phase 5. Round 3, in progress (not on master)
+## Phase 5. Round 3 fixes (3 Dec)
 
-On branch `redesign/grader-pass3`, not yet reviewed or deployed. It targets the round 2 reviewer's four remaining gaps:
+Round 2's reviewer named four gaps: empty backend tiles, thin case-study pages, a log full of bot-written weeks, and an unclear status strip. Commit `51bbed2`.
 
-1. **Backend project tiles.** Four drawn covers only repeat the title. Each gets a small drawing built from that project's own facts, and "DB-H" stops breaking at the hyphen.
-2. **Case-study pages.**
-   - A drawn artifact fills the empty right half of the hero.
-   - Each headline number appears once per page. "10,000+" appeared three times on one page.
-   - The Leadership lens points (call, bet, trade-off, outcome) become checks that tick.
-3. **Log.**
-   - Weeks with only automated updates are hidden from the list, the sitemap and `llms.txt`. Their links still work, with noindex.
-   - "Shipped" and "In progress" become real headings.
-4. **Status bar.**
-   - "Close" becomes a clearly labelled link.
-   - The path matches the URL.
-   - A thin progress fill shows the check running.
+### 5.1 Backend tiles draw their pipeline
+- **What.** The four tiles with no screenshot draw their pipeline stages as ticked checks joined by a line:
+  - CryptoPrism DB-H also shows seven squares labelled "Daily".
+  - The ForexFactory scraper also shows a tick ruler labelled "Scheduled".
 
-This section will be updated when round 3 is reviewed and deployed.
+  The cover no longer repeats the title, and names set large use a non-breaking hyphen, so "DB-H" stays on one line.
+- **Why.** The covers were beige boxes that only repeated the title.
+- **How.** `src/components/work/Cover.tsx`. The stage labels come from each project's own description:
+  - DB-H: Migration tooling, QA telemetry, Monitored pipeline.
+  - Screener: DB indicators, Screening rules, Token signals.
+  - Backtest: Sentiment signals, Historical prices, Scored before any trade.
+  - ForexFactory: Red-folder events, Impact ratings, Forecast vs actual.
 
----
+### 5.2 Case-study run card
+- **What.**
+  - The empty right half of the case-study hero is now a run card. It holds the headline number and a "Rubric, n of 4 passed" list of the Leadership lens points (call, bet, trade-off, outcome).
+  - The lens points below are the same checks, and they flip to pass as you read.
+  - A later stats block no longer repeats the number the hero shows.
+- **Why.** The right half of the hero was empty, and "10,000+" appeared three times on one page.
+- **How.**
+  - The checks run on the shared driver, `src/motion/rubric.ts`, through `[data-check]`.
+  - Two outcome lines were rewritten from each study's own Result paragraph. They now read "The standards and QA gates were adopted across teams." and "Weak and leaky graders were found and sent back for fixing before they reached clients."
+  - The number still appears once inside Result prose. Older long case studies were not hand-edited.
+
+### 5.3 Quieter log
+- **What.**
+  - Five weeks with no merged work are flagged `maintenanceOnly`: 35, 37, 38, 39 and 43. They are off `/log`, both RSS feeds and the sitemap. Their URLs still work and carry `noindex, follow`.
+  - Weeks 34, 36 and 46 stay, because each has one real merged change. Week 01, the intro post, also stays.
+  - The list is now 26 posts, 11 of them reviews.
+  - In each post, "Shipped" and "In progress" are h2 headings with lists.
+  - `week-32-review` was written twice by the bot. Only the first, fuller entry is kept.
+  - The log list no longer animates when the filter changes.
+- **Why.** About half the log was bot-written maintenance summaries. Removing framer-motion from the log list kept `/log` under the 300 KB budget: it came out at 301 KB, and is now 254 KB.
+- **How.**
+  - The flags and headings are in `src/data/weekly-reviews.ts` and `src/components/log/LogList.tsx`.
+  - The weekly bot script now sets the flag itself.
+  - Week 39's title is now "Week 39: Automation keeps the pipeline running".
+
+### 5.4 Labelled status strip with a run bar
+- **What.**
+  - The path comes from the URL, for example `projects/llm-delivery-engine`.
+  - "Close" became "Back to work", "Back to log", "Back to resources" or "Back to home".
+  - A 3 px run bar fills along the bottom edge as you read. It is hidden under reduced motion and without JavaScript.
+- **Why.** "Close" didn't say what it closed. The path didn't match the URL, and "running" never visibly ran.
+- **How.** `src/components/site/TitleStrip.tsx`. `PageShell` no longer takes an `id` prop. `StaggeredBody.tsx`, `ReadingProgress.tsx` and `LegacyMotion.tsx` had no users left and were deleted.
+
+### 5.5 Smaller fixes
+- Empty run bars have a 1 px ink outline.
+- Small secondary text on `/work` and `/work/tasks` is darker: `#46372d`.
+- The CryptoPrism Socials description is 148 characters.
+
+**Round 3 result.** Audit: 0 FAIL, 22 WARN. Console errors and serious axe violations: 0. Phone LCP: 1.4 to 2.0 s. Largest page JavaScript: 281 KB gzipped.
+
+A new reviewer scored it 7.0: Design 7, Usability 7, Creativity 7, Content 7. Developer areas: Semantics 8, Animations 7, Accessibility 8, Speed 7, Responsive 7, Markup 8. Jury estimate about 8.1.
+
+That is down from round 2's 7.3. Each round uses a different reviewer, and their scores vary by about 0.3. The owner chose to deploy, because the fixes are real.
+
+The round 3 reviewer flagged these for later:
+- the /work label "Check 1 of 5: 3 case studies" sits above sections with 5 and 7 case studies
+- project thumbnails are unreadable left-cropped screenshots
+- case studies have no artefact images
+- code is cut off on phones on one Resources page
+- the "72 PB" figure in one log post needs checking
 
 ## Known open items
 
