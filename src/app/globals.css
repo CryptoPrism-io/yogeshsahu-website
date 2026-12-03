@@ -740,19 +740,21 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 }
 
 /* /log: the list on the left, a filter rail on the right that stays in view. On phones the rail sits on top and tags fold away. */
-.feed { display: grid; gap: 32px; }
+.feed { display: grid; gap: 24px; }
 .feed__eyebrow { margin: 0 0 8px; font-size: var(--t-ui); font-weight: 600; }
 .feed__title { margin: 0 0 12px; font-size: clamp(36px, 5.6vw, 72px); font-weight: 700; line-height: 1.03; letter-spacing: -0.03em; }
 .feed__head .lede { font-size: 17px; line-height: 1.6; }
 .feed__count { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: var(--t-ui); }
 .feed__label { margin: 0 0 10px; font-size: var(--t-ui); font-weight: 600; }
-.feed__label--tags { display: none; }
 .feed__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.feed__tags { display: none; }
-.feed__tags.is-open { display: flex; }
+/* Phones: the count and one Filter button sit above the posts; Type and Tags open under the button. */
+.feed__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.feed__bar .feed__count { margin: 0; padding: 0; border: 0; }
+.feed__panel { display: none; padding-top: 20px; }
+.feed__panel.is-open { display: block; }
 .feed__toggle {
-  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 0;
-  border: 0; border-block: 1px solid var(--line-strong); background: none; color: var(--ink); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); cursor: pointer;
   font: 600 var(--t-ui) / 1.2 var(--f-sans);
 }
 .feed__chev { width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate var(--d-s) var(--ease); }
@@ -773,8 +775,8 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
   .feed__list { grid-area: list; align-self: start; }
   .feed__rail { grid-area: rail; }
   .feed__toggle { display: none; }
-  .feed__label--tags { display: block; }
-  .feed__tags { display: flex; }
+  .feed__bar { display: block; margin-bottom: 20px; }
+  .feed__panel { display: block; padding-top: 0; }
 }
 /* Filter pills (/log): ink floods in from the left on hover; the pressed one stays flooded. */
 .filter {

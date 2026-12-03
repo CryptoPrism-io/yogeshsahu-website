@@ -28,13 +28,14 @@ function Filter({ active, onClick, children }: { active: boolean; onClick: () =>
 export default function LogList() {
   const [tagFilter, setTagFilter] = useState<TagFilter>("all");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
-  const [tagsOpen, setTagsOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filtered = posts.filter((p) => {
     if (kindFilter !== "all" && p.kind !== kindFilter) return false;
     if (tagFilter !== "all" && !p.tags.includes(tagFilter)) return false;
     return true;
   });
+  const active = Number(kindFilter !== "all") + Number(tagFilter !== "all");
 
   return (
     <div className="feed mx-auto max-w-[1180px] px-5 pt-14 pb-16 md:px-10">
@@ -48,64 +49,68 @@ export default function LogList() {
 
       <aside className="feed__rail" aria-label="Filter posts">
         <div className="pinned">
-          <p className="feed__count mono" aria-live="polite">
-            {filtered.length} of {posts.length} posts
-          </p>
-
-          <p className="feed__label">Type</p>
-          <div className="feed__filters">
-            <Filter active={kindFilter === "all"} onClick={() => setKindFilter("all")}>
-              All
-            </Filter>
-            {KINDS.map((kind) => (
-              <Filter
-                key={kind}
-                active={kindFilter === kind}
-                onClick={() => {
-                  trackEvent("log_filter", { kind });
-                  setKindFilter(kind);
-                }}
-              >
-                {KIND_META[kind].label} ({posts.filter((p) => p.kind === kind).length})
-              </Filter>
-            ))}
+          <div className="feed__bar">
+            <p className="feed__count mono" aria-live="polite">
+              {filtered.length} of {posts.length} posts
+            </p>
+            <button
+              type="button"
+              className="feed__toggle"
+              aria-expanded={filtersOpen}
+              aria-controls="feed-panel"
+              onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+              <span>Filter{active > 0 && ` (${active})`}</span>
+              <span className="feed__chev" aria-hidden="true" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            className="feed__toggle"
-            aria-expanded={tagsOpen}
-            aria-controls="feed-tags"
-            onClick={() => setTagsOpen(!tagsOpen)}
-          >
-            <span>Tags{tagFilter !== "all" && `: ${tagFilter}`}</span>
-            <span className="feed__chev" aria-hidden="true" />
-          </button>
-          <p className="feed__label feed__label--tags">Tags</p>
-          <div id="feed-tags" className={`feed__filters feed__tags${tagsOpen ? " is-open" : ""}`}>
-            <Filter active={tagFilter === "all"} onClick={() => setTagFilter("all")}>
-              All
-            </Filter>
-            {ALL_TAGS.map((tag) => (
-              <Filter
-                key={tag}
-                active={tagFilter === tag}
-                onClick={() => {
-                  trackEvent("log_filter", { tag });
-                  setTagFilter(tagFilter === tag ? "all" : tag);
-                }}
-              >
-                {tag} ({posts.filter((p) => p.tags.includes(tag)).length})
+          <div id="feed-panel" className={`feed__panel${filtersOpen ? " is-open" : ""}`}>
+            <p className="feed__label">Type</p>
+            <div className="feed__filters">
+              <Filter active={kindFilter === "all"} onClick={() => setKindFilter("all")}>
+                All
               </Filter>
-            ))}
-          </div>
+              {KINDS.map((kind) => (
+                <Filter
+                  key={kind}
+                  active={kindFilter === kind}
+                  onClick={() => {
+                    trackEvent("log_filter", { kind });
+                    setKindFilter(kind);
+                  }}
+                >
+                  {KIND_META[kind].label} ({posts.filter((p) => p.kind === kind).length})
+                </Filter>
+              ))}
+            </div>
 
-          <p className="feed__rss">
-            Subscribe via{" "}
-            <a href="/log/rss.xml" className="draw draw--rest">
-              RSS
-            </a>
-          </p>
+            <p className="feed__label">Tags</p>
+            <div className="feed__filters">
+              <Filter active={tagFilter === "all"} onClick={() => setTagFilter("all")}>
+                All
+              </Filter>
+              {ALL_TAGS.map((tag) => (
+                <Filter
+                  key={tag}
+                  active={tagFilter === tag}
+                  onClick={() => {
+                    trackEvent("log_filter", { tag });
+                    setTagFilter(tagFilter === tag ? "all" : tag);
+                  }}
+                >
+                  {tag} ({posts.filter((p) => p.tags.includes(tag)).length})
+                </Filter>
+              ))}
+            </div>
+
+            <p className="feed__rss">
+              Subscribe via{" "}
+              <a href="/log/rss.xml" className="draw draw--rest">
+                RSS
+              </a>
+            </p>
+          </div>
         </div>
       </aside>
 
