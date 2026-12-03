@@ -2,7 +2,9 @@ import type { CaseStudyContent } from './types';
 import type { ClusterId } from '@/data/clusters';
 import { cryptoprismOnchain } from './cryptoprism-onchain';
 import { cryptoprismApi } from './cryptoprism-api';
-import { cryptoprismNewsFetcher } from './cryptoprism-news-fetcher';
+import { cryptoprismNewsFetcher, cryptoprismNewsFetcherRelated } from './cryptoprism-news-fetcher';
+import { cryptoprismReturnModels, cryptoprismReturnModelsRelated } from './cryptoprism-return-models';
+import { trishulaPaperTrading, trishulaPaperTradingRelated } from './trishula-paper-trading';
 import { timesfmTradingBot } from './timesfm-trading-bot';
 import { fxsaarthi } from './fxsaarthi';
 import { pggErp } from './pgg-erp';
@@ -23,7 +25,9 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   'rl-task-hardening': rlTaskHardening,
   'cryptoprism-onchain': cryptoprismOnchain,
   'cryptoprism-api': cryptoprismApi,
-  'cryptoprism-news-fetcher': cryptoprismNewsFetcher,
+  'cryptoprism-news-fetcher': { ...cryptoprismNewsFetcher, related: cryptoprismNewsFetcherRelated },
+  'cryptoprism-return-models': { ...cryptoprismReturnModels, related: cryptoprismReturnModelsRelated },
+  'trishula-paper-trading': { ...trishulaPaperTrading, related: trishulaPaperTradingRelated },
   'timesfm-trading-bot': timesfmTradingBot,
   'fxsaarthi': fxsaarthi,
   'pgg-erp': pggErp,

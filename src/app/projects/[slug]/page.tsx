@@ -7,6 +7,7 @@ import LeadershipLens from "@/components/work/LeadershipLens";
 import RunCard from "@/components/work/RunCard";
 import Exhibit from "@/components/work/Exhibit";
 import CaseStudyBlocks from "@/components/work/CaseStudyBlocks";
+import RelatedProjects from "@/components/work/RelatedProjects";
 import { caseChecks } from "@/lib/case-checks";
 import ProjectGallery from "@/components/work/ProjectGallery";
 import PageEvent from "@/components/ui/PageEvent";
@@ -154,6 +155,8 @@ export default async function ProjectPage({
       {project.caseStudy && project.caseStudy.sections.length > 0 && (
         <CaseStudyBlocks sections={project.caseStudy.sections} shown={project.stat} />
       )}
+
+      {study?.related && study.related.length > 0 && <RelatedProjects related={study.related} />}
       </div>
       </div>
 
