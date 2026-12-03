@@ -186,7 +186,7 @@ export const projects: Project[] = [
   {
     id: 'cryptoprism-news-fetcher',
     name: 'CryptoPrism news pipeline',
-    description: 'Live pipeline that collects crypto news from a self-hosted open-source aggregator every 30 minutes, scores each article with FinBERT and maps it to coins. It writes one row of news features per coin per day for the CryptoPrism ranking models.',
+    description: 'Live pipeline that collects crypto news every 30 minutes, scores each article with FinBERT, maps it to coins and writes daily news features per coin.',
     stat: '30 min',
     statLabel: 'news ingest cycle',
     tags: ['Python', 'FinBERT', 'PostgreSQL', 'GitHub Actions', 'AWS EC2'],
@@ -202,7 +202,7 @@ export const projects: Project[] = [
   {
     id: 'cryptoprism-return-models',
     name: 'CryptoPrism return-ranking models',
-    description: 'LightGBM models that rank crypto coins each day by their expected 3-day move, gated by a rule-based market regime detector. A research model: inference runs daily, but the clean rolling backtests lost money.',
+    description: 'LightGBM models that rank coins daily by their expected 3-day move, gated by a market regime detector. Research only: clean backtests lost money.',
     stat: '3-day',
     statLabel: 'ranking horizon',
     tags: ['Python', 'LightGBM', 'PyTorch', 'PostgreSQL'],
@@ -221,7 +221,7 @@ export const projects: Project[] = [
   {
     id: 'trishula-paper-trading',
     name: 'Trishula paper-trading bot',
-    description: 'Long/short bot that traded the top and bottom 15 coin scores on the Binance futures testnet for about two weeks. Rolling out-of-sample backtests did not beat holding BTC, so it stayed paper only.',
+    description: 'Long/short bot that paper-traded the top and bottom 15 coin scores on the Binance futures testnet. It did not beat holding BTC, so it stopped.',
     stat: '-0.8%',
     statLabel: 'testnet return, BTC +7%',
     tags: ['Python', 'ccxt', 'Binance testnet', 'Backtesting'],
