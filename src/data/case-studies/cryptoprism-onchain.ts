@@ -7,6 +7,12 @@ export const cryptoprismOnchain: CaseStudyContent = {
   oneLineTagline:
     'BigQuery-powered on-chain analytics across six chains, Glassnode-class intelligence at $30/mo.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-cryptoprism-onchain.html',
+  related: [
+    {
+      slug: 'cryptoprism-api',
+      why: 'The single API behind the CryptoPrism app. It serves on-chain analytics and the CryptoScore leaderboard that the On-Chain Score feeds.',
+    },
+  ],
 
   leadershipLens: {
     call: 'Chose to build the on-chain analytics layer on Google BigQuery public datasets rather than reselling Glassnode or paying for a commercial API.',

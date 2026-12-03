@@ -7,6 +7,12 @@ export const cryptoprismApi: CaseStudyContent = {
   oneLineTagline:
     'FastAPI microservices with sub-50ms p99 latency on Cloud Run, serving analytics, scoring, signals, and portfolio endpoints for the CryptoPrism platform.',
   sourceFile: 'C:\\cpio_db\\portfolio\\case-cryptoprism-api.html',
+  related: [
+    {
+      slug: 'cryptoprism-onchain',
+      why: 'Builds the on-chain metrics from BigQuery. Its On-Chain Score feeds the CryptoScore system this API ranks.',
+    },
+  ],
 
   leadershipLens: {
     call: 'Chose to build a unified, stateless FastAPI backend on Cloud Run rather than coupling each product feature to a dedicated service or BaaS, consolidating 40+ endpoints across 15 router modules into a single auto-scaling container.',
@@ -33,6 +39,7 @@ export const cryptoprismApi: CaseStudyContent = {
         {
           type: 'prose',
           body: 'CryptoPrism.io needed a single API layer to serve its React frontend with live prices, on-chain analytics, proprietary DMV scoring, AI-generated signals, and portfolio management. The requirements were demanding: sub-50ms p99 latency under burst traffic, horizontal auto-scaling during market volatility events, a layered caching strategy, and zero-downtime deployments via CI/CD.',
+          links: [{ text: 'on-chain analytics', slug: 'cryptoprism-onchain' }],
         },
         {
           type: 'stats',
