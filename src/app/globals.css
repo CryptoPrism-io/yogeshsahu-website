@@ -155,6 +155,8 @@ p, li { text-wrap: pretty; }
 }
 
 /* Grounds */
+/* Check output on the field and in the title strip is one step larger: ink on terracotta is 4.65:1, so size carries it. */
+.on-field .mono, .page-head .mono { font-size: 14px; }
 .on-field { background: var(--field); color: var(--ink); --c-muted: var(--ink); --c-line: var(--line-strong); --c-pass: var(--ink); --c-focus: var(--paper); }
 .on-ink { background: var(--ink); color: var(--paper); --c-fg: var(--paper); --c-muted: var(--paper-soft); --c-line: var(--paper-line); --c-focus: var(--paper); }
 
