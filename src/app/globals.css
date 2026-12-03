@@ -265,6 +265,15 @@ html.hover-hold .nav .draw:not([aria-current="page"], :focus-visible)::after { s
 .nav__mark.draw::after { left: 0; }
 .nav .btn { min-height: 40px; padding: 0 16px; }
 @media (max-width: 379px) { .nav__resume { display: none; } }
+/* Nav links carry the row check: half filled (running) on hover and on the page being read. Pointer screens only. */
+.navcheck { display: none; }
+@media (hover: hover) and (min-width: 1024px) {
+  .navcheck { display: inline-flex; margin-right: 8px; }
+  .navcheck .check__fill { transition: transform var(--d-m) var(--ease); }
+  .nav .draw:has(.navcheck)::after { left: 26px; }
+  .nav .draw:hover .navcheck .check__fill, .nav .draw:focus-visible .navcheck .check__fill, .nav .draw[aria-current="page"] .navcheck .check__fill { transform: scaleX(0.5); }
+  html.hover-hold .nav .draw:not([aria-current="page"], :focus-visible) .navcheck .check__fill { transform: scaleX(0); }
+}
 
 /* The title strip stays under the nav while the page is read, so its check is always in view. */
 .strip {
