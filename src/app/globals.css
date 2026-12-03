@@ -545,6 +545,14 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 }
 .tile__name { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.25; transition: translate var(--d-m) var(--ease); }
 .tile__stat { display: block; color: var(--muted); font-size: 13px; }
+/* /work cards: tags on the left, the case page's rubric on the right. */
+.tile__meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 16px; margin-top: 16px; color: var(--muted); font-size: 13px; }
+.tile__tags { display: flex; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.grade { flex: none; gap: 8px; color: var(--ink); font-size: 12px; white-space: nowrap; }
+.grade .check__box { width: 13px; height: 13px; }
+.grade .check__fill { transition: transform var(--d-m) var(--ease); }
+.grade[data-state="running"] .check__fill { transform: scaleX(var(--grade, 0.5)); }
+.grade[data-state="pending"] .check__status { color: var(--muted); }
 .tile::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--field);
   scale: 0 1; transform-origin: left center; transition: scale var(--d-m) var(--ease);
@@ -564,10 +572,12 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 }
 .tile__arrow { transition: translate var(--d-m) var(--ease); }
 @media (hover: hover) {
+  .tile:hover .grade[data-state="pending"] .check__fill { transform: scaleX(0.5); }
   .tile:hover .tile__cta { clip-path: inset(0 0 0 0); }
   .tile:hover .tile__arrow { translate: 4px 0; }
 }
 .tile:focus-visible .tile__cta { clip-path: inset(0 0 0 0); }
+.tile:focus-visible .grade[data-state="pending"] .check__fill { transform: scaleX(0.5); }
 @media (min-width: 720px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--gutter); } }
 

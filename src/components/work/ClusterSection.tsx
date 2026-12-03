@@ -7,7 +7,19 @@ import Claim from "@/components/grader/Claim";
 import CaseCard from "./CaseCard";
 import { trackEvent } from "@/lib/analytics";
 
-export default function ClusterSection({ cluster, projects, n, of }: { cluster: ClusterMeta; projects: Project[]; n: number; of: number }) {
+export default function ClusterSection({
+  cluster,
+  projects,
+  checks,
+  n,
+  of,
+}: {
+  cluster: ClusterMeta;
+  projects: Project[];
+  checks: Record<string, number>;
+  n: number;
+  of: number;
+}) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -38,7 +50,7 @@ export default function ClusterSection({ cluster, projects, n, of }: { cluster: 
       <ul className="m-0 grid list-none gap-x-6 gap-y-12 p-0" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, 100%), 1fr))" }} data-stagger>
         {projects.map((p) => (
           <li key={p.id}>
-            <CaseCard project={p} />
+            <CaseCard project={p} checks={checks[p.id] ?? 0} />
           </li>
         ))}
       </ul>

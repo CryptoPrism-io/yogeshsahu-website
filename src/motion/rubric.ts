@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, onScroll, prefersReducedMotion } from '@/engine';
 import type { CheckState } from '@/data/rubric';
+import { passedKey } from '@/lib/case-checks';
 
 type Bound = { top: number; bottom: number };
 type Mark = { state: CheckState; progress: number };
@@ -20,6 +21,16 @@ export const grade = (reach: number, bounds: Bound[]): Mark[] =>
     reach >= bottom ? PASS
     : reach > top ? { state: 'running', progress: (reach - top) / (bottom - top) }
     : { state: 'pending', progress: 0 });
+
+/** Keeps the most checks this page has passed in this browser, so /work can show how far a case study was read. */
+function remember(passed: number) {
+  const key = passedKey(location.pathname.replace(/\/$|\.html$/, ''));
+  try {
+    if (passed > Number(localStorage.getItem(key) ?? 0)) localStorage.setItem(key, String(passed));
+  } catch {
+    // Storage blocked: the card simply stays pending.
+  }
+}
 
 function setState(check: HTMLElement, state: CheckState) {
   if (check.dataset.state === state) return;
@@ -96,7 +107,10 @@ export function startRubric() {
       });
       if (n === passed) return;
       passed = n;
-      if (count) count.textContent = String(n);
+      if (count) {
+        count.textContent = String(n);
+        remember(n);
+      }
       if (verdictCount) verdictCount.textContent = String(n);
       if (verdict) setState(verdict, n === total ? 'pass' : 'running');
     };

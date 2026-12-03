@@ -1,9 +1,7 @@
 import { CheckBox, CheckStatus } from "@/components/grader/Check";
 import { hasNumber, type Project } from "@/lib/projects";
+import type { CaseCheck } from "@/lib/case-checks";
 import { Drawn } from "./Cover";
-
-/** One graded part of a case page. `id` is the element the check grades, so the card links to it. */
-export type CaseCheck = { id: string; label: string };
 
 /**
  * The case page's run card: the project's stat, then the page's own rubric, one check per section.

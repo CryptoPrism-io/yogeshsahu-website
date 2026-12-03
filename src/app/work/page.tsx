@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { CLUSTERS, CLUSTER_ORDER } from "@/data/clusters";
-import { getProjectsByCluster } from "@/lib/projects";
+import { getProjectsByCluster, projectHref, projects } from "@/lib/projects";
+import { caseChecks } from "@/lib/case-checks";
+import { projectDetails } from "@/data/project-details";
 import ClusterSection from "@/components/work/ClusterSection";
 import WorkPageHeader from "@/components/work/WorkPageHeader";
 import PageShell from "@/components/site/PageShell";
@@ -19,6 +21,13 @@ export const metadata: Metadata = {
   },
 };
 
+/** How many checks each case page grades, so its card can show how far it has been read. */
+const checkCounts = Object.fromEntries(
+  projects
+    .filter((p) => projectHref(p) === `/projects/${p.id}`)
+    .map((p) => [p.id, caseChecks(projectDetails[p.id]?.caseStudy).length]),
+);
+
 export default function WorkPage() {
   return (
     <PageShell>
@@ -33,6 +42,7 @@ export default function WorkPage() {
             of={CLUSTER_ORDER.length}
             cluster={CLUSTERS[id]}
             projects={getProjectsByCluster(id)}
+            checks={checkCounts}
           />
         ))}
       </div>
