@@ -57,10 +57,17 @@ export interface CalloutBlock {
   body: string;
 }
 
+/** A phrase in a prose body that opens another project's case page in a new tab. `text` must appear in the body. */
+export interface ProseLink {
+  text: string;
+  slug: string;
+}
+
 export interface ProseBlock {
   type: 'prose';
   heading?: string;
   body: string; // plain text; line breaks become paragraphs
+  links?: ProseLink[];
 }
 
 export interface TagsBlock {
@@ -105,6 +112,12 @@ export interface Exhibit {
   caption: string;
 }
 
+/** Another project in the same system. `why` is one plain sentence on how the two connect. */
+export interface RelatedProject {
+  slug: string;
+  why: string;
+}
+
 export interface CaseStudyContent {
   slug: string;
   cluster: ClusterId;
@@ -113,5 +126,6 @@ export interface CaseStudyContent {
   leadershipLens: LeadershipLens;
   exhibit?: Exhibit;
   sections: CaseStudySection[];
+  related?: RelatedProject[];
   sourceFile: string;         // pointer to the static portfolio HTML
 }

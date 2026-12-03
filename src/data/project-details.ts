@@ -2,6 +2,9 @@ import { projects } from "@/lib/projects";
 import type { Gallery } from "@/lib/projects";
 import { caseStudies } from "@/data/case-studies";
 import type { CaseStudyContent } from "@/data/case-studies/types";
+import { checkRelations } from "@/lib/related";
+
+checkRelations(caseStudies, new Set(projects.map((p) => p.id)));
 
 export interface ProjectDetail {
   id: string;

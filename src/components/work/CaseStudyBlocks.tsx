@@ -1,5 +1,3 @@
-"use client";
-
 import type {
   CaseStudySection,
   StatBlock,
@@ -11,6 +9,8 @@ import type {
   Tone,
 } from "@/data/case-studies/types";
 import { chapterId } from "@/lib/case-checks";
+import { linkSegments } from "@/lib/related";
+import { ProjectLink } from "@/components/work/RelatedProjects";
 
 const TONE_BORDER: Record<Tone | 'light', string> = {
   navy: "var(--ys-text)",
@@ -236,7 +236,9 @@ function ProseBlockView({ block }: { block: ProseBlock }) {
           className="mb-4 max-w-[68ch] text-[18px] leading-[1.6]"
           style={{ fontFamily: "var(--font-body)", color: "var(--ys-text-soft)" }}
         >
-          {p}
+          {linkSegments(p, block.links).map((seg, si) =>
+            typeof seg === "string" ? seg : <ProjectLink key={si} slug={seg.slug}>{seg.text}</ProjectLink>
+          )}
         </p>
       ))}
     </div>
