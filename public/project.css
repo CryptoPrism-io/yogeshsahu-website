@@ -22,8 +22,8 @@
   --text:          #b8f0cc;
   --text-dim:      #4a7a60;
   --text-faint:    #1c3828;
-  --font-mono:     'JetBrains Mono', 'Courier New', monospace;
-  --font-display:  'Orbitron', sans-serif;
+  --font-mono:     ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+  --font-display:  'Helvetica Neue', Arial, sans-serif;
   --radius:        4px;
   --nav-h:         64px;
 }

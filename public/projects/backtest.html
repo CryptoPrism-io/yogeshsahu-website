@@ -11,9 +11,6 @@
   <link rel="canonical" href="https://yogeshsahu.xyz/projects/backtest.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>Sentiment Backtest Engine // yogeshsahu.xyz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/project.css" />
 </head>
 <body>
@@ -131,15 +128,15 @@
       <section class="doc-section reveal">
         <h2 class="section-title">&gt; the_problem</h2>
         <p class="doc-p">
-          Most backtesting frameworks are long-only. They assume you buy low and sell high — full stop.
+          Most backtesting frameworks are long-only. They assume you buy low and sell high, full stop.
           But crypto is different: sentiment swings hard, and short-side alpha is real during bearish regimes.
           The problem was that no off-the-shelf tool could simultaneously:
         </p>
         <div class="callout">
-          Integrate NLP sentiment signals with financial ratio validation — and run both long and short strategies in the same vectorized engine without lookahead bias.
+          Integrate NLP sentiment signals with financial ratio validation, and run both long and short strategies in the same vectorized engine without lookahead bias.
         </div>
         <p class="doc-p">
-          Raw sentiment signals are noisy. A bearish tweet score doesn't mean the coin is a short — you need
+          Raw sentiment signals are noisy. A bearish tweet score doesn't mean the coin is a short, you need
           ratio context (beta, omega) to confirm conviction. Off-the-shelf tools weren't built for this layered signal logic.
           Building on vectorbt meant extending it, not forking it.
         </p>
@@ -149,25 +146,25 @@
       <section class="doc-section reveal">
         <h2 class="section-title">&gt; my_approach</h2>
         <p class="doc-p">
-          The design principle was separation of concerns. Strategy files emit signals — they don't know
+          The design principle was separation of concerns. Strategy files emit signals, they don't know
           about execution, risk, or portfolio accounting. The engine handles everything downstream.
         </p>
         <ul class="approach-list">
           <li class="challenge-item">
             <span class="ci-label">Signal Extension</span>
-            <span class="ci-desc">Extended vectorbt to support 4-tuple signals: (entry_long, exit_long, entry_short, exit_short). The engine auto-detects whether a strategy returns a 2-tuple or 4-tuple and routes accordingly — no breaking changes to existing strategies.</span>
+            <span class="ci-desc">Extended vectorbt to support 4-tuple signals: (entry_long, exit_long, entry_short, exit_short). The engine auto-detects whether a strategy returns a 2-tuple or 4-tuple and routes accordingly, no breaking changes to existing strategies.</span>
           </li>
           <li class="challenge-item">
             <span class="ci-label">Ratio Filter Layer</span>
-            <span class="ci-desc">Every sentiment signal passes through a validation gate against FE_RATIOS data (beta/omega ratios). Only signals that meet ratio thresholds proceed to entry. Forward-fill is applied at pipeline start — never inside the signal loop.</span>
+            <span class="ci-desc">Every sentiment signal passes through a validation gate against FE_RATIOS data (beta/omega ratios). Only signals that meet ratio thresholds proceed to entry. Forward-fill is applied at pipeline start, never inside the signal loop.</span>
           </li>
           <li class="challenge-item">
             <span class="ci-label">Strategy Separation</span>
-            <span class="ci-desc">Strategies live in a strategies/ folder and are discovered automatically via CLI. Adding a new strategy requires zero changes to the engine — just drop a class in the folder.</span>
+            <span class="ci-desc">Strategies live in a strategies/ folder and are discovered automatically via CLI. Adding a new strategy requires zero changes to the engine, just drop a class in the folder.</span>
           </li>
           <li class="challenge-item">
             <span class="ci-label">MA Baseline Strategies</span>
-            <span class="ci-desc">MATimeframes (8h/24h dual crossover) and MAOnlyFast strategies give a non-sentiment baseline to compare against — critical for knowing if sentiment actually adds alpha.</span>
+            <span class="ci-desc">MATimeframes (8h/24h dual crossover) and MAOnlyFast strategies give a non-sentiment baseline to compare against, critical for knowing if sentiment actually adds alpha.</span>
           </li>
         </ul>
       </section>
@@ -218,7 +215,7 @@
                    ▼
 ┌──────────────────────────────────────────┐
 │         POSTGRESQL RESULTS               │
-│  cp_backtest_h — results persisted       │
+│  cp_backtest_h - results persisted       │
 │  + 4 analysis utility scripts            │
 └──────────────────────────────────────────┘
         </pre>
@@ -234,7 +231,7 @@
             vectorbt's portfolio simulation API expects a specific signal shape. Adding short-side support
             required wrapping the portfolio call to detect signal dimensionality at runtime. If a strategy
             returns a 2-tuple, the engine routes to the standard long-only path. 4-tuple goes through the
-            extended long/short path. Both paths share the same analytics output — callers see no difference.
+            extended long/short path. Both paths share the same analytics output, callers see no difference.
           </span>
         </div>
 
@@ -243,7 +240,7 @@
           <span class="ci-desc">
             Forward-filling ratio data sounds simple until you realise that Pandas ffill() on a misaligned
             index can silently peek at future values if the join isn't carefully ordered. The fix: forward-fill
-            is computed once on the full ratio time series before any signal generation begins — never inline
+            is computed once on the full ratio time series before any signal generation begins, never inline
             during backtesting loops. The filled series is then sliced to the backtest window, ensuring no
             future data can bleed into past signals.
           </span>
@@ -262,7 +259,7 @@
         <div class="challenge-item">
           <span class="ci-label">04 // Data alignment across two databases</span>
           <span class="ci-desc">
-            cp_ai stores sentiment indicators and cp_backtest_h stores OHLCV — different schemas, potentially
+            cp_ai stores sentiment indicators and cp_backtest_h stores OHLCV, different schemas, potentially
             different timezone conventions. Alignment required explicit UTC normalisation on both sides before
             any merge, plus assertion checks that the merged DataFrame has no unexpected NaN spikes that would
             indicate a missed join row.
@@ -278,7 +275,7 @@
           <div class="result-card">
             <span class="result-value">3</span>
             <span class="result-metric">Live Strategies</span>
-            <span class="result-note">Long, Short, Combined — all production-deployed</span>
+            <span class="result-note">Long, Short, Combined, all production-deployed</span>
           </div>
           <div class="result-card">
             <span class="result-value">4</span>
@@ -302,13 +299,13 @@
       <section class="doc-section reveal">
         <h2 class="section-title">&gt; lessons_learned</h2>
         <p class="doc-p">
-          vectorbt's portfolio simulation is genuinely fast — backtesting across hundreds of coins and
+          vectorbt's portfolio simulation is genuinely fast, backtesting across hundreds of coins and
           thousands of bars runs in seconds rather than minutes. But the API is dense. The learning curve
           is steep, and the documentation assumes you already know what a portfolio accessor is. Worth it.
         </p>
         <p class="doc-p">
           Ratio validation cuts false positives dramatically. Without the beta/omega gate, raw sentiment
-          signals produce a lot of noise entries — especially during sideways markets where sentiment swings
+          signals produce a lot of noise entries, especially during sideways markets where sentiment swings
           but price doesn't follow. The filter is the difference between a signal and a trade.
         </p>
         <div class="callout">
@@ -318,7 +315,7 @@
         </div>
         <p class="doc-p">
           Auto-discovery of strategy files from a folder was a small engineering decision that paid large
-          dividends — it made experimentation frictionless and kept the engine/strategy boundary clean.
+          dividends, it made experimentation frictionless and kept the engine/strategy boundary clean.
         </p>
       </section>
 
@@ -328,7 +325,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <span class="footer-left">// yogeshsahu.xyz</span>
-    <span class="footer-right">© 2026 Yogesh Sahu — built in the terminal</span>
+    <span class="footer-right">© 2026 Yogesh Sahu, built in the terminal</span>
   </footer>
 
   <script>

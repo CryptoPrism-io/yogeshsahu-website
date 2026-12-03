@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CryptoPrism Screener — Institutional-grade crypto screening SaaS. 1,000+ coins, 100+ indicators, real-time WebSockets, $29-99/mo subscription tiers." />
+  <meta name="description" content="CryptoPrism Screener, Institutional-grade crypto screening SaaS. 1,000+ coins, 100+ indicators, real-time WebSockets, $29-99/mo subscription tiers." />
   <meta property="og:title" content="CryptoPrism Screener // yogeshsahu.xyz" />
-  <meta property="og:description" content="Institutional crypto screening SaaS — 1,000+ coins, 100+ indicators, real-time WebSockets." />
+  <meta property="og:description" content="Institutional crypto screening SaaS, 1,000+ coins, 100+ indicators, real-time WebSockets." />
   <title>CryptoPrism Screener // yogeshsahu.xyz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://yogeshsahu.xyz/projects/cryptoprism-screener.html" />
   <link rel="stylesheet" href="/project.css">
 </head>
@@ -43,7 +40,7 @@
   <section class="project-hero">
     <div class="hero-id">project_03 <span>// saas · full-stack · fintech</span></div>
     <h1>CRYPTOPRISM SCREENER</h1>
-    <p class="project-tagline">Institutional crypto screening SaaS built on 9 months of pre-computed CryptoPrism data — 1,000+ coins, 100+ indicators, real-time WebSockets, and subscription tier monetisation baked in from day one.</p>
+    <p class="project-tagline">Institutional crypto screening SaaS built on 9 months of pre-computed CryptoPrism data, 1,000+ coins, 100+ indicators, real-time WebSockets, and subscription tier monetisation baked in from day one.</p>
     <div class="hero-stats">
       <div class="stat-box">
         <div class="stat-value">1,000+</div>
@@ -54,7 +51,7 @@
         <div class="stat-label">Indicators</div>
       </div>
       <div class="stat-box">
-        <div class="stat-value">$29–99</div>
+        <div class="stat-value">$29-99</div>
         <div class="stat-label">SaaS / Month</div>
       </div>
       <div class="stat-box">
@@ -85,9 +82,9 @@
 
       <div class="sidebar-card reveal reveal-delay-1">
         <div class="sidebar-title">Subscription Tiers</div>
-        <div class="stack-item"><span class="stack-dot"></span>Free — limited filters</div>
-        <div class="stack-item"><span class="stack-dot"></span>Professional — $29/mo</div>
-        <div class="stack-item"><span class="stack-dot"></span>Enterprise — $99/mo</div>
+        <div class="stack-item"><span class="stack-dot"></span>Free, limited filters</div>
+        <div class="stack-item"><span class="stack-dot"></span>Professional, $29/mo</div>
+        <div class="stack-item"><span class="stack-dot"></span>Enterprise, $99/mo</div>
       </div>
 
       <div class="sidebar-card reveal reveal-delay-2">
@@ -123,12 +120,12 @@
           After building CryptoPrism-DB, I had something genuinely valuable sitting in PostgreSQL: 9 months
           of pre-computed technical indicators for 1,000+ cryptocurrencies, updated daily, with financial
           ratios that most retail tools don't even expose. The Sharpe ratio, Sortino ratio, Alpha and Beta
-          relative to Bitcoin — indicators that institutional desks use but retail platforms either hide or
+          relative to Bitcoin, indicators that institutional desks use but retail platforms either hide or
           charge for.
         </p>
         <p class="doc-p">
           TradingView's screener charges $60+/mo and doesn't expose raw ratio data. Coinigy is $18.66/mo
-          for a screener with no financial ratio layer. I already had the data — I was missing the product
+          for a screener with no financial ratio layer. I already had the data, I was missing the product
           layer that would let people query it.
         </p>
         <div class="callout">
@@ -138,7 +135,7 @@
         </div>
         <p class="doc-p">
           The screener also needed to be the second CryptoPrism product, which meant monetisation
-          architecture had to be a first-class design constraint — not an afterthought bolted on after the
+          architecture had to be a first-class design constraint, not an afterthought bolted on after the
           data model was locked.
         </p>
       </section>
@@ -148,7 +145,7 @@
         <div class="section-title">My Approach</div>
         <p class="doc-p">
           I designed backward from the core value proposition: the advanced filter endpoint.
-          <code style="color:var(--cyan)">POST /api/v1/screening/filter</code> is where the product lives —
+          <code style="color:var(--cyan)">POST /api/v1/screening/filter</code> is where the product lives,
           the ability to say "give me all coins where RSI-14 is below 30, Sharpe ratio is above 1.5, and
           OBV is trending up over 7 days." Everything else is infrastructure around that query.
         </p>
@@ -165,8 +162,8 @@
         <p class="doc-p">
           On the frontend, React Query handles the REST/WebSocket data boundary. The screener results table
           subscribes to WebSocket price updates for live overlays without re-fetching indicator data (which
-          changes daily, not by the second). This separation — slow data via REST, fast data via WebSocket
-          — keeps the UI performant and the data model clean.
+          changes daily, not by the second). This separation, slow data via REST, fast data via WebSocket
+         , keeps the UI performant and the data model clean.
         </p>
       </section>
 
@@ -237,34 +234,34 @@
           <p class="doc-p">
             The screener table shows indicator values (from REST, updated daily) alongside live price and
             volume overlays (from WebSocket, updated per-second). The naive implementation cached everything
-            in React Query — but WebSocket price updates were overwriting the cached indicator rows, causing
+            in React Query, but WebSocket price updates were overwriting the cached indicator rows, causing
             stale re-renders where RSI values would flicker and reset every time a price tick came in.
           </p>
           <div class="callout amber">
             Solution: strict data source segregation. React Query only caches slow data (indicators,
             metadata, watchlists). WebSocket data goes into a Zustand store with a separate update cycle.
-            The screener table reads from both stores independently and merges at the render layer —
+            The screener table reads from both stores independently and merges at the render layer,
             no shared cache keys, no state conflicts.
           </div>
         </div>
 
         <div class="challenge-item">
           <div class="challenge-label">Challenge 02</div>
-          <div class="challenge-title">Designing the filter query builder — 100+ indicator combinations</div>
+          <div class="challenge-title">Designing the filter query builder, 100+ indicator combinations</div>
           <p class="doc-p">
             The filter endpoint needs to accept arbitrary combinations of conditions: "RSI below 30 AND
             Sharpe above 1.5 AND market cap above $100M". The naive approach is a massive switch statement
-            that generates SQL fragments — unmaintainable after more than a handful of indicators, and an
+            that generates SQL fragments, unmaintainable after more than a handful of indicators, and an
             injection risk if not carefully escaped.
           </p>
           <p class="doc-p">
             Solution: a typed filter schema where each indicator's valid ranges, SQL column name, table
             source, and comparison operators are defined in a central registry. The query builder reads from
-            this registry to generate parameterised SQLAlchemy queries — no string interpolation, no injection
+            this registry to generate parameterised SQLAlchemy queries, no string interpolation, no injection
             risk. Adding a new indicator means one registry entry, not a code change in the query builder.
           </p>
           <div class="callout">
-            The registry pattern also made the Swagger UI documentation accurate automatically — FastAPI
+            The registry pattern also made the Swagger UI documentation accurate automatically, FastAPI
             derives the filter schema from the same typed registry that the query builder uses.
           </div>
         </div>
@@ -273,7 +270,7 @@
           <div class="challenge-label">Challenge 03</div>
           <div class="challenge-title">Rate limiting per subscription tier without Redis</div>
           <p class="doc-p">
-            Enterprise-grade rate limiting typically requires Redis — a shared in-memory store that all
+            Enterprise-grade rate limiting typically requires Redis, a shared in-memory store that all
             API instances can hit to count requests. Running Redis in a Docker Compose stack for a solo-built
             SaaS felt like premature infrastructure, but per-process in-memory rate limiting breaks the
             moment you run more than one FastAPI worker.
@@ -282,7 +279,7 @@
             Solution: a hybrid approach. Rate limit counters are stored in PostgreSQL with a TTL-based
             cleanup job running every hour. The FastAPI middleware checks PostgreSQL for the count,
             increments it, and returns 429 if the tier limit is hit. It's slightly slower than Redis
-            (2–5ms overhead per request) but perfectly correct across multiple workers and requires zero
+            (2-5ms overhead per request) but perfectly correct across multiple workers and requires zero
             additional infrastructure. At the scale of a new SaaS product, this is the right trade-off.
           </p>
         </div>
@@ -329,8 +326,8 @@
               <strong style="color:var(--text)">Monetisation architecture should be designed before the first line of code.</strong>
               <p class="doc-p" style="margin-top:0.4rem;">Adding subscription tiers to an existing system
               means retrofitting auth checks into every endpoint and migrating the user table schema.
-              Designing it in from the start — JWT claims carrying tier information checked at the
-              middleware layer — meant zero retrofitting.</p>
+              Designing it in from the start, JWT claims carrying tier information checked at the
+              middleware layer, meant zero retrofitting.</p>
             </div>
           </li>
           <li>
@@ -348,7 +345,7 @@
               <strong style="color:var(--text)">FastAPI's auto-generated Swagger docs saved hours of documentation time.</strong>
               <p class="doc-p" style="margin-top:0.4rem;">Every endpoint has accurate, interactive
               documentation with no additional work. The Pydantic type system that drives FastAPI's
-              validation also drives the Swagger schema — they're the same source.</p>
+              validation also drives the Swagger schema, they're the same source.</p>
             </div>
           </li>
           <li>
@@ -356,8 +353,8 @@
             <div>
               <strong style="color:var(--text)">A registry pattern for complex query builders is worth the initial investment.</strong>
               <p class="doc-p" style="margin-top:0.4rem;">The indicator registry pattern meant that adding
-              the 50th indicator was identical in effort to adding the 5th. The alternative — a growing
-              switch statement — would have been a maintenance liability with every new indicator added.</p>
+              the 50th indicator was identical in effort to adding the 5th. The alternative, a growing
+              switch statement, would have been a maintenance liability with every new indicator added.</p>
             </div>
           </li>
           <li>
@@ -365,7 +362,7 @@
             <div>
               <strong style="color:var(--text)">The right infrastructure is the least infrastructure that solves the problem correctly.</strong>
               <p class="doc-p" style="margin-top:0.4rem;">Choosing PostgreSQL over Redis for rate limiting
-              adds 2–5ms per request. At the scale of a new SaaS product, that's an acceptable trade-off
+              adds 2-5ms per request. At the scale of a new SaaS product, that's an acceptable trade-off
               for zero additional infrastructure. Decisions should be driven by actual constraints, not
               anticipated ones.</p>
             </div>
@@ -379,13 +376,13 @@
   <!-- ── FOOTER ── -->
   <footer>
     <div class="footer-brand">
-      <a href="/">// yogeshsahu.xyz</a> — CryptoPrism Screener case study
+      <a href="/">// yogeshsahu.xyz</a>, CryptoPrism Screener case study
     </div>
     <div class="footer-copy">React 18 · FastAPI · PostgreSQL · Docker · built by Yogesh Sahu</div>
   </footer>
 
   <script>
-    // Hamburger — Pattern A (.nav-hamburger + .nav-mobile-menu)
+    // Hamburger, Pattern A (.nav-hamburger + .nav-mobile-menu)
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     hamburger.addEventListener('click', () => {
@@ -394,7 +391,7 @@
       hamburger.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
     });
 
-    // Scroll reveal — adds both .visible and .revealed for cross-pattern compatibility
+    // Scroll reveal, adds both .visible and .revealed for cross-pattern compatibility
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {

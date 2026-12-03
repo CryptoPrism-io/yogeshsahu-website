@@ -11,9 +11,6 @@
   <link rel="canonical" href="https://yogeshsahu.xyz/projects/forex-pipeline.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>Forex Data Pipeline // yogeshsahu.xyz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/project.css" />
 </head>
 <body>
@@ -39,7 +36,7 @@
     <a href="/" class="back-link">← back_to_portfolio</a>
     <div class="hero-tag">CASE STUDY // DATA PIPELINE</div>
     <h1 class="project-title">FOREX DATA PIPELINE</h1>
-    <p class="project-tagline">Automated FX market data ingestion — economic calendar scraping to session dashboards</p>
+    <p class="project-tagline">Automated FX market data ingestion, economic calendar scraping to session dashboards</p>
     <div class="hero-stats">
       <div class="hero-stat">
         <span class="stat-value">4</span>
@@ -83,19 +80,19 @@
         <div class="timeline">
           <div class="timeline-item">
             <span class="tl-dot tl-dot--cyan"></span>
-            <span class="tl-text">Sydney (22:00–07:00 UTC)</span>
+            <span class="tl-text">Sydney (22:00-07:00 UTC)</span>
           </div>
           <div class="timeline-item">
             <span class="tl-dot tl-dot--cyan"></span>
-            <span class="tl-text">Tokyo (00:00–09:00 UTC)</span>
+            <span class="tl-text">Tokyo (00:00-09:00 UTC)</span>
           </div>
           <div class="timeline-item">
             <span class="tl-dot tl-dot--cyan"></span>
-            <span class="tl-text">London (08:00–17:00 UTC)</span>
+            <span class="tl-text">London (08:00-17:00 UTC)</span>
           </div>
           <div class="timeline-item">
             <span class="tl-dot tl-dot--cyan"></span>
-            <span class="tl-text">New York (13:00–22:00 UTC)</span>
+            <span class="tl-text">New York (13:00-22:00 UTC)</span>
           </div>
         </div>
       </div>
@@ -136,7 +133,7 @@
       <section class="doc-section reveal">
         <h2 class="section-title">&gt; the_problem</h2>
         <p class="doc-p">
-          Forex data is genuinely scattered. Economic calendars live on ForexFactory — behind a web interface
+          Forex data is genuinely scattered. Economic calendars live on ForexFactory, behind a web interface
           designed for human browsing, not programmatic access. Session timings exist in blog posts and
           spreadsheets. Volatility windows get passed around as rules of thumb.
         </p>
@@ -145,7 +142,7 @@
           required tabbing between ForexFactory, a timezone converter, and a manually-updated spreadsheet.
         </div>
         <p class="doc-p">
-          The data problem wasn't lack of data — it was fragmentation. ForexFactory has excellent event data.
+          The data problem wasn't lack of data, it was fragmentation. ForexFactory has excellent event data.
           Session overlap calculations are pure math. Neither was hard in isolation. The gap was a pipeline
           that pulled it all together into a unified, queryable, always-current view.
         </p>
@@ -168,7 +165,7 @@
           </li>
           <li class="challenge-item">
             <span class="ci-label">Layer 3 // Session Dashboard</span>
-            <span class="ci-desc">Computes live session status (open/closed), overlap windows (London/NY is the key one — 70% of daily volume), and surfaces upcoming high-impact events in the next N hours. Built to be queried, not just displayed.</span>
+            <span class="ci-desc">Computes live session status (open/closed), overlap windows (London/NY is the key one, 70% of daily volume), and surfaces upcoming high-impact events in the next N hours. Built to be queried, not just displayed.</span>
           </li>
         </ul>
       </section>
@@ -227,7 +224,7 @@
           <span class="ci-label">01 // ForexFactory anti-scraping</span>
           <span class="ci-desc">
             ForexFactory doesn't publish an API. The site uses JavaScript-rendered tables in some views
-            and standard HTML in others — inconsistent across weeks. The solution was: always request the
+            and standard HTML in others, inconsistent across weeks. The solution was: always request the
             HTML calendar view directly (not the AJAX endpoint), maintain persistent sessions with realistic
             headers, and apply per-request delays with jitter. Aggressive crawling triggers 429s; respectful
             crawling doesn't. This has held stable across multiple months of operation.
@@ -235,24 +232,24 @@
         </div>
 
         <div class="challenge-item">
-          <span class="ci-label">02 // Timezone hell — DST, UTC offsets, forex session times</span>
+          <span class="ci-label">02 // Timezone hell, DST, UTC offsets, forex session times</span>
           <span class="ci-desc">
             Forex session open/close times are defined in local time (London opens at 08:00 London time),
             but DST shifts that UTC offset twice a year. North American DST and European DST don't switch
             on the same day, creating a brief annual window where the London/NY overlap is miscalculated
             if you use fixed offsets. The fix: store everything in UTC. All session boundaries are computed
-            dynamically using pytz/zoneinfo aware datetimes — never hardcoded UTC offsets.
+            dynamically using pytz/zoneinfo aware datetimes, never hardcoded UTC offsets.
           </span>
         </div>
 
         <div class="challenge-item">
           <span class="ci-label">03 // Reliable impact level classification from scraped HTML</span>
           <span class="ci-desc">
-            ForexFactory encodes impact level as a CSS class on a bull icon element — not as text.
+            ForexFactory encodes impact level as a CSS class on a bull icon element, not as text.
             The classes are: "high", "medium", "low", and "holiday". These CSS class names have been
             stable, but the surrounding DOM structure has changed at least twice. The scraper targets
             the icon element specifically and maps class names to enum values, with a fallback to "unknown"
-            and an alert when a new class appears — making future DOM changes detectable immediately.
+            and an alert when a new class appears, making future DOM changes detectable immediately.
           </span>
         </div>
 
@@ -265,22 +262,22 @@
           <div class="result-card">
             <span class="result-value">4</span>
             <span class="result-metric">FX Sessions Tracked</span>
-            <span class="result-note">Sydney, Tokyo, London, New York — live open/close status</span>
+            <span class="result-note">Sydney, Tokyo, London, New York, live open/close status</span>
           </div>
           <div class="result-card">
             <span class="result-value">3</span>
             <span class="result-metric">Impact Levels</span>
-            <span class="result-note">High / Medium / Low — classified from ForexFactory HTML</span>
+            <span class="result-note">High / Medium / Low, classified from ForexFactory HTML</span>
           </div>
           <div class="result-card">
             <span class="result-value">Auto</span>
             <span class="result-metric">Economic Calendar</span>
-            <span class="result-note">Weekly ForexFactory scrape — no manual updates required</span>
+            <span class="result-note">Weekly ForexFactory scrape, no manual updates required</span>
           </div>
           <div class="result-card">
             <span class="result-value">Live</span>
             <span class="result-metric">Session Overlap Alerts</span>
-            <span class="result-note">London/NY overlap surfaced — highest volume window</span>
+            <span class="result-note">London/NY overlap surfaced, highest volume window</span>
           </div>
         </div>
       </section>
@@ -290,13 +287,13 @@
         <h2 class="section-title">&gt; lessons_learned</h2>
         <p class="doc-p">
           Timezone handling in finance is genuinely hard. The correct approach is non-negotiable: store
-          everything in UTC, convert to local time only at the display layer. Any shortcut — fixed UTC
-          offsets, local time storage, "it works most of the year" logic — will fail during DST transitions
+          everything in UTC, convert to local time only at the display layer. Any shortcut, fixed UTC
+          offsets, local time storage, "it works most of the year" logic, will fail during DST transitions
           at exactly the moment you're watching a high-impact news release.
         </p>
         <div class="callout">
-          London/New York session overlap (13:00–17:00 UTC) accounts for roughly 70% of daily FX volume.
-          This window deserves its own UI emphasis — it's not just another overlap, it's the trading session.
+          London/New York session overlap (13:00-17:00 UTC) accounts for roughly 70% of daily FX volume.
+          This window deserves its own UI emphasis, it's not just another overlap, it's the trading session.
         </div>
         <p class="doc-p">
           Scraping doesn't have to be adversarial. Respectful rate limiting, real session handling, and
@@ -304,7 +301,7 @@
           months without breaking. The investment in resilience upfront beats debugging silent failures later.
         </p>
         <p class="doc-p">
-          The dashboard's value isn't in any individual data point — it's in having all three layers
+          The dashboard's value isn't in any individual data point, it's in having all three layers
           (events, sessions, overlaps) queryable in one place. The integration is the product.
         </p>
       </section>
@@ -315,7 +312,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <span class="footer-left">// yogeshsahu.xyz</span>
-    <span class="footer-right">© 2026 Yogesh Sahu — built in the terminal</span>
+    <span class="footer-right">© 2026 Yogesh Sahu, built in the terminal</span>
   </footer>
 
   <script>

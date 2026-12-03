@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CryptoPrism-DB — Production cryptocurrency technical analysis database. 2.26M+ records, 100+ indicators, 99.9% uptime." />
+  <meta name="description" content="CryptoPrism-DB, Production cryptocurrency technical analysis database. 2.26M+ records, 100+ indicators, 99.9% uptime." />
   <meta property="og:title" content="CryptoPrism-DB // yogeshsahu.xyz" />
   <meta property="og:description" content="Production-grade crypto data infrastructure tracking 1,000+ coins at 99.9% uptime." />
   <title>CryptoPrism-DB // yogeshsahu.xyz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://yogeshsahu.xyz/projects/cryptoprism-db.html" />
   <link rel="stylesheet" href="/project.css">
 </head>
@@ -43,7 +40,7 @@
   <section class="project-hero">
     <div class="hero-id">project_01 <span>// data-infrastructure</span></div>
     <h1>CRYPTOPRISM-DB</h1>
-    <p class="project-tagline">Production-grade crypto data infrastructure tracking 1,000+ coins at 99.9% uptime — with 100+ pre-computed technical indicators, zero duplicates, and AI-powered QA.</p>
+    <p class="project-tagline">Production-grade crypto data infrastructure tracking 1,000+ coins at 99.9% uptime, with 100+ pre-computed technical indicators, zero duplicates, and AI-powered QA.</p>
     <div class="hero-stats">
       <div class="stat-box">
         <div class="stat-value">2.26M+</div>
@@ -89,11 +86,11 @@
         <ul class="tl-list">
           <li class="tl-item">
             <div class="tl-dot"></div>
-            <div><span class="tl-version">v4.0</span> Initial ETL pipeline — R OHLCV ingestion + Python indicators</div>
+            <div><span class="tl-version">v4.0</span> Initial ETL pipeline, R OHLCV ingestion + Python indicators</div>
           </li>
           <li class="tl-item">
             <div class="tl-dot"></div>
-            <div><span class="tl-version">v4.2</span> R optimisation — batch ingestion, reduced runtime 60%</div>
+            <div><span class="tl-version">v4.2</span> R optimisation, batch ingestion, reduced runtime 60%</div>
           </li>
           <li class="tl-item">
             <div class="tl-dot"></div>
@@ -105,7 +102,7 @@
           </li>
           <li class="tl-item">
             <div class="tl-dot"></div>
-            <div><span class="tl-version">v4.4</span> Production release — 100/100 health score, 0 duplicates</div>
+            <div><span class="tl-version">v4.4</span> Production release, 100/100 health score, 0 duplicates</div>
           </li>
         </ul>
       </div>
@@ -145,7 +142,7 @@
           data behind $500+/mo plans. Free APIs give you raw OHLCV with no indicators, no QA, and no guarantees.
         </p>
         <p class="doc-p">
-          What I actually needed was a production-quality data store I could query in seconds — with momentum
+          What I actually needed was a production-quality data store I could query in seconds, with momentum
           indicators, financial ratios, volume analysis, and fundamental metrics all pre-computed for every
           coin, updated daily, free, and under my own control.
         </p>
@@ -171,7 +168,7 @@
           For ingestion, I made an unconventional choice: use R instead of Python for the OHLCV layer. The
           <code style="color:var(--cyan)">crypto2</code> R package handles 1,000+ coin requests with robust
           pagination and rate-limit handling that would have taken weeks to replicate in Python. Python then
-          takes over for all indicator computation — vectorized Pandas/NumPy operations that process 100+
+          takes over for all indicator computation, vectorized Pandas/NumPy operations that process 100+
           indicators per coin in a single DataFrame pass.
         </p>
         <p class="doc-p">
@@ -202,7 +199,7 @@
   • Update slugs, symbols, metadata
   • Gate: must complete before OHLCV runs
 
-  STAGE 2: OHLCV  (R — crypto2 package)
+  STAGE 2: OHLCV  (R - crypto2 package)
   ──────────────────────────────────────
   R script → PostgreSQL (dbcp)
   • Pull 1,000+ coin OHLCV via crypto2
@@ -210,7 +207,7 @@
   • Batch upsert → dbcp.ohlcv_*
   • Gate: must have 0 errors before DMV
 
-  STAGE 3: DMV  (Python — Pandas/NumPy)
+  STAGE 3: DMV  (Python - Pandas/NumPy)
   ──────────────────────────────────────
   dbcp.ohlcv_* → Python → dbcp + cp_ai
   • 21 Momentum indicators (RSI×5, ROC, Williams %R...)
@@ -246,7 +243,7 @@
           <div class="challenge-title">Duplicate prevention at scale without per-row checks</div>
           <p class="doc-p">
             At 1,000+ coins with daily OHLCV inserts, naive per-row duplicate detection caused the pipeline
-            to run for 40+ minutes — sometimes timing out on GitHub Actions' 6-hour limit after weeks of
+            to run for 40+ minutes, sometimes timing out on GitHub Actions' 6-hour limit after weeks of
             data accumulation. A <code style="color:var(--cyan)">SELECT EXISTS</code> per row is O(n)
             database round trips.
           </p>
@@ -275,7 +272,7 @@
 
         <div class="challenge-item">
           <div class="challenge-label">Challenge 03</div>
-          <div class="challenge-title">Multi-language orchestration — Python calling R at scale</div>
+          <div class="challenge-title">Multi-language orchestration, Python calling R at scale</div>
           <p class="doc-p">
             Python's <code style="color:var(--cyan)">subprocess</code> calling R scripts introduces failure
             modes: R crashes don't propagate as Python exceptions by default, R output pollutes the Python
@@ -328,8 +325,8 @@
           </div>
         </div>
         <div class="callout" style="margin-top:2rem;">
-          Average query response time: 2–3 seconds for full-coin scans. The 4-database architecture means
-          the production database is never locked by backtest workloads — they run entirely in
+          Average query response time: 2-3 seconds for full-coin scans. The 4-database architecture means
+          the production database is never locked by backtest workloads, they run entirely in
           <code style="color:var(--cyan)">cp_backtest</code>.
         </div>
       </section>
@@ -387,13 +384,13 @@
   <!-- ── FOOTER ── -->
   <footer>
     <div class="footer-brand">
-      <a href="/">// yogeshsahu.xyz</a> — CryptoPrism-DB case study
+      <a href="/">// yogeshsahu.xyz</a>, CryptoPrism-DB case study
     </div>
     <div class="footer-copy">v4.4.0 · MIT License · built by Yogesh Sahu</div>
   </footer>
 
   <script>
-    // Hamburger — Pattern A (.nav-hamburger + .nav-mobile-menu)
+    // Hamburger, Pattern A (.nav-hamburger + .nav-mobile-menu)
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     hamburger.addEventListener('click', () => {
@@ -402,7 +399,7 @@
       hamburger.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
     });
 
-    // Scroll reveal — adds both .visible and .revealed for cross-pattern compatibility
+    // Scroll reveal, adds both .visible and .revealed for cross-pattern compatibility
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
