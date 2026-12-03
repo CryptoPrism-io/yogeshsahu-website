@@ -1,0 +1,346 @@
+# Portfolio changes, 28 Nov to 2 Dec 2026
+
+Every change made to yogeshsahu.xyz in this period, grouped by phase. Each change says **what** changed, **why**, and **how** (files and commits).
+
+- Repo: `CryptoPrism-io/yogeshsahu-website`, branch `master`. A push to `master` deploys to GitHub Pages.
+- Stack: Next.js 16 static export (`out/`), React 19, Tailwind 4, GSAP for motion.
+- Live state at the time of writing: `master` = `9cc482e`.
+- Rules that held for every change:
+  - No client or internal project names. `scripts/grep-guard.sh` must be clean before every commit.
+  - Only rounded, real numbers. No invented metrics, logos or testimonials.
+  - Plain language, short sentences, no em or en dashes in visible copy.
+  - `/investors`, `/resources` and `/founders` keep working.
+  - The contact email stays yogesh.sahu@cryptoprism.io.
+
+## Summary of results
+
+| Measure | Before (live, 2 Dec morning) | After round 1 (`3c21cfb`) | After round 2 (`9cc482e`, live) |
+|---|---|---|---|
+| Phone load time of the main content, home (LCP, throttled phone) | 6.9 s | 1.95 s | 2.04 s |
+| Phone LCP, other pages | not measured per page | 1.3 to 1.9 s | 1.3 to 1.9 s |
+| Home JavaScript, gzipped | 789 KB | 240 KB | 239 KB |
+| `/resources` JavaScript, gzipped | 774 KB | 755 KB | 234 KB |
+| Audit failures / warnings (40 pages) | 4 / 114 | 0 / 30 | 0 / 24 |
+| Console errors | present (refused connection) | 0 | 0 |
+| Serious or critical accessibility (axe) violations | present | 0 | 0 |
+| Pointer targets with no hover change | 1 to 4 per page | 0 | 0 |
+| Blind reviewer score (critic) | 5.8 | 7.0 | 7.3 |
+| Jury estimate (critic + 1.1) | about 6.9 | about 8.1 | about 8.4 |
+
+The score is an estimate using the public Awwwards criteria. It is not affiliated with Awwwards. Each score came from a new reviewer that saw only screenshots and measurements, never the code or the plan.
+
+---
+
+## Phase 1. Repositioning as a Forward Deployed Engineer (28 Nov)
+
+Spec: `docs/superpowers/specs/2026-11-28-fde-repositioning-design.md` (commit `9ed1d1a`).
+
+### 1.1 One profile source
+- **What.** A single profile file now feeds the name, role, opener, headline numbers, availability and metadata. Added a new resume and an `llms.txt`.
+- **Why.** The desktop, the phone layout and the metadata each had their own copy of the bio, and they had drifted apart. The new target role is Forward Deployed Engineer, LLM Training and Evaluation Lead.
+- **How.** `src/data/profile.ts`, page metadata, `public/llms.txt`, and the resume file. Commit `0fbdfc8` (9 files).
+
+### 1.2 Landing rebuilt around hiring
+- **What.**
+  - A centred identity panel with a Hire me button.
+  - A labelled dock.
+  - A new "Work with me" window.
+  - Experience became its own window.
+- **Why.** A hiring manager has to see who this is, what the role is and how to hire, in the first screen. The old landing hid this behind hover-only controls.
+- **How.** Commit `8281568` (11 files, 1,664 lines removed). It removed:
+  - GlyphPanel
+  - the hover-only top pill
+  - a flip card that had a placeholder email
+  - the orphaned MenuBar and ProjectsWindow
+
+### 1.3 About and Experience lead with LLM training work
+- **What.**
+  - About and Experience now start with the LLM training and evaluation work.
+  - A new capability, "LLM Training & Evaluation".
+  - The LinkedIn link is fixed.
+- **Why.** That work is the new positioning. The LinkedIn link was missing a trailing hyphen, so it pointed to someone else's profile.
+- **How.** Commit `8806dd1`. `src/data/capabilities.ts`.
+
+### 1.4 Terminal text matches the new profile
+- **What.** The `whoami` and `about` commands use the new profile, a `hire` command was added, and the timeline matches the resume.
+- **Why.** The terminal still described the old role.
+- **How.** Commit `414628b`.
+
+### 1.5 AI training and evaluation case studies on /work
+- **What.**
+  - A new cluster with 3 anonymised case studies.
+  - Typographic card covers instead of empty image boxes.
+  - Hire me on /work and on case pages.
+  - The investor link moved to the /work footer, and cluster codes are hidden.
+- **Why.** The positioning needed proof on the work page. Empty image boxes looked broken.
+- **How.** Commit `4b28905` (12 files).
+
+### 1.6 Phone home rebuilt
+- **What.** The phone home now has:
+  - the role-led hero, one opener and 3 proofs
+  - Hire me plus a sticky bar
+  - a `#hire` section
+
+  The rotating pitch, the typewriter button and the 5-column nav strip are gone.
+- **Why.** Phones showed a different, older story than the desktop, and moving text is hard to read.
+- **How.** Commit `39facfe`. Phone and desktop read the same profile source. Screenshot scripts were added. A spacing fix followed in `15e6da8`.
+
+### 1.7 /work/tasks: 10 delivered LLM-training tasks
+- **What.** A new page with 10 anonymised tasks. Each one has:
+  - the brief
+  - why it is hard
+  - the deliverables
+  - the grading approach
+  - a frontier model's scores over 4 attempts
+- **Why.** These tasks are the strongest real proof of the work. Without examples, "1 of 40 runs passed" is just a number.
+- **How.** Commit `c5e4dca`. Solutions, reference answers and hidden checks are withheld. Client, company, repo and protocol names are removed. The page is linked from /work, the landing panel, the phone home and the sitemap.
+
+### 1.8 Terminal archived, Capabilities rebuilt
+- **What.**
+  - The terminal window moved to `src/archive/terminal`.
+  - Capabilities became one scrolling page: four domains with numbered proof links, and no auto-rotating tabs.
+  - A Projects window lists every project.
+  - Work history moved to `src/data/experience.ts`.
+- **Why.** The terminal was a novelty that hid content. Auto-rotating tabs moved the content away from readers before they had read it.
+- **How.** Commit `ad96e18` (13 files).
+
+### 1.9 Clean-up from five design audits
+- **What.**
+  - **Contrast:** the main button colour moved to a darker terracotta (6.0:1), and small accent text moved to a darker accent.
+  - **Focus and access:** a visible focus ring everywhere, windows are labelled dialogs, plus a skip link, landmarks and 44 px tap targets.
+  - **Motion:** content is visible without animation, and reduced-motion settings are honoured.
+  - **Type:** Newsreader removed, a 12 px minimum size, and no tracked capitals.
+  - **Removed decoration:** the clock, pulsing dot, count-ups, dot grid and colour washes.
+  - **Metadata:** per-page canonicals, a title template, an `og.png` share card and a theme colour.
+- **Why.** Five audits (Hallmark, Impeccable, UI UX Pro Max, Vercel, ui-skills) flagged the site as template-like and found accessibility gaps.
+- **How.** Commits `8fc9c58` (98 files) and `4f65a9f`, which replaced the last colour literals with design tokens and added a reduced-motion fallback. The fixes were ranked in `docs/superpowers/specs/2026-11-28-design-audit-kano.md`.
+
+### 1.10 Paid diagnostic removed from the hire flow (1 Dec)
+- **What.** The paid "diagnostic" offer is gone from the hire window, the phone layout and `llms.txt`.
+- **Why.** It worked against the positioning for contract work. Its price was already archived.
+- **How.** Commit `3ed4899`.
+
+---
+
+## Phase 2. Blind review of the live site (2 Dec)
+
+- **What.** The live site was scored the way an Awwwards jury would:
+  - screenshots of every page type on desktop, a throttled phone and with reduced motion
+  - speed and accessibility checks
+  - keyboard and hover checks
+  - an SEO and metadata audit of 40 pages
+  - a reviewer that never saw the code
+- **Why.** To find the problems with evidence, not opinion, before deciding between small fixes and a redesign.
+- **How.** The `jury` skill. Evidence and the score card are in `~/job-push/website/.jury/yogeshsahu.xyz/`, outside the repo. Main findings:
+  - Phone LCP was 6.9 s, and the home page shipped 789 KB of JavaScript.
+  - The page scrolled inside a card, so the home page never scrolled.
+  - There were 2 h1s on home, 0 h1s on `/resources/analytics`, and 2 old project pages had no meta description.
+  - The "YS." link's accessible name didn't match its visible text on 7 of 9 pages.
+  - Some links had no hover change, and the 404 was a plain white default page.
+  - Score: critic 5.8, jury estimate about 6.9.
+
+Five award-winning portfolios were also pulled as references (`~/job-push/website/inspiration/`, outside the repo).
+
+---
+
+## Phase 3. The "grader" redesign, round 1 (2 Dec)
+
+Spec: `docs/superpowers/specs/2026-12-02-grader-redesign-design.md` (commit `6c9839d`, with build notes added later).
+
+### 3.1 The concept
+- **What.** The site is graded as you read it. Each home section makes one claim and shows its evidence. A rubric of 5 checks (Role, Work, Hard tasks, Experience, Projects) moves from pending to running to pass as you scroll, and ends on "5 of 5 passed" beside the hire footer.
+- **Why.** The owner's work is grading LLM output. A page that grades its own claims is specific to him and can't be moved to anyone else's portfolio. The old desktop-OS idea was generic and blocked scrolling.
+- **How.** One scroll-progress driver, `src/motion/rubric.ts`, runs on the GSAP ticker. Every check reads the same value, so the rail, the claim lines and the footer always agree.
+  - A check never un-passes on scroll up.
+  - Only the running check moves at rest (a slow breathe), and it stops under reduced motion.
+
+### 3.2 Design system
+- **What.**
+  - **Palette:**
+    - field `#c75f3a`
+    - ink `#170e09`
+    - paper `#f1ebe2`
+    - muted `#5f4d40`
+    - pass green `#1c6b4f`, only for passed checks and the availability dot
+  - **Fonts:** Switzer for everything. JetBrains Mono only for check output and dates.
+  - **Layout:** a 12-column grid. Square corners except pill buttons and the photo.
+  - **Motion:** one easing curve, and native scrolling.
+- **Why.** The old setup used four font families: Newsreader, Sora, Work Sans and Mono. One sans plus mono for machine output reads like the eval tooling the site is about. The terracotta was kept on purpose.
+- **How.**
+  - Tokens and all new CSS are in `src/app/globals.css`.
+  - Fonts are loaded with `next/font/local` from `src/fonts/switzer-*.woff2` (in `src/app/fonts.ts`).
+  - The old `design.md` was left untouched.
+
+### 3.3 Home page rebuilt (commit `aadbd59`, 29 files)
+- **What.** Home is one server-rendered page with these sections, in order:
+  1. the hero on the field colour, with the name, role, 3 checked facts and Hire me
+  2. the selected-work index
+  3. the 40-runs band: one box per run, with the fill showing the score and 1 full pass, computed from the task data
+  4. experience
+  5. projects
+  6. the ink hire footer
+- **Why.** The old home was a desktop of draggable windows. It could not scroll, it shipped the window manager and framer-motion, and phone LCP was 6.9 s.
+- **How.**
+  - `src/app/page.tsx` is the home page.
+  - `src/components/grader/Rail.tsx` and `Check.tsx` draw the rail.
+  - `src/data/rubric.ts` holds the 5 checks.
+  - A small engine in `src/engine/` handles scroll, reveal, the page transition and the Next.js router hook.
+  - `src/app/template.tsx` was deleted, because it wrapped every page in framer-motion.
+  - The old desktop components stay in the repo, unused.
+
+### 3.4 Designed 404
+- **What.** "Task not found. 0 of 1 checks passed.", with the check marked fail.
+- **Why.** The old 404 was the default white page.
+- **How.** `src/app/not-found.tsx`.
+
+### 3.5 Shared chrome on inner pages (commit `071923a`, 30+ files)
+- **What.**
+  - /work, /work/tasks, /projects/[slug], /log, log posts and /resources use one shell: the nav, a title strip with the page id, and a short ink footer.
+  - /log has a server page with its own title.
+  - /log, /resources and log posts got canonicals and `og:image`.
+  - `/resources/analytics` now has exactly one h1, and heading levels no longer skip.
+  - Scrollable code blocks can take keyboard focus.
+  - The two old static project pages got a meta description, canonical, OG tags and favicon.
+- **Why.** Each inner page had its own floating nav and inner scroll box. That caused the audit failures and broke native scrolling.
+- **How.**
+  - The shell is `src/components/site/PageShell.tsx`, `SiteNav.tsx`, `TitleStrip.tsx` and `SiteFooter.tsx`.
+  - The log list is `src/components/log/LogList.tsx`.
+  - `/log` and `/resources` still use framer-motion through a small `LegacyMotion` wrapper.
+
+### 3.6 No long dashes in visible copy (commit `4f03596`, 17 files, about 450 lines)
+- **What.** Em and en dashes in case studies, posts, playbooks, toolkit and weekly reviews became:
+  - commas, in most places
+  - colons, in headings
+  - hyphens or "to", in number ranges
+  - "n/a", in empty table cells
+- **Why.** Long dashes are a common sign of generated text, and the copy rules ban them.
+- **How.** A scripted pass over `src/data/`. `src/data/investors.json` is third-party directory data. It was left as is, and the grep guard pins its lines.
+
+### 3.7 Hovers, tap targets, contrast and titles (commit `36709a9`, 17 files)
+- **What.**
+  - Section claim lines ("Check 2 of 5: shows the work") follow the same driver as the rail.
+  - Log entries, task rows and breadcrumbs get the shared slide and underline hover.
+  - Chips moved to ink for AA contrast.
+  - The investor range input got a label.
+  - Project links became pills.
+  - `/resources` child pages got their title template back.
+  - Two existing bugs were fixed. The /log Review filter showed the Journal count, and review posts were badged "Thinking".
+- **Why.** The review found links with no hover feedback, low-contrast chips and wrong page titles.
+- **How.** `src/app/globals.css`, `src/motion/rubric.ts`, `LogList.tsx`, `TaskShowcase.tsx` and the resources components.
+
+### 3.8 The rail reaches the footer, plus a tablet hero (commit `3c21cfb`)
+- **What.**
+  - The home footer moved into the graded column, so the desktop rail ends on "5 of 5 passed".
+  - The footer title sizes to its container.
+  - Tablets get a larger name, opener and portrait.
+  - Log posts label review entries "Review".
+- **Why.** Before this, the rail stopped before the end of the page, so the closing frame didn't show the payoff.
+- **How.** `src/app/page.tsx`, `globals.css` and `src/app/log/[slug]/page.tsx`.
+
+### 3.9 Other changes made in round 1
+- The "Start a diagnostic" block was removed from /log.
+- A Resources link was added to the footer, because the new nav has none.
+- The name is set in sentence case, not capitals.
+- Selected work shows 6 projects and the Projects grid shows the rest, so nothing is listed twice.
+
+**Round 1 result.** Critic 7.0 (Design 7, Usability 7, Creativity 7, Content 7), jury estimate about 8.1. Deployed on 2 Dec as `3c21cfb`.
+
+---
+
+## Phase 4. Round 2 fixes (2 Dec)
+
+The round 1 reviewer's top fixes were:
+1. Inner pages lost the rubric.
+2. Project tiles showed words where numbers should be.
+3. Some hovers were weak.
+4. Resources still used the old cards and shipped 755 KB of JavaScript.
+
+### 4.1 The rubric on inner pages (commit `9cc482e`)
+- **What.**
+  - The title strip on each inner page is now a check: running on load, pass at the end of the page.
+  - It is sticky under the nav (44 px), so the tick is visible.
+  - /work has a claim line per cluster, for example "Check 2 of 5: 5 case studies".
+  - The 404 strip is pinned to fail.
+- **Why.** The reviewer said the concept stopped at the home page.
+- **How.** The driver now reads checks from `[data-check]` attributes instead of from the rail. `src/components/site/TitleStrip.tsx` and `src/components/grader/Claim.tsx`.
+
+### 4.2 Drawn covers instead of placeholder tiles
+- **What.** Projects with no screenshot get a drawn cover on paper with an ink border:
+  - the stat, when it is a number
+  - one box per unit, when the count is 40 or less (28 FX pairs, 10 workflows, 3 partners)
+  - the title alone, when the stat is a word
+
+  On /work cards, the bold stat line is hidden when the stat is a word.
+- **Why.** Black squares labelled "Signal", "Daily" or "Scheduled" looked like placeholders.
+- **How.** `src/components/work/Cover.tsx`. No numbers were invented. Unlinked images in `public/images/projects` were not reused, because they could not be tied to a project.
+
+### 4.3 Stronger hovers
+- **What.**
+  - Task rows fill with colour, the title slides and the score bars grow.
+  - Buttons on resource pages use the home pill, which inverts on hover.
+  - Rows on the resources hub move only the title and the rule.
+  - Nav links ignore hover after a page change until the pointer moves, so "Work" no longer stays underlined after Back.
+- **Why.** The reviewer marked these as text-only or underline-only changes on primary targets.
+- **How.** `src/app/globals.css` and the resources components.
+
+### 4.4 Resources in the new system, and 70% less JavaScript
+- **What.**
+  - The hub is six rule-separated rows.
+  - Analytics, playbooks, toolkit, community, decks and both redirect pages use rows and pill buttons.
+  - `/resources` JavaScript dropped from 755 KB to 234 KB gzipped, and framer-motion is off `/resources`.
+  - The investor directory (8,628 entries) loads after the page opens.
+- **Why.** These pages still used the old boxed cards and square buttons. On a phone, `/resources` took 21 s to load.
+- **How.**
+  - `src/components/resources/ResourcesHub.tsx` now reads counts on the server.
+  - `src/components/resources/InvestorsLazy.tsx` loads the directory with a "loading the directory" check while it waits.
+  - `ResourcesHubCards.tsx`, `PlaybookCard.tsx`, `CommunityList.tsx` and `AnalyticsOffer.tsx` were simplified, with about 900 lines removed.
+  - Trade-off: the directory is no longer in the static HTML.
+  - The inside of the investor directory (`InvestorPool.tsx`, `InvestorDashboard.tsx`) is still boxed. Only its List and Dashboard toggle became pills.
+
+### 4.5 Smaller fixes
+- The task bars got a legend ("pass = 1.0 exactly"), and passing bars are green.
+- Case-study body text is 18 px on one left edge, and "Leadership lens" is no longer boxed.
+- The phone footer no longer leaves "Resources" alone on a line.
+- The gap at the top of /work on phones is closed.
+- The selected-work stat column is fixed, so outcomes line up.
+
+### 4.6 Copy changes (commit `3f5e255` and `9cc482e`)
+- Three cliches were removed: "pixel-perfect" on two ERP and CRM case studies, and "not just responding to queries, but" on one ERP case study.
+- The meta descriptions on `/` and `/resources/analytics` were cut to 160 characters or fewer. The home description no longer names Turing.
+- The decks page said "Being prepared for Q3 2026". It now says "In preparation".
+- The "Total Resources" sum card and the banner boxes on playbooks, toolkit and community were removed.
+- Code snippets on `/resources/analytics` use JetBrains Mono.
+
+**Round 2 result.** Critic 7.3 (Design 7, Usability 8, Creativity 7, Content 7). All six developer areas scored 8. Jury estimate about 8.4. Deployed on 2 Dec as `9cc482e`, which is live.
+
+---
+
+## Phase 5. Round 3, in progress (not on master)
+
+On branch `redesign/grader-pass3`, not yet reviewed or deployed. It targets the round 2 reviewer's four remaining gaps:
+
+1. **Backend project tiles.** Four drawn covers only repeat the title. Each gets a small drawing built from that project's own facts, and "DB-H" stops breaking at the hyphen.
+2. **Case-study pages.**
+   - A drawn artifact fills the empty right half of the hero.
+   - Each headline number appears once per page. "10,000+" appeared three times on one page.
+   - The Leadership lens points (call, bet, trade-off, outcome) become checks that tick.
+3. **Log.**
+   - Weeks with only automated updates are hidden from the list, the sitemap and `llms.txt`. Their links still work, with noindex.
+   - "Shipped" and "In progress" become real headings.
+4. **Status bar.**
+   - "Close" becomes a clearly labelled link.
+   - The path matches the URL.
+   - A thin progress fill shows the check running.
+
+This section will be updated when round 3 is reviewed and deployed.
+
+---
+
+## Known open items
+
+- The inside of the investor directory still uses boxed cards and square buttons.
+- `/log` still loads framer-motion, at 299 KB of JavaScript, just under the 300 KB budget.
+- Two old static pages, `public/projects/backtest.html` and `forex-pipeline.html`, ship 602 KB of TTF fonts and still contain long dashes.
+- One image is 501 KB: `public/images/projects/timesfm-trading-bot/05-live-pnl-apr24.webp`.
+- Eslint errors that existed before this work (about 20) are untouched.
+- Colleague quotes are not on the site yet. They will be added only from real recommendations.
