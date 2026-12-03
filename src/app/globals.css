@@ -374,14 +374,19 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 
 .graded { position: relative; }
 @media (min-width: 1024px) { .graded { display: grid; grid-template-columns: calc(var(--rail-w) - var(--gutter)) minmax(0, 1fr); } }
-.sec { position: relative; padding: 96px var(--margin) 96px var(--content-l); }
+.sec { position: relative; padding: 72px var(--margin) 72px var(--content-l); }
+/* Two plain sections in a row share one gap; a field band keeps its own padding inside. */
+.sec:not(.on-field) + .sec:not(.on-field) { padding-top: 24px; }
 .sec__head { display: grid; gap: 20px; margin-bottom: 48px; }
 .sec__claim { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--c-muted); font-size: var(--t-ui); font-weight: 500; }
 .sec__claim .check__status { margin-left: 6px; }
 .h2 { margin: 0; font-size: var(--t-h2); font-weight: 600; line-height: 1; letter-spacing: -0.02em; max-width: 18ch; }
 .h3 { margin: 0; font-size: var(--t-h3); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 .lede { margin: 0; max-width: 52ch; color: var(--c-muted); }
-@media (min-width: 1024px) { .sec { padding-block: 136px; padding-right: var(--margin); } }
+@media (min-width: 1024px) {
+  .sec { padding-block: 96px; padding-right: var(--margin); }
+  .sec:not(.on-field) + .sec:not(.on-field) { padding-top: 24px; }
+}
 
 /* 1 Hero */
 .hero {
