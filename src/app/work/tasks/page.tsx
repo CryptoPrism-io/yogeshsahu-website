@@ -41,7 +41,7 @@ export default function TasksPage() {
           why it is hard and how it is graded.
         </p>
 
-        <div className="mt-2 grid max-w-[1100px] grid-cols-3 gap-x-4" style={{ borderTop: "1px solid var(--ys-border)" }}>
+        <div className="mt-2 grid grid-cols-3 gap-x-4" style={{ borderTop: "1px solid var(--ys-border)" }}>
           {stats.map((s, i) => (
             <div key={s.l} className="pt-4" style={{ paddingLeft: i === 0 ? 0 : undefined }}>
               <div style={{ fontFamily: "var(--font-headline)", fontWeight: 700, fontSize: "clamp(26px, 7.2vw, 36px)", lineHeight: 1, fontVariantNumeric: "tabular-nums", color: "var(--ys-accent-strong)" }}>{s.v}</div>
