@@ -757,7 +757,7 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .feed__label { margin: 0 0 10px; font-size: var(--t-ui); font-weight: 600; }
 .feed__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 /* Phones: the count and one Filter button sit above the posts; Type and Tags open under the button. */
-.feed__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.feed__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .feed__bar .feed__count { margin: 0; padding: 0; border: 0; }
 .feed__panel { display: none; padding-top: 20px; }
 .feed__panel.is-open { display: block; }
@@ -784,7 +784,7 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
   .feed__list { grid-area: list; align-self: start; }
   .feed__rail { grid-area: rail; }
   .feed__toggle { display: none; }
-  .feed__bar { display: block; margin-bottom: 20px; }
+  .feed__bar { display: block; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
   .feed__panel { display: block; padding-top: 0; }
 }
 /* Filter pills (/log): ink floods in from the left on hover; the pressed one stays flooded. */
