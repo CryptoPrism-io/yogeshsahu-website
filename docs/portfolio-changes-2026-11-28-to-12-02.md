@@ -451,11 +451,81 @@ The round 4 reviewer flagged these for later:
 - the two legacy `.html` project pages ship 602 KB of TTF fonts
 - duplicate back links on log posts and resource pages
 
+## Phase 7. Round 5 fixes (3 Dec)
+
+Branch `redesign/grader-pass5`, commits `2e2ae96` to `23deacc`. The round 4 reviewer's nine fixes, in their order.
+
+### 7.1 The case-page run card stays in view and ticks per section (commit `bb1ac6e`)
+- **What.**
+  - On desktop the run card sits in a 340 px column beside the reading column and stays pinned under the strip.
+  - Its rubric now lists the page's own sections: Exhibit, Leadership lens, then each chapter. Each one ticks once it has been read. The four lens points keep their own inline checks.
+  - On phones the card stays under the hero and scrolls away. There it reads as a contents list.
+- **Why.** The card scrolled away with the hero, so its checks ticked where nobody could see them.
+- **How.** `RunCard.tsx` takes a list of `{ id, label }` checks built in `src/app/projects/[slug]/page.tsx`. Sections get ids (`exhibit`, `lens`, `chapter-n` from `src/lib/case-checks.ts`). The shared driver in `src/motion/rubric.ts` grades them; nothing new listens to scroll. A `.pinned` class in `globals.css` does the sticky part on desktop only.
+
+### 7.2 /log uses the right third, and tags fold away on phones (commit `8ec298a`)
+- **What.**
+  - Desktop: the list keeps the left column. Type and tag filters sit in a sticky rail on the right, under a live "19 of 19 posts" count.
+  - Phones: the type pills stay. Tags sit behind a "Tags" button with `aria-expanded`. When a tag is chosen the button reads "Tags: Security".
+- **Why.** The column left a third of the desktop screen empty, and the tag pills filled the first phone screen.
+- **How.** `src/components/log/LogList.tsx` was rewritten with `.feed` classes in `globals.css`. The old inline styles are gone.
+
+### 7.3 Fewer, real weekly reviews (commit `03fe433`)
+- **What.**
+  - Seven listed weeks were deleted: 01, 32 (both entries), 33, 34, 36, 45 and 46. They were commit lists or one-fix weeks in generated prose.
+  - Weeks 31, 41, 42 and 44 stay. Each was cut to the merged work it names. Automated commits, "next week" closers and lines about missing activity data are gone. No facts were added.
+  - The log now lists 19 posts, 4 of them reviews. "Append vs upsert" and the two hidden weeks are in sentence case.
+  - The bot prompt in `scripts/weekly-review.mjs` now asks for sentence case titles, no dashes, no automated commits and no closing line.
+- **Why.** The reviewer still read the reviews as filler. Deleting was safer than rewriting.
+- **How.** `src/data/weekly-reviews.ts`. The deleted URLs now 404. The five unlisted maintenance weeks are unchanged.
+
+### 7.4 Sentence case in case studies (commit `774ea25`)
+- **What.** 340 title, label and heading strings across 12 case studies, plus the "Live app", "View source" and "Deep dive" buttons, are in sentence case.
+- **Why.** Section titles now show in the run card, and the Title Case stood out against the rest of the site.
+- **How.** A one-off script lowercased every word after the first. It kept acronyms, CamelCase words, single letters ("Module A") and a list of product names (Cloud Run, GitHub Actions, Compute Engine, Firebase, Redis and others).
+
+### 7.5 Number covers draw their stages (commit `52b5025`)
+- **What.** Five drawn covers showed one big number on mostly empty paper. They now list the work's stages under the number:
+  - Delivery engine: Proposal, Packaging standard, QA gates, Handoffs, Final deliverable.
+  - Grading at scale: Sample, Ask, Group, Sweep.
+  - Hardening RL tasks: Run, Watch, Close, Keep, Check.
+  - CryptoPrism DB: Daily OHLCV ingestion, 130+ technical indicators, 3-database Postgres cluster.
+  - CryptoPrism Dashboard: Portfolio tracking, Market visualization.
+- **Why.** The reviewer flagged stat boxes that were mostly empty.
+- **How.** The words come from each exhibit or project description, set as `stages` in `src/lib/projects.ts`. No new numbers. `Drawn` in `Cover.tsx` draws them; the case-page run card passes `figureOnly`, so it stays compact.
+
+### 7.6 Stronger hovers (commit `6275eb1`)
+- **What.**
+  - Project cards: an ink bar floods across the foot of the cover on hover or focus, reading "Read the case study" with an arrow that steps right.
+  - Inline links (`.draw--rest`, such as RSS) keep a full 1 px underline at rest. On hover it drops 2 px and thickens.
+- **Why.** Cards and text links changed too little on hover.
+- **How.** `Cover.tsx` takes a `cta`, `CaseCard.tsx` passes it. Styles under `.tile__cta` and `.draw--rest` in `globals.css`.
+
+### 7.7 Reduced motion and contrast (commit `2e2ae96`)
+- **What.**
+  - The page-transition curtain is now out of the layout (`hidden`) between transitions. Under reduced motion its status line had been counted as hidden text on every page.
+  - Muted text is `#46372d` (9.6:1 on paper, was 6.8:1). Pass green is `#155a41` (5.6:1 on the darkest panel). Paper-soft on ink is 80%.
+- **How.** `src/engine/transition.ts` shows the curtain on leave and hides it after enter. The `.dense` override is gone now that every page uses the darker muted.
+
+### 7.8 Log checkboxes removed (commit `8ec298a`)
+- **What.** The box before each log title is gone. Rows keep the flood and the sliding title.
+- **Why.** The boxes looked like checks but graded nothing. Grading each post as it scrolls past would not mean it was read.
+
+### 7.9 Legacy project pages (commit `23deacc`)
+- **What.** The seven `/projects/*.html` pages no longer load Google Fonts. `project.css` uses system mono and sans stacks, so no font file ships. Long dashes in visible text became commas or hyphens. Inside `<pre>` diagrams they became hyphens, so the box drawing keeps its width.
+- **Why.** Two of them shipped 602 KB of TTF fonts and still had long dashes.
+
+### 7.10 One back link per page (commit `53ce577`)
+- **What.** Log posts lost their "← Log" link. Resource pages, `/resources/analytics` and `/work/tasks` show their breadcrumb as plain text. The strip's "Back to ..." link is the only one.
+
+**Round 5 result.** Audit: 0 FAIL, 5 WARN (four log post titles over 70 characters, one 501 KB image). Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.36 to 2.15 s. Largest page JavaScript: 280 KB gzipped, on case pages.
+
 ## Known open items
 
 - The inside of the investor directory still uses boxed cards and square buttons.
-- `/log` still loads framer-motion, at 299 KB of JavaScript, just under the 300 KB budget.
-- Two old static pages, `public/projects/backtest.html` and `forex-pipeline.html`, ship 602 KB of TTF fonts and still contain long dashes.
+- The `public/reports/*.html` pages still load Google Fonts.
+- The weekly bot still runs. New weeks need a read before they stay listed.
+- Four log post `<title>`s are over 70 characters.
 - One image is 501 KB: `public/images/projects/timesfm-trading-bot/05-live-pnl-apr24.webp`.
 - Eslint errors that existed before this work (about 20) are untouched.
 - Colleague quotes are not on the site yet. They will be added only from real recommendations.
