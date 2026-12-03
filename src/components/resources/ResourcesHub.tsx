@@ -11,36 +11,42 @@ const ROWS: HubRow[] = [
     title: "AI Product Analyst",
     description: "Your analytics tell you what happened. This tells you what to do next.",
     note: "Live experiment",
+    live: true,
   },
   {
     href: "/resources/investors",
     title: "Investors",
     description: "Angels, VCs and funds relevant to what you're building. Search, filter and export.",
     note: `${investorsData.length.toLocaleString("en-US")}+ investors`,
+    live: true,
   },
   {
     href: "/resources/playbooks",
     title: "Playbooks",
     description: "Practical guides for building and fundraising.",
     note: `${founderPlaybooks.length} playbooks`,
+    live: true,
   },
   {
     href: "/resources/toolkit",
     title: "Engineering Toolkit",
     description: "Skills, prompts and tools from real engineering work.",
     note: `${toolkit.length} tools`,
+    live: true,
   },
   {
     href: "/resources/community",
     title: "Community",
     description: "Communities, programs and places worth knowing for founders.",
     note: `${community.length} places`,
+    live: true,
   },
   {
     href: "/resources/decks",
     title: "Decks & Templates",
     description: "Pitch templates and examples.",
     note: "In preparation",
+    live: false,
   },
 ];
 

@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { listedPosts as posts, ALL_TAGS, type PostKind } from "@/data/posts";
+import { CheckBox } from "@/components/grader/Check";
 
 type TagFilter = string | "all";
 type KindFilter = PostKind | "all";
 
-const KIND_META: Record<PostKind, { label: string; eyebrow: string }> = {
-  thinking: { label: "Thinking", eyebrow: "T" },
-  journal: { label: "Journal", eyebrow: "J" },
-  review: { label: "Review", eyebrow: "W" },
+const KIND_META: Record<PostKind, { label: string }> = {
+  thinking: { label: "Thinking" },
+  journal: { label: "Journal" },
+  review: { label: "Review" },
 };
 
 const KINDS: PostKind[] = ["thinking", "journal", "review"];
@@ -124,8 +125,9 @@ export default function LogList() {
           >
             <article>
               <p className="feed__meta">
-                <span className="feed__kind" title={KIND_META[post.kind].label}>
-                  {KIND_META[post.kind].eyebrow}
+                <span className="check rowcheck feed__kind">
+                  <CheckBox />
+                  <span className="check__status mono">{post.kind}</span>
                 </span>
                 <span>{post.date}</span>
                 {post.mood && <span>mood: {post.mood}</span>}
@@ -134,7 +136,7 @@ export default function LogList() {
               <h2 className="entry__title feed__entry-title">{post.title}</h2>
               <p className="feed__excerpt">{post.excerpt}</p>
               <p className="feed__chips">
-                {post.tags.map((tag) => (
+                {post.tags.filter((tag) => tag.toLowerCase() !== post.kind).map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
               </p>
