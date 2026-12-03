@@ -28,7 +28,7 @@ export const trinetryErp: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'The Business Problem: Fragmented Operations in SME Manufacturing',
+      title: 'The business problem: fragmented operations in SME manufacturing',
       blocks: [
         {
           type: 'prose',
@@ -41,7 +41,7 @@ export const trinetryErp: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'red',
-          title: 'Pain Points',
+          title: 'Pain points',
           body: 'Manual invoice creation (2-3 hrs/day) · Stock-outs from delayed reorder decisions · Lost leads from inconsistent follow-ups · Zero visibility across branches · Five disconnected tools with no shared data layer.',
         },
         {
@@ -49,7 +49,7 @@ export const trinetryErp: CaseStudyContent = {
           cols: 4,
           items: [
             {
-              label: 'Manual Hours',
+              label: 'Manual hours',
               value: '15+',
               sub: 'hrs/week on invoicing',
               tone: 'red',
@@ -61,13 +61,13 @@ export const trinetryErp: CaseStudyContent = {
               tone: 'gold',
             },
             {
-              label: 'Lead Drop-off',
+              label: 'Lead drop-off',
               value: '40%',
               sub: 'due to no follow-up',
               tone: 'blue',
             },
             {
-              label: 'Systems Used',
+              label: 'Systems used',
               value: '5+',
               sub: 'disconnected tools',
               tone: 'purple',
@@ -83,7 +83,7 @@ export const trinetryErp: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'Platform Modules',
+      title: 'Platform modules',
       blocks: [
         {
           type: 'prose',
@@ -91,17 +91,17 @@ export const trinetryErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Module A: Invoicing',
+          heading: 'Module A: invoicing',
           body: 'Automated invoice generation with full GST compliance (CGST, SGST, IGST). Payment tracking, recurring invoices, multi-currency support, and automated reminders for overdue payments.',
         },
         {
           type: 'prose',
-          heading: 'Module B: Inventory Management',
+          heading: 'Module B: inventory management',
           body: 'Real-time stock levels across warehouses and branches. Intelligent reorder points, supplier management, batch tracking, and consumption pattern analysis for demand forecasting.',
         },
         {
           type: 'prose',
-          heading: 'Module C: Client Outreach',
+          heading: 'Module C: client outreach',
           body: 'Automated follow-up sequences triggered by client behaviour. Proposal generation from templates, lead nurturing workflows, and multi-channel communication (email, WhatsApp, SMS).',
         },
         {
@@ -112,7 +112,7 @@ export const trinetryErp: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Design Principle',
+          title: 'Design principle',
           body: 'Each module works standalone but shares a unified data layer, an invoice automatically updates inventory, triggers CRM events, and feeds the AI agent decision engine.',
         },
       ],
@@ -124,7 +124,7 @@ export const trinetryErp: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Agentic AI Workflows',
+      title: 'Agentic AI workflows',
       blocks: [
         {
           type: 'prose',
@@ -132,28 +132,28 @@ export const trinetryErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Agent 1: Invoice Processing',
+          heading: 'Agent 1: invoice processing',
           body: 'Automatically categorises incoming invoices, matches them to purchase orders, flags discrepancies, and routes for approval. High-confidence matches (≥0.85) are auto-approved and the invoice is generated without human input.',
         },
         {
           type: 'prose',
-          heading: 'Agent 2: Smart Reorder',
+          heading: 'Agent 2: smart reorder',
           body: 'Analyses consumption patterns, seasonal trends, and supplier lead times to generate reorder suggestions before stock-outs occur. Evaluates multiple suppliers on price and lead time before placing orders autonomously.',
         },
         {
           type: 'prose',
-          heading: 'Agent 3: Client Follow-up',
+          heading: 'Agent 3: client follow-up',
           body: 'Sequences automated outreach based on client engagement signals, proposal views, email opens, purchase history gaps. Selects the right message template and channel (email, WhatsApp, SMS) based on client behaviour.',
         },
         {
           type: 'callout',
           tone: 'purple',
-          title: 'Confidence Thresholds',
+          title: 'Confidence thresholds',
           body: 'Each agent operates with a configurable confidence threshold (default 0.85). High-confidence decisions execute autonomously; low-confidence ones surface to the dashboard for human review, building trust progressively over eight weeks.',
         },
         {
           type: 'flow',
-          title: 'Agentic Workflow Pipeline',
+          title: 'Agentic workflow pipeline',
           rows: [
             [
               { label: 'Business Event', tone: 'navy' },
@@ -168,7 +168,7 @@ export const trinetryErp: CaseStudyContent = {
           cols: 3,
           items: [
             {
-              label: 'Time Saved',
+              label: 'Time saved',
               value: '70%',
               sub: 'on routine decisions',
               tone: 'green',
@@ -196,7 +196,7 @@ export const trinetryErp: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'System Architecture',
+      title: 'System architecture',
       blocks: [
         {
           type: 'prose',
@@ -204,7 +204,7 @@ export const trinetryErp: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'Architecture Layers',
+          title: 'Architecture layers',
           rows: [
             [
               { label: 'React Frontend', tone: 'blue' },
@@ -216,7 +216,7 @@ export const trinetryErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Frontend: React Dashboard',
+          heading: 'Frontend: React dashboard',
           body: 'TypeScript React application with real-time dashboards, management UI for all four modules, and an agent monitoring panel showing autonomous decisions and their outcomes. Operators can see every action the agent took and why.',
         },
         {
@@ -226,7 +226,7 @@ export const trinetryErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'AI Layer: Agent Orchestrator',
+          heading: 'AI layer: agent orchestrator',
           body: 'LangChain-based agent framework that coordinates autonomous workflows. Each agent has defined tools, memory, and decision boundaries. Supports chain-of-thought reasoning for complex decisions. Confidence scores determine autonomous vs. human-reviewed execution.',
         },
         {
@@ -237,7 +237,7 @@ export const trinetryErp: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Agent Decision Schema',
+          title: 'Agent decision schema',
           body: 'event = business_trigger(source, payload, timestamp) → agent.gather(context, history, rules) → agent.reason(confidence_threshold=0.85) → if confidence ≥ 0.85: execute autonomously, else: escalate to human dashboard.',
         },
       ],
@@ -249,7 +249,7 @@ export const trinetryErp: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'What Sets This Apart',
+      title: 'What sets this apart',
       blocks: [
         {
           type: 'prose',
@@ -262,17 +262,17 @@ export const trinetryErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Indian SME Native',
+          heading: 'Indian SME native',
           body: 'Built for Indian workflows: GST compliance (CGST/SGST/IGST), multi-branch operations, regional language support, and compliance with local regulations out of the box. Not adapted from a global product.',
         },
         {
           type: 'prose',
-          heading: 'Progressive Automation',
+          heading: 'Progressive automation',
           body: 'Start fully manual, add AI incrementally. Each agent can be enabled or disabled per module. Week 1: AI suggests, human approves. Week 4: AI executes routine decisions, human reviews daily summary. Week 8: AI operates autonomously within defined boundaries, human handles exceptions only.',
         },
         {
           type: 'callout',
-          title: 'Progressive Trust Model',
+          title: 'Progressive trust model',
           body: 'The eight-week trust ramp is a deliberate design choice, not a limitation. Operators who have watched the agent make correct decisions for four weeks are far more comfortable granting autonomy than those who flip a switch on day one.',
         },
       ],
@@ -284,7 +284,7 @@ export const trinetryErp: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Technology Stack',
+      title: 'Technology stack',
       blocks: [
         {
           type: 'prose',

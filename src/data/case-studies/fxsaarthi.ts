@@ -28,7 +28,7 @@ export const fxsaarthi: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'The UX Challenge',
+      title: 'The UX challenge',
       blocks: [
         {
           type: 'prose',
@@ -36,7 +36,7 @@ export const fxsaarthi: CaseStudyContent = {
         },
         {
           type: 'callout',
-          title: 'Problem Statement',
+          title: 'Problem statement',
           body: 'Forex traders need a single dashboard that unifies session timelines, economic calendar events, position sizing, correlation analysis, and volatility monitoring, all updating in real time, all session-aware, all accessible from a phone at 3 AM.',
         },
         {
@@ -60,7 +60,7 @@ export const fxsaarthi: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'Design System',
+      title: 'Design system',
       blocks: [
         {
           type: 'prose',
@@ -68,17 +68,17 @@ export const fxsaarthi: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Session Color Palette',
+          heading: 'Session color palette',
           body: 'Sydney, #38bdf8 (sky blue)\nTokyo, #f472b6 (pink)\nLondon, #facc15 (yellow)\nNew York, #34d399 (green)',
         },
         {
           type: 'prose',
-          heading: 'Responsive Breakpoints',
+          heading: 'Responsive breakpoints',
           body: 'Mobile (< 768px): single column, 8-tab bottom nav with snap-scroll\nTablet (768-1024px): 2-column grid, tab nav\nDesktop (> 1024px): 4-quadrant Bento grid with fixed 52px navbar',
         },
         {
           type: 'prose',
-          heading: 'Component Hierarchy',
+          heading: 'Component hierarchy',
           body: 'App.tsx (root orchestrator)\n  Desktop (>= 1024px) → BentoDesktopLayout\n    DesktopNavbar (52px fixed)\n    Left Sidebar (20%): TimeCard, ActiveSessions, PairsToTrade\n    Right Content Grid (80%): ForexChart, VolumeChart, EconomicCalendar, SessionClocks\n  Mobile / Tablet (< 1024px)\n    OverviewPanel, EconomicCalendar, ForexChart, SessionGuide\n    WorldClockPanel, FXToolsPanel, BestPairsWidget\n    BottomNavBar (8 tabs, snap-scroll)',
         },
       ],
@@ -139,7 +139,7 @@ export const fxsaarthi: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Animation System',
+          heading: 'Animation system',
           body: 'Every animation is built with Framer Motion 11.18.2 and respects prefers-reduced-motion via the useReducedMotion hook. All animations use GPU-accelerated properties (transform, opacity) with type: "tween" for predictable 60fps rendering.',
         },
         {
@@ -155,7 +155,7 @@ export const fxsaarthi: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Accessibility-First Architecture',
+          title: 'Accessibility-first architecture',
           body: 'React Aria Components 1.13.0 provides automatic ARIA attributes, focus management, and keyboard navigation (Tab, Escape, Arrow keys) across all interactive elements. Screen readers receive semantic labels for every session bar, clock face, and calendar event.',
         },
       ],
@@ -167,7 +167,7 @@ export const fxsaarthi: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'Data Pipeline',
+      title: 'Data pipeline',
       blocks: [
         {
           type: 'prose',
@@ -175,7 +175,7 @@ export const fxsaarthi: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'Data Pipeline Architecture',
+          title: 'Data pipeline architecture',
           rows: [
             [
               { label: 'OANDA API', tone: 'navy' },
@@ -243,7 +243,7 @@ export const fxsaarthi: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'CI/CD Pipeline',
+          title: 'CI/CD pipeline',
           body: 'Three independent GitHub repositories, three GitHub Actions workflows, all auto-deploying on push to main. The dashboard also has a parallel GitHub Pages deployment for the frontend-only demo at github.io/Forex-Session-Dashboard/.',
         },
       ],
@@ -255,36 +255,36 @@ export const fxsaarthi: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Features Deep-Dive',
+      title: 'Features deep-dive',
       blocks: [
         {
           type: 'prose',
-          heading: '24-Hour Session Timeline',
+          heading: '24-hour session timeline',
           body: 'Built with Recharts BarChart and a custom CustomBarShape renderer. Sessions are stacked in three layers: main sessions (90% row height), overlaps (40%), and killzones (40%). A blinking "Now" line pulses every second with a glow effect, position calculated via useMemo for zero transition overhead. Sessions split across midnight are rendered as p1/p2 segments. Timezone offset shifts all bar positions dynamically.',
         },
         {
           type: 'prose',
-          heading: 'Economic Calendar',
+          heading: 'Economic calendar',
           body: 'AG Grid table displaying events from the economic_calendar_ff table, refreshed every 3 minutes via the ForexFactory scraper pipeline. Countdown timers: red (< 2h), amber (2-6h), cyan (> 6h), grey (past). Multi-currency filter: USD, EUR, GBP, JPY, AUD, CAD, NZD, CHF, CNY. Impact filtering: High, Medium, Low. Quick filters: Yesterday, Today, Tomorrow.',
         },
         {
           type: 'prose',
-          heading: 'Position Size Calculator',
+          heading: 'Position size calculator',
           body: 'Risk-based lot sizing with live ATR data from the volatility_metrics table. The calculator uses useFXVolatility to fetch real-time ATR values, so recommended position sizes reflect current market conditions. Inputs: account balance, risk % (0.5-5% slider), stop loss pips, instrument. Outputs: lot size, risk amount in account currency, pip value. ATR-aware: suggests stop-loss based on current 14-period ATR.',
         },
         {
           type: 'prose',
-          heading: 'Correlation Heatmap',
+          heading: 'Correlation heatmap',
           body: 'A 28-pair matrix and network graph showing pairwise correlations. Data computed daily by the FX Pipeline and stored in correlation_matrix. Color scale: green (+0.7 to +1), grey (neutral), red (−0.7 to −1). Pair screener covers hedging, trending, and reversal categories with ranked best-pairs recommendations.',
         },
         {
           type: 'prose',
-          heading: 'World Clocks',
+          heading: 'World clocks',
           body: 'Four analog clocks, Sydney, Tokyo, London, New York, each with session-aware status indicators. Borders glow when the session is OPEN and pulse on WARNING. 100ms update interval for smooth second hand rotation with millisecond precision (second + ms / 1000). Session-colored accents: cyan, pink, yellow, green.',
         },
         {
           type: 'prose',
-          heading: 'Volatility Monitor',
+          heading: 'Volatility monitor',
           body: 'Sortable grid showing all 28 instruments from the volatility_metrics table, color-coded by volatility regime. Metrics: HV-20, ATR-14, SMA-30, Bollinger Band Width. Row colors: green (low), yellow (medium), red (high volatility). Sortable by any column for quick pair discovery. Hourly refresh via FX Pipeline Cloud Run job.',
         },
       ],
@@ -296,7 +296,7 @@ export const fxsaarthi: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Session Logic & Timezone Engine',
+      title: 'Session logic & timezone engine',
       blocks: [
         {
           type: 'prose',
@@ -340,7 +340,7 @@ export const fxsaarthi: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'purple',
-          title: 'Timezone Conversion',
+          title: 'Timezone conversion',
           body: 'All session times are stored as UTC hours (0-24+, where > 24 indicates next-day ranges). The ForexChart adjusts bar positions with left = (session_utc_start + offset) % 24. SessionClocks use Intl.DateTimeFormat with the timeZone parameter for locale-accurate display. Users choose from 84 timezone options covering every major financial center.',
         },
       ],
@@ -352,7 +352,7 @@ export const fxsaarthi: CaseStudyContent = {
     {
       number: '07',
       eyebrow: 'Chapter 7',
-      title: 'Technology Stack',
+      title: 'Technology stack',
       blocks: [
         {
           type: 'prose',
@@ -376,7 +376,7 @@ export const fxsaarthi: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Backend & Data',
+          heading: 'Backend & data',
           body: '',
         },
         {
@@ -434,7 +434,7 @@ export const fxsaarthi: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Repository Architecture',
+          heading: 'Repository architecture',
           body: 'Forex-Session-Dashboard, React + Express + Docker → Cloud Run Service\nForexFactory-Calendar-Scraper, Python + Docker → Cloud Run Job (every 3 min)\nDataPipeLine-FX-APP, Python + Docker → Cloud Run Jobs (hourly + daily)',
         },
       ],

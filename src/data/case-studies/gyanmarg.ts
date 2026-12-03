@@ -28,7 +28,7 @@ export const gyanmarg: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'Static Learning Doesn\'t Scale',
+      title: 'Static learning doesn\'t scale',
       blocks: [
         {
           type: 'prose',
@@ -37,7 +37,7 @@ export const gyanmarg: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'red',
-          title: 'Core Challenges',
+          title: 'Core challenges',
           body: 'No real-time sync between instructor and students. No adaptive content paths based on performance. No immediate feedback loops. Result: disengaged learners and overwhelmed teachers.',
         },
         {
@@ -45,13 +45,13 @@ export const gyanmarg: CaseStudyContent = {
           cols: 2,
           items: [
             {
-              label: 'Gap Identified',
+              label: 'Gap identified',
               value: 'Days',
               sub: 'feedback latency in traditional LMS',
               tone: 'red',
             },
             {
-              label: 'Target Latency',
+              label: 'Target latency',
               value: 'Seconds',
               sub: 'with Firestore real-time listeners',
               tone: 'green',
@@ -67,7 +67,7 @@ export const gyanmarg: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'Serverless Real-time Stack',
+      title: 'Serverless real-time stack',
       blocks: [
         {
           type: 'prose',
@@ -75,7 +75,7 @@ export const gyanmarg: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'System Architecture',
+          title: 'System architecture',
           rows: [
             [
               { label: 'React Frontend', tone: 'blue' },
@@ -94,7 +94,7 @@ export const gyanmarg: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Architecture Decision',
+          title: 'Architecture decision',
           body: 'By choosing Firestore over a traditional REST API, every data mutation automatically propagates to all subscribed clients. This eliminates an entire class of sync bugs and removes the need for manual cache invalidation.',
         },
       ],
@@ -106,7 +106,7 @@ export const gyanmarg: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Platform Capabilities',
+      title: 'Platform capabilities',
       blocks: [
         {
           type: 'prose',
@@ -114,27 +114,27 @@ export const gyanmarg: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Feature 01: Real-time Synchronization',
+          heading: 'Feature 01: real-time synchronization',
           body: 'Live updates propagate the instant an instructor publishes content. Student progress is visible immediately on the instructor dashboard, no refresh required. Powered by Firestore\'s onSnapshot listeners.',
         },
         {
           type: 'prose',
-          heading: 'Feature 02: Adaptive Learning Paths',
+          heading: 'Feature 02: adaptive learning paths',
           body: 'Content difficulty adjusts based on student performance. Struggling students receive additional foundational material; advanced learners progress to challenging content. Paths recalculate after each assessment.',
         },
         {
           type: 'prose',
-          heading: 'Feature 03: Educational Content Delivery',
+          heading: 'Feature 03: educational content delivery',
           body: 'Structured modules with lessons, assessments, and multimedia content. Hierarchical organization: Course > Module > Lesson > Assessment. Rich text, video embeds, and interactive elements.',
         },
         {
           type: 'prose',
-          heading: 'Feature 04: Progress Tracking',
+          heading: 'Feature 04: progress tracking',
           body: 'Instructor dashboard showing class-wide and individual metrics. Completion rates, time-on-task, assessment scores, and engagement patterns, all updating in real-time.',
         },
         {
           type: 'prose',
-          heading: 'Adaptive Path Algorithm',
+          heading: 'Adaptive path algorithm',
           body: 'difficulty_level = f(assessment_score, time_spent, attempts)\n// Score > 85% for 3 consecutive assessments → advance difficulty\n// Score < 60% → provide remedial content branch\nnext_content = path_map[difficulty_level][module_id]\n// Real-time recalculation via Cloud Functions trigger',
         },
       ],
@@ -146,7 +146,7 @@ export const gyanmarg: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'Engineering Decisions',
+      title: 'Engineering decisions',
       blocks: [
         {
           type: 'prose',
@@ -189,7 +189,7 @@ export const gyanmarg: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'User Authentication Flow',
+          title: 'User authentication flow',
           rows: [
             [
               { label: 'Login Page', tone: 'light' },
@@ -203,7 +203,7 @@ export const gyanmarg: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Optimistic Updates',
+          title: 'Optimistic updates',
           body: 'When a student submits an answer, the UI shows success immediately while the write propagates to Firestore. If the write fails (e.g., network issues), the UI gracefully reverts. This pattern eliminates perceived latency and keeps learners in flow state.',
         },
       ],
@@ -215,7 +215,7 @@ export const gyanmarg: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Platform Choice Rationale',
+      title: 'Platform choice rationale',
       blocks: [
         {
           type: 'prose',
@@ -223,27 +223,27 @@ export const gyanmarg: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Zero Server Management',
+          heading: 'Zero server management',
           body: 'No provisioning, patching, or scaling decisions. Focus engineering effort on learning outcomes, not infrastructure.',
         },
         {
           type: 'prose',
-          heading: 'Built-in Real-time',
+          heading: 'Built-in real-time',
           body: 'No WebSocket server setup. No connection pooling. No reconnection logic. Firestore handles all of this natively.',
         },
         {
           type: 'prose',
-          heading: 'Automatic Scaling',
+          heading: 'Automatic scaling',
           body: 'Handles 10 students or 10,000 without configuration changes. Exam-day traffic spikes are absorbed transparently.',
         },
         {
           type: 'prose',
-          heading: 'Offline Support',
+          heading: 'Offline support',
           body: 'Firestore caches data locally. Students in low-connectivity environments continue learning; syncs when reconnected.',
         },
         {
           type: 'callout',
-          title: 'Cost at Scale',
+          title: 'Cost at scale',
           body: 'Firebase\'s pay-per-operation model means costs grow linearly with actual usage, not with provisioned capacity. For an EdTech platform with variable daily active users, this eliminates idle-infrastructure waste. The generous free tier (50K reads/day, 20K writes/day, 1 GB storage) allows full product-market-fit validation at zero cost.',
         },
       ],
@@ -255,7 +255,7 @@ export const gyanmarg: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Technology Overview',
+      title: 'Technology overview',
       blocks: [
         {
           type: 'stats',

@@ -28,7 +28,7 @@ export const pratyaksha: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'Why Build a Cognitive Mirror?',
+      title: 'Why build a Cognitive Mirror?',
       blocks: [
         {
           type: 'prose',
@@ -41,7 +41,7 @@ export const pratyaksha: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'purple',
-          title: 'Design Philosophy',
+          title: 'Design philosophy',
           body: 'The best self-insight comes from your own words, not someone else\'s advice. Pratyaksha amplifies your existing awareness rather than replacing it with AI-generated guidance.',
         },
         {
@@ -49,7 +49,7 @@ export const pratyaksha: CaseStudyContent = {
           cols: 4,
           items: [
             {
-              label: 'AI Agents',
+              label: 'AI agents',
               value: '4',
               sub: 'Orchestrated pipeline',
               tone: 'purple',
@@ -83,7 +83,7 @@ export const pratyaksha: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: '4-Agent AI Architecture',
+      title: '4-agent AI architecture',
       blocks: [
         {
           type: 'prose',
@@ -91,7 +91,7 @@ export const pratyaksha: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'Agent Pipeline Flow',
+          title: 'Agent pipeline flow',
           rows: [
             [
               { label: 'Raw Journal Entry', tone: 'light' },
@@ -105,28 +105,28 @@ export const pratyaksha: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Agent 01: Thought Parser',
+          heading: 'Agent 01: thought parser',
           body: 'Breaks the raw journal entry into discrete thought units. Identifies individual ideas, emotions, questions, and assertions within unstructured text. Creates a structured representation of the user\'s stream of consciousness.',
         },
         {
           type: 'prose',
-          heading: 'Agent 02: Pattern Recognizer',
+          heading: 'Agent 02: pattern recognizer',
           body: 'Identifies recurring themes, emotional patterns, and contradictions across parsed thought units. Cross-references with historical entries to surface long-term behavioural patterns the user may not consciously recognise.',
         },
         {
           type: 'prose',
-          heading: 'Agent 03: Insight Generator',
+          heading: 'Agent 03: insight generator',
           body: 'Synthesises recognised patterns into actionable self-insight. Transforms raw pattern data into human-readable reflections that highlight growth opportunities, blind spots, and areas of cognitive dissonance.',
         },
         {
           type: 'prose',
-          heading: 'Agent 04: Growth Tracker',
+          heading: 'Agent 04: growth tracker',
           body: 'Tracks changes over time and measures cognitive development. Monitors how thought patterns evolve, identifies positive shifts, flags regressions, and builds a longitudinal map of personal growth.',
         },
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Why 4 Agents Instead of 1?',
+          title: 'Why 4 agents instead of 1?',
           body: 'A single monolithic prompt produces shallow analysis. By decomposing the cognitive task into specialised stages, each agent can focus deeply on its domain, producing richer, more accurate insights than any single pass could achieve.',
         },
       ],
@@ -138,7 +138,7 @@ export const pratyaksha: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Technical Architecture',
+      title: 'Technical architecture',
       blocks: [
         {
           type: 'prose',
@@ -156,7 +156,7 @@ export const pratyaksha: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'AI Layer: LangChain Orchestration',
+          heading: 'AI layer: LangChain orchestration',
           body: 'LangChain manages agent orchestration, prompt chaining, and memory management. Each agent runs as a chain with its own system prompt, output parser, and connection to the next stage.',
         },
         {
@@ -166,7 +166,7 @@ export const pratyaksha: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'System Architecture',
+          title: 'System architecture',
           rows: [
             [
               { label: 'React SPA', tone: 'blue' },
@@ -179,7 +179,7 @@ export const pratyaksha: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Processing Flow',
+          title: 'Processing flow',
           body: 'When a user submits a journal entry, the Express API triggers the LangChain pipeline asynchronously. Each agent processes sequentially, building on the previous agent\'s output. The complete pipeline executes within seconds, and results are streamed back to the frontend as they become available.',
         },
       ],
@@ -191,7 +191,7 @@ export const pratyaksha: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'UX Design Principles',
+      title: 'UX design principles',
       blocks: [
         {
           type: 'prose',
@@ -199,28 +199,28 @@ export const pratyaksha: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Principle 01: Minimal Friction',
+          heading: 'Principle 01: minimal friction',
           body: 'Write naturally, exactly as you think. No templates, no required fields, no structure imposed. The AI works entirely in the background, you never have to prompt it or wait for it.',
         },
         {
           type: 'prose',
-          heading: 'Principle 02: Progressive Disclosure',
+          heading: 'Principle 02: progressive disclosure',
           body: 'Insights appear as they become ready, not all at once. The interface reveals analysis gradually, thought units first, then patterns, then insights, matching the pipeline\'s natural processing order.',
         },
         {
           type: 'prose',
-          heading: 'Principle 03: Privacy-First',
+          heading: 'Principle 03: privacy-first',
           body: 'Journal entries are encrypted and never shared. User data stays in their own Firebase namespace with strict security rules. No aggregation, no training on user data, no third-party access.',
         },
         {
           type: 'prose',
-          heading: 'Principle 04: Reflection Prompts',
+          heading: 'Principle 04: reflection prompts',
           body: 'Based on identified gaps in journaling patterns, the AI suggests angles to explore. Not prescriptive, gentle nudges toward areas the user hasn\'t examined in a while.',
         },
         {
           type: 'callout',
           tone: 'green',
-          title: 'Core UX Insight',
+          title: 'Core UX insight',
           body: 'The best journaling AI is invisible. Users should feel like they\'re writing for themselves, and insights should feel like their own realisations, not external judgements.',
         },
       ],
@@ -232,7 +232,7 @@ export const pratyaksha: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Real-Time Analysis Engine',
+      title: 'Real-time analysis engine',
       blocks: [
         {
           type: 'prose',
@@ -249,13 +249,13 @@ export const pratyaksha: CaseStudyContent = {
               tone: 'cyan',
             },
             {
-              label: 'Pipeline Latency',
+              label: 'Pipeline latency',
               value: '< 10s',
               sub: 'Full 4-agent pass',
               tone: 'blue',
             },
             {
-              label: 'Pattern Depth',
+              label: 'Pattern depth',
               value: 'Growing',
               sub: 'Improves with usage',
               tone: 'green',
@@ -264,27 +264,27 @@ export const pratyaksha: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'T+0s: Journal Submitted',
+          heading: 'T+0s: journal submitted',
           body: 'User finishes writing and submits entry. Express API receives the raw text.',
         },
         {
           type: 'prose',
-          heading: 'T+1s: Thought Parsing Complete',
+          heading: 'T+1s: thought parsing complete',
           body: 'Agent 1 breaks entry into discrete thought units. Streamed to UI immediately.',
         },
         {
           type: 'prose',
-          heading: 'T+3s: Patterns Identified',
+          heading: 'T+3s: patterns identified',
           body: 'Agent 2 cross-references with history. Recurring themes and contradictions surfaced.',
         },
         {
           type: 'prose',
-          heading: 'T+6s: Insights & Growth Tracking',
+          heading: 'T+6s: insights & growth tracking',
           body: 'Agents 3 & 4 synthesise insights and update growth trajectory. Full analysis delivered.',
         },
         {
           type: 'callout',
-          title: 'Compounding Intelligence',
+          title: 'Compounding intelligence',
           body: 'Historical pattern analysis grows more insightful over time. The Growth Tracker agent builds a longitudinal model of the user\'s cognitive patterns, making each new analysis richer than the last.',
         },
       ],
@@ -296,7 +296,7 @@ export const pratyaksha: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Technologies & Impact',
+      title: 'Technologies & impact',
       blocks: [
         {
           type: 'stats',
@@ -309,7 +309,7 @@ export const pratyaksha: CaseStudyContent = {
               tone: 'blue',
             },
             {
-              label: 'AI Framework',
+              label: 'AI framework',
               value: 'LangChain',
               sub: 'Agent orchestration',
               tone: 'purple',
@@ -401,7 +401,7 @@ export const pratyaksha: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Key Takeaway',
+          title: 'Key takeaway',
           body: 'The most powerful AI applications don\'t replace human thinking, they illuminate it. Pratyaksha proves that a well-designed agent pipeline can surface insights that would take months of unassisted reflection to discover.',
         },
       ],

@@ -28,7 +28,7 @@ export const kari: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'The Brief: Cultural Education Through Play',
+      title: 'The brief: cultural education through play',
       blocks: [
         {
           type: 'prose',
@@ -41,7 +41,7 @@ export const kari: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'gold',
-          title: 'The Challenge',
+          title: 'The challenge',
           body: 'Cultural education through engaging gameplay, reaching young audiences who might not visit temples physically, but could discover India\'s ancient architectural heritage through an immersive digital experience.',
         },
         {
@@ -83,7 +83,7 @@ export const kari: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'Game Design: Temples as Levels',
+      title: 'Game design: temples as levels',
       blocks: [
         {
           type: 'prose',
@@ -96,7 +96,7 @@ export const kari: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Design Philosophy',
+          title: 'Design philosophy',
           body: 'Every level was designed around a real Indian temple, its architecture, history, and cultural significance shaped the puzzles, environment art, and narrative beats. Education was woven into gameplay, never forced.',
         },
         {
@@ -137,7 +137,7 @@ export const kari: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Development: Unity, C#, and the Mobile Constraint',
+      title: 'Development: Unity, C#, and the mobile constraint',
       blocks: [
         {
           type: 'prose',
@@ -145,7 +145,7 @@ export const kari: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'Build Pipeline',
+          title: 'Build pipeline',
           rows: [
             [
               { label: 'Concept Art', tone: 'navy' },
@@ -184,7 +184,7 @@ export const kari: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'purple',
-          title: 'The Cross-Platform Bet',
+          title: 'The cross-platform bet',
           body: 'Unity\'s single-codebase target for iOS and Android was the right call for reach. The tradeoff was accepting mobile GPU constraints as the design ceiling, every art and performance decision was made relative to what the lowest-tier supported device could render smoothly.',
         },
       ],
@@ -196,7 +196,7 @@ export const kari: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'Launch: Community-Led Distribution',
+      title: 'Launch: community-led distribution',
       blocks: [
         {
           type: 'prose',
@@ -242,7 +242,7 @@ export const kari: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Results: 50K Downloads, 4.5+ Rating',
+      title: 'Results: 50K downloads, 4.5+ rating',
       blocks: [
         {
           type: 'stats',
@@ -267,7 +267,7 @@ export const kari: CaseStudyContent = {
               tone: 'blue',
             },
             {
-              label: 'Cultural Impact',
+              label: 'Cultural impact',
               value: 'Global',
               sub: 'Heritage education',
               tone: 'purple',
@@ -281,7 +281,7 @@ export const kari: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'gold',
-          title: 'Impact Statement',
+          title: 'Impact statement',
           body: 'The game successfully introduced India\'s temple heritage to a younger, global audience, achieving strong organic growth through Isha Foundation\'s community while maintaining high user satisfaction reflected in 4.5+ ratings on both stores.',
         },
       ],
@@ -293,7 +293,7 @@ export const kari: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Technologies & What This Demonstrates',
+      title: 'Technologies & what this demonstrates',
       blocks: [
         {
           type: 'tags',
@@ -337,7 +337,7 @@ export const kari: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Key Takeaway',
+          title: 'Key takeaway',
           body: 'Kari demonstrates that cultural education and genuine gameplay are not in tension, when the education IS the mechanic, players engage willingly. The 50K+ download count and 4.5+ rating are the proof.',
         },
       ],

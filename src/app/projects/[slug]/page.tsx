@@ -75,18 +75,18 @@ export default async function ProjectPage({
             <div className="case-head__links">
               {project.href && (
                 <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-                  Live App
+                  Live app
                 </a>
               )}
               {project.githubHref && !project.hideGithub && (
                 <a href={project.githubHref} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-                  View Source
+                  View source
                 </a>
               )}
               {project.reportHref && (
                 <TrackClick event="deep_dive_open" props={{ project: project.id }}>
                   <a href={project.reportHref} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-                    Deep Dive
+                    Deep dive
                   </a>
                 </TrackClick>
               )}
@@ -127,7 +127,7 @@ export default async function ProjectPage({
               color: "var(--ys-text)",
             }}
           >
-            Deep Dives
+            Deep dives
           </h2>
           <div className="flex flex-wrap gap-3">
             {project.reports.map((report) => (

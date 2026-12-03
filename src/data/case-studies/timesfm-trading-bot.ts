@@ -28,7 +28,7 @@ export const timesfmTradingBot: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'ML-Powered Signals at Scale Across 100 Coins',
+      title: 'ML-powered signals at scale across 100 coins',
       blocks: [
         {
           type: 'prose',
@@ -37,7 +37,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Design Constraint',
+          title: 'Design constraint',
           body: 'The GCP VM has only 7.8 GB RAM, the TimesFM model consumes ~2.4 GB. The bot must load the model once at startup and share it across all scan jobs. No concurrent model instances are possible.',
         },
         {
@@ -45,13 +45,13 @@ export const timesfmTradingBot: CaseStudyContent = {
           cols: 4,
           items: [
             {
-              label: 'Coins Tracked',
+              label: 'Coins tracked',
               value: '100',
               sub: 'across 4 tiers',
               tone: 'gold',
             },
             {
-              label: 'Signal Freq',
+              label: 'Signal freq',
               value: 'Hourly',
               sub: 'fires at HH:01',
               tone: 'blue',
@@ -79,7 +79,7 @@ export const timesfmTradingBot: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'TimesFM 2.5 Foundation Model with LoRA Fine-Tuning',
+      title: 'TimesFM 2.5 foundation model with LoRA fine-tuning',
       blocks: [
         {
           type: 'prose',
@@ -87,7 +87,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'End-to-End Signal Flow',
+          title: 'End-to-end signal flow',
           rows: [
             [
               { label: 'Price History (OHLCV)', tone: 'navy' },
@@ -100,7 +100,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Tiered Trading Strategy',
+          heading: 'Tiered trading strategy',
           body: '',
         },
         {
@@ -145,12 +145,12 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Position Lifecycle',
+          heading: 'Position lifecycle',
           body: 'Grid Entry (40/35/25%) → Partial Fills → Full Position\n  → Profit Monitor (every 5 min: trailing stop tracking)\n  → Reconcile (every hour: check SL/TP hits on exchange)\n  → EOD Close (MAX_HOLD_H=4h, force market close)\n  → Exit recorded (bot.positions, PnL calculated)',
         },
         {
           type: 'prose',
-          heading: 'Risk Management',
+          heading: 'Risk management',
           body: '',
         },
         {
@@ -164,19 +164,19 @@ export const timesfmTradingBot: CaseStudyContent = {
               tone: 'green',
             },
             {
-              label: 'Take Profit',
+              label: 'Take profit',
               value: '4.5%',
               sub: 'limit exit',
               tone: 'blue',
             },
             {
-              label: 'Max Hold',
+              label: 'Max hold',
               value: '4h',
               sub: 'EOD force close',
               tone: 'gold',
             },
             {
-              label: 'Regime Filter',
+              label: 'Regime filter',
               value: 'BTC',
               sub: 'SuperTrend gate',
               tone: 'purple',
@@ -192,7 +192,7 @@ export const timesfmTradingBot: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Four-Subsystem Architecture',
+      title: 'Four-subsystem architecture',
       blocks: [
         {
           type: 'prose',
@@ -200,12 +200,12 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Repository Layout',
+          heading: 'Repository layout',
           body: 's4_bot/           Main bot, 4 variants (T1-high, T1-broad, T2, PAXG)\n  config/          All variant configs (coins, filters, SL/TP, leverage)\n  core/            Signal logic, position management, trailing stops\n  data/            OHLCV fetching (ThreadPoolExecutor, 20 workers)\n  db/              Postgres state: positions, account, daily_log\n  jobs/            APScheduler tasks: scan, reconcile, eod_close\n  scripts/         Operational: deploy_restart.sh, run_loop\ndashboard/        Flask + Cloud Run, portfolio view, metrics, reports\nhourly_timesfm/   Training: finetune.py, predict.py, evaluate.py\ntimesfm_repo/     Google TimesFM model source + adapters',
         },
         {
           type: 'prose',
-          heading: 'Component A: s4_bot/ Core Trading Bot',
+          heading: 'Component A: s4_bot/ core trading bot',
           body: 'The production trading engine. Contains config (settings, variant configs), core (signal logic, position management), data (OHLCV fetching, 20 parallel workers), db (Postgres state management), deploy (restart scripts), jobs (APScheduler tasks), scripts (operational utilities), and utils (Binance SDK wrappers). Entry point: main.py fires hourly at HH:01.',
         },
         {
@@ -215,12 +215,12 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Component C: hourly_timesfm/ Training Pipeline',
+          heading: 'Component C: hourly_timesfm/ training pipeline',
           body: 'Model fine-tuning and evaluation pipeline. Includes finetune.py (LoRA adapter training), predict.py (batch inference), evaluate.py (backtest metrics), config.py (hyperparameters), dataset.py (data loading), lora_layers.py (adapter architecture), and multiple backtest variants for parameter sweeping.',
         },
         {
           type: 'prose',
-          heading: 'Component D: timesfm_repo/ Model Integration',
+          heading: 'Component D: timesfm_repo/ model integration',
           body: 'Fork of Google Research TimesFM repository. Contains the model source (src/), v1 compatibility layer, and project scaffolding (pyproject.toml). Provides the base TimesFM model that the hourly_timesfm pipeline fine-tunes with crypto-specific LoRA adapters.',
         },
       ],
@@ -232,7 +232,7 @@ export const timesfmTradingBot: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'Hybrid GCP VM + Cloud Run Deployment',
+      title: 'Hybrid GCP VM + Cloud Run deployment',
       blocks: [
         {
           type: 'prose',
@@ -240,7 +240,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'GitHub Actions Workflow (deploy.yml)',
+          title: 'GitHub Actions workflow (deploy.yml)',
           rows: [
             [
               { label: 'Push to master', tone: 'light' },
@@ -261,17 +261,17 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'VM: Bot Execution (GCP Compute Engine)',
+          heading: 'VM: bot execution (GCP Compute Engine)',
           body: 'Host: openclaw-bot. 7.8 GB RAM, CPU-only. Python 3.11, APScheduler for job orchestration. Bot process runs continuously, model loaded once at startup (~2.4 GB). Deploy via SSH + appleboy/ssh-action.',
         },
         {
           type: 'prose',
-          heading: 'Cloud Run: Monitoring Dashboard',
+          heading: 'Cloud Run: monitoring dashboard',
           body: 'Docker image built from dashboard/Dockerfile. Auto-scaling, HTTPS. Cloud Scheduler triggers daily reports at 02:30 UTC and weekly reports on Monday 02:30 UTC. Zero-ops serving with gcloud deploy.',
         },
         {
           type: 'callout',
-          title: 'Deployment Pattern',
+          title: 'Deployment pattern',
           body: 'Bot deploys use SSH to pull latest code and run deploy_restart.sh, which gracefully stops the current process and restarts with the new code. This preserves the model in memory during the brief restart window, minimizing downtime to under 30 seconds.',
         },
       ],
@@ -283,7 +283,7 @@ export const timesfmTradingBot: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Flask Dashboard with Automated PDF Reports',
+      title: 'Flask dashboard with automated PDF reports',
       blocks: [
         {
           type: 'prose',
@@ -294,7 +294,7 @@ export const timesfmTradingBot: CaseStudyContent = {
           cols: 3,
           items: [
             {
-              label: 'Coins Tracked',
+              label: 'Coins tracked',
               value: '100',
               sub: '4 tiers, daily scans',
               tone: 'gold',
@@ -355,7 +355,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Database Schema (Postgres: cp_ai)',
+          heading: 'Database schema (Postgres: cp_ai)',
           body: 'bot.account: per-algo equity, allocation, daily PnL\nbot.positions: all trades (OPEN/CLOSED), entry/exit, PnL\nbot.daily_log: cumulative PnL per day per algo\nbot.pending_entries: grid entry tranches (t1/t2/t3)\nbot.bot_events: START/STOP/CRASH lifecycle events',
         },
       ],
@@ -367,7 +367,7 @@ export const timesfmTradingBot: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Technology Stack',
+      title: 'Technology stack',
       blocks: [
         {
           type: 'prose',
@@ -392,7 +392,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Key Technical Decisions',
+          heading: 'Key technical decisions',
           body: 'MODEL, TimesFM 2.5 200M: Foundation model pre-trained on 100B time points. Fine-tuned with LoRA adapters on crypto OHLCV data. Context length of 192 bars provides sufficient temporal context for hourly predictions. Checkpoint size: ~500 MB.\n\nEXCHANGE, Binance SDK (Native): Using official binance-sdk-derivatives-trading-usds-futures (v7.1.1), NOT ccxt. Direct futures API access for grid orders, trailing stops, and position management. Taker fee: 0.05%, maker: 0.02%.\n\nSCHEDULING, APScheduler: BlockingScheduler for main bot loop (hourly scans), BackgroundScheduler for 5-minute profit monitoring. Runs as persistent process on VM, no serverless cold starts affecting latency.\n\nDATA FETCHING, ThreadPoolExecutor (20 workers): Parallel OHLCV fetching across all 100 coins. Sequential TimesFM inference (GPU/CPU bound). This hybrid approach maximizes throughput while respecting model memory constraints.',
         },
         {
@@ -438,7 +438,7 @@ export const timesfmTradingBot: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Performance Metrics',
+          title: 'Performance metrics',
           body: 'Backtest results: AUC = 0.896, Precision = 0.880, F1 = 0.839, optimal threshold = 0.0249. The model demonstrates strong discriminative ability between profitable and non-profitable trades across all four tiers.',
         },
       ],

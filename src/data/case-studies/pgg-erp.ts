@@ -28,7 +28,7 @@ export const pggErp: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'The Business Problem: GST Compliance for a Lean Operation',
+      title: 'The business problem: GST compliance for a lean operation',
       blocks: [
         {
           type: 'prose',
@@ -41,7 +41,7 @@ export const pggErp: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'red',
-          title: 'Compliance Constraint',
+          title: 'Compliance constraint',
           body: 'Indian GST law mandates correct tax bifurcation: intra-state sales must split GST into equal CGST + SGST halves, while inter-state sales must charge the full rate as IGST. Getting this wrong results in tax notices and penalties.',
         },
         {
@@ -55,19 +55,19 @@ export const pggErp: CaseStudyContent = {
               tone: 'gold',
             },
             {
-              label: 'Prisma Models',
+              label: 'Prisma models',
               value: '9',
               sub: 'Fully relational',
               tone: 'green',
             },
             {
-              label: 'GST Rates',
+              label: 'GST rates',
               value: '5+',
               sub: 'Per line item',
               tone: 'blue',
             },
             {
-              label: 'PDF Engine',
+              label: 'PDF engine',
               value: 'A4',
               sub: 'Print-ready invoices',
               tone: 'purple',
@@ -83,7 +83,7 @@ export const pggErp: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'Module Breakdown',
+      title: 'Module breakdown',
       blocks: [
         {
           type: 'prose',
@@ -91,32 +91,32 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Module A: Customers & Suppliers',
+          heading: 'Module A: customers & suppliers',
           body: 'Full CRUD for buyers and vendors. Stores GSTIN, state code, business name, phone, and address. State is used to auto-determine GST type (intra vs inter-state).',
         },
         {
           type: 'prose',
-          heading: 'Module B: Products',
+          heading: 'Module B: products',
           body: 'Shared catalog used in both sales and purchases. Each product stores name, HSN code, unit, GST rate, and base price, single source of truth across all transactions.',
         },
         {
           type: 'prose',
-          heading: 'Module C: Sales (Invoicing)',
+          heading: 'Module C: sales (invoicing)',
           body: 'Create outgoing invoices with dynamic line items. Auto-numbering (INV-2526-001), automatic GST calculation, customer dropdown, and notes field. PDF download on detail page.',
         },
         {
           type: 'prose',
-          heading: 'Module D: Purchases',
+          heading: 'Module D: purchases',
           body: 'Record incoming invoices from suppliers (PUR-2526-001). Tracks vendor\'s own invoice reference. Same dynamic line items and GST engine as sales, but on the payables side.',
         },
         {
           type: 'prose',
-          heading: 'Module E: Payments (Receivables)',
+          heading: 'Module E: payments (receivables)',
           body: 'Track money owed by customers. Lists all sales with outstanding balances. Record partial or full payments against specific invoices with method and notes.',
         },
         {
           type: 'prose',
-          heading: 'Module F: Payments Out (Payables)',
+          heading: 'Module F: payments out (payables)',
           body: 'Track money owed to suppliers. Lists all purchases with outstanding balances. Record payments to vendors with method tracking (cash, NEFT, UPI).',
         },
       ],
@@ -128,7 +128,7 @@ export const pggErp: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'GST Engine',
+      title: 'GST engine',
       blocks: [
         {
           type: 'prose',
@@ -136,18 +136,18 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Tax Determination Logic',
+          heading: 'Tax determination logic',
           body: 'determineGstType(businessState, counterpartyState)\n  // If business state === customer/supplier state\n  → "CGST_SGST" (split rate equally into CGST + SGST)\n  // If business state !== customer/supplier state\n  → "IGST" (full rate goes to IGST column)',
         },
         {
           type: 'prose',
-          heading: 'Line Item Computation',
+          heading: 'Line item computation',
           body: 'computeLineItem(qty, unitPrice, gstRate, gstType)\n  taxableAmount = qty * unitPrice\n  // If CGST_SGST:\n    cgst = taxableAmount * (gstRate / 2) / 100\n    sgst = taxableAmount * (gstRate / 2) / 100\n    igst = 0\n  // If IGST:\n    cgst = 0\n    sgst = 0\n    igst = taxableAmount * gstRate / 100\n  lineTotal = taxableAmount + cgst + sgst + igst',
         },
         {
           type: 'callout',
           tone: 'green',
-          title: 'Decimal.js: No Float Math',
+          title: 'Decimal.js: no float math',
           body: 'All monetary calculations use Decimal.js to avoid floating-point rounding errors. Native JS floats are never used for money. This prevents the classic 0.1 + 0.2 !== 0.3 problem in financial software.',
         },
         {
@@ -155,19 +155,19 @@ export const pggErp: CaseStudyContent = {
           cols: 3,
           items: [
             {
-              label: 'Intra-State',
+              label: 'Intra-state',
               value: 'CGST+SGST',
               sub: 'Equal split of GST rate',
               tone: 'green',
             },
             {
-              label: 'Inter-State',
+              label: 'Inter-state',
               value: 'IGST',
               sub: 'Full rate, single column',
               tone: 'blue',
             },
             {
-              label: 'Rates Supported',
+              label: 'Rates supported',
               value: 'Any %',
               sub: 'Per product, per line',
               tone: 'gold',
@@ -183,7 +183,7 @@ export const pggErp: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'PDF Generation',
+      title: 'PDF generation',
       blocks: [
         {
           type: 'prose',
@@ -229,12 +229,12 @@ export const pggErp: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Cloud Run Safe Config',
+          title: 'Cloud Run safe config',
           body: 'Puppeteer launches with --no-sandbox and --disable-setuid-sandbox flags. The executable path is configurable via PUPPETEER_EXECUTABLE_PATH env var for containerised deployments.',
         },
         {
           type: 'flow',
-          title: 'PDF Generation Flow',
+          title: 'PDF generation flow',
           rows: [
             [
               { label: 'GET /sales/:id/pdf', tone: 'navy' },
@@ -254,7 +254,7 @@ export const pggErp: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Data Model',
+      title: 'Data model',
       blocks: [
         {
           type: 'prose',
@@ -322,12 +322,12 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Invoice Number Generation',
+          heading: 'Invoice number generation',
           body: 'Sales:     INV-YYXX-NNN  (e.g. INV-2526-001)\nPurchases: PUR-YYXX-NNN  (e.g. PUR-2526-001)\n\n// YY = FY start year (25 for 2025-26)\n// XX = FY end year   (26 for 2025-26)\n// NNN = zero-padded sequential, resets each April 1\n// Both sequences are independent, atomic DB transaction',
         },
         {
           type: 'callout',
-          title: 'Key Relationships',
+          title: 'Key relationships',
           body: 'Sale → Customer (many-to-one), SaleItem → Product, Payment → Sale. Purchase → Supplier (many-to-one), PurchaseItem → Product, PaymentOut → Purchase. Product is shared across both sales and purchases.',
         },
       ],
@@ -347,7 +347,7 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'flow',
-          title: 'Request Flow',
+          title: 'Request flow',
           rows: [
             [
               { label: 'Browser', tone: 'navy' },
@@ -364,12 +364,12 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Design Decisions',
+          heading: 'Design decisions',
           body: 'NO SPA, Pure server-rendered HTML via EJS. No React, no Vue, no build step. Pages load instantly, forms work without JavaScript (progressive enhancement for dynamic line items only).\n\nSTORED TOTALS, All GST amounts and grand totals are computed on POST and stored in the database. Views never recompute, they display what was stored. This prevents drift and ensures PDF accuracy.\n\nATOMIC INVOICE NUMBERS, Invoice and purchase numbers are generated inside a DB transaction to prevent duplicates under concurrent access. The sequence resets each financial year (April 1).\n\nLOCAL-FIRST DEPLOY, Designed to run on localhost for daily use. Cloud Run deployment is the target for remote access, but the app functions perfectly without internet connectivity.',
         },
         {
           type: 'prose',
-          heading: 'Route Structure',
+          heading: 'Route structure',
           body: 'SALES & INVOICING\nGET  /sales: List all invoices\nGET  /sales/new: Invoice form (dynamic line items)\nPOST /sales: Create invoice + compute GST\nGET  /sales/:id: Detail view + payment history\nGET  /sales/:id/pdf: Download PDF (Puppeteer)\n\nPURCHASES\nGET  /purchases: List all purchases\nGET  /purchases/new: Purchase form (supplier dropdown)\nPOST /purchases: Create purchase + compute GST\nGET  /purchases/:id: Purchase detail view\n\nPAYMENTS\nGET  /payments: Receivables, outstanding from customers\nPOST /payments: Record payment received\nGET  /payments-out: Payables, outstanding to suppliers\nPOST /payments-out: Record payment made',
         },
       ],
@@ -381,7 +381,7 @@ export const pggErp: CaseStudyContent = {
     {
       number: '07',
       eyebrow: 'Chapter 7',
-      title: 'Tech Stack',
+      title: 'Tech stack',
       blocks: [
         {
           type: 'table',
@@ -455,7 +455,7 @@ export const pggErp: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Project Layout',
+          heading: 'Project layout',
           body: 'invoicer/\n  server.js: Express entry point\n  prisma/schema.prisma: 9 models, migrations\n  src/routes/: customers, suppliers, products, sales, purchases, payments, paymentsOut\n  src/services/gst.js: GST calculation (shared sales + purchases)\n  src/services/pdf.js: Puppeteer PDF generation\n  src/services/invoiceNo.js, Auto-numbering (FY-aware)\n  src/middleware/auth.js: Master password session check\n  views/: EJS templates (layout, dashboard, CRUD forms)\n  views/invoice-pdf.ejs: PDF-only template (no nav)\n  public/style.css: Single CSS file, no build',
         },
       ],

@@ -28,7 +28,7 @@ export const pggCrm: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'The Business Problem',
+      title: 'The business problem',
       blocks: [
         {
           type: 'prose',
@@ -36,18 +36,18 @@ export const pggCrm: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Vertical A: Paper & Board',
+          heading: 'Vertical A: paper & board',
           body: 'Corrugators, box makers, and printers concentrated in the Pune region. Relationship-driven B2B sales with repeat orders and long-term contracts.',
         },
         {
           type: 'prose',
-          heading: 'Vertical B: PP Corrugated',
+          heading: 'Vertical B: PP corrugated',
           body: 'Automotive, pharma, electronics, and FMCG companies across pan-India markets. Specification-driven procurement with formal RFQ processes.',
         },
         {
           type: 'callout',
           tone: 'gold',
-          title: 'Core Challenge',
+          title: 'Core challenge',
           body: 'Managing leads from 4+ sources (IndiaMART, Google, GeM, LinkedIn) with fundamentally different ICP profiles, a Pune corrugator has nothing in common with a pan-India FMCG buyer, yet both need to flow through the same pipeline with tailored scoring and outreach.',
         },
         {
@@ -55,25 +55,25 @@ export const pggCrm: CaseStudyContent = {
           cols: 4,
           items: [
             {
-              label: 'Lead Sources',
+              label: 'Lead sources',
               value: '4+',
               sub: 'IndiaMART, Google, GeM, LinkedIn',
               tone: 'blue',
             },
             {
-              label: 'Rate Cards',
+              label: 'Rate cards',
               value: '18',
               sub: 'Loaded in system',
               tone: 'gold',
             },
             {
-              label: 'Outreach Channels',
+              label: 'Outreach channels',
               value: '2',
               sub: 'Email + WhatsApp',
               tone: 'green',
             },
             {
-              label: 'Pipeline Stages',
+              label: 'Pipeline stages',
               value: '6',
               sub: 'Plus dormant re-entry',
               tone: 'purple',
@@ -89,7 +89,7 @@ export const pggCrm: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'Module A: Lead Database & Pipeline',
+      title: 'Module A: lead database & pipeline',
       blocks: [
         {
           type: 'prose',
@@ -100,13 +100,13 @@ export const pggCrm: CaseStudyContent = {
           cols: 4,
           items: [
             {
-              label: 'Express Routes',
+              label: 'Express routes',
               value: '12',
               sub: 'CRUD + pipeline ops',
               tone: 'blue',
             },
             {
-              label: 'Demo Leads',
+              label: 'Demo leads',
               value: '12',
               sub: 'In database',
               tone: 'gold',
@@ -127,7 +127,7 @@ export const pggCrm: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Pipeline Stages',
+          heading: 'Pipeline stages',
           body: 'Leads progress through six active stages. Any stage can transition to DORMANT, and dormant leads can re-enter the pipeline at any stage, reflecting the reality that industrial sales cycles can go quiet for months and then reactivate.',
         },
         {
@@ -146,12 +146,12 @@ export const pggCrm: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'ICP Fit Engine',
+          heading: 'ICP fit engine',
           body: 'Computes a fit score for each lead based on vertical alignment, company size, geography, and procurement signals. Paper & Board leads are scored differently from PP Corrugated leads, vertical-specific weights ensure the scoring reflects actual conversion likelihood for each buyer type.',
         },
         {
           type: 'prose',
-          heading: 'Lead Detail View',
+          heading: 'Lead detail view',
           body: 'Tabbed interface showing Info, Contacts, Activity, and Sales Intel for full context on every prospect. The filter query builder allows searching by stage, source, vertical, score range, and free-text across all fields.',
         },
       ],
@@ -163,7 +163,7 @@ export const pggCrm: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Module B: Quote Generator + Supplier RFQ',
+      title: 'Module B: quote generator + supplier RFQ',
       blocks: [
         {
           type: 'prose',
@@ -174,13 +174,13 @@ export const pggCrm: CaseStudyContent = {
           cols: 3,
           items: [
             {
-              label: 'Rate Cards',
+              label: 'Rate cards',
               value: '18',
               sub: 'Loaded in system',
               tone: 'gold',
             },
             {
-              label: 'PDF Engine',
+              label: 'PDF engine',
               value: 'Puppeteer',
               sub: 'Print-ready rendering',
               tone: 'blue',
@@ -251,7 +251,7 @@ export const pggCrm: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'Module C: Outreach Engine',
+      title: 'Module C: outreach engine',
       blocks: [
         {
           type: 'prose',
@@ -262,13 +262,13 @@ export const pggCrm: CaseStudyContent = {
           cols: 3,
           items: [
             {
-              label: 'Email Capacity',
+              label: 'Email capacity',
               value: '3K/mo',
               sub: 'Via Resend API',
               tone: 'cyan',
             },
             {
-              label: 'Template Types',
+              label: 'Template types',
               value: '6',
               sub: 'For different scenarios',
               tone: 'green',
@@ -283,12 +283,12 @@ export const pggCrm: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Resend Integration (Email)',
+          heading: 'Resend integration (email)',
           body: 'Transactional and campaign emails through Resend\'s API. 3,000 emails per month with delivery webhooks for open/bounce tracking. Templates render dynamically with lead and company data.',
         },
         {
           type: 'prose',
-          heading: 'Baileys Integration (WhatsApp)',
+          heading: 'Baileys integration (WhatsApp)',
           body: 'WhatsApp messaging via the Baileys library for direct outreach. Same templates work across both channels, ensuring consistent messaging whether the prospect prefers email or WhatsApp.',
         },
         {
@@ -341,7 +341,7 @@ export const pggCrm: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'green',
-          title: 'Webhook Tracking',
+          title: 'Webhook tracking',
           body: 'Every email sent through Resend fires delivery, open, and bounce webhooks back to the CRM. The activity log on each lead automatically updates, giving the sales team real-time visibility into outreach performance without leaving the platform.',
         },
       ],
@@ -353,7 +353,7 @@ export const pggCrm: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Data Model',
+      title: 'Data model',
       blocks: [
         {
           type: 'prose',
@@ -392,7 +392,7 @@ export const pggCrm: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'purple',
-          title: 'Lead Sourcing Workflow',
+          title: 'Lead sourcing workflow',
           body: 'Leads are sourced through Claude Code terminal sessions that scrape IndiaMART, Google, GeM, and LinkedIn. Each scraping run creates a ScrapeBatch record, linking the raw source data to the leads it produced for full traceability.',
         },
         {
@@ -467,7 +467,7 @@ export const pggCrm: CaseStudyContent = {
         },
         {
           type: 'callout',
-          title: 'Architecture Rationale',
+          title: 'Architecture rationale',
           body: 'No React, no SPA, no client-side state management. This is an internal sales tool used by a small team, server-rendered EJS pages with full-page navigation are faster to build, easier to maintain, and deploy as a single process. The complexity budget was spent where it matters: the ICP scoring engine, rate-card pricing, PDF renderer, and multi-channel outreach integrations.',
         },
       ],
@@ -479,7 +479,7 @@ export const pggCrm: CaseStudyContent = {
     {
       number: '07',
       eyebrow: 'Chapter 7',
-      title: 'Tech Stack',
+      title: 'Tech stack',
       blocks: [
         {
           type: 'prose',

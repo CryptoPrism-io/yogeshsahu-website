@@ -28,7 +28,7 @@ export const aiBharatverse: CaseStudyContent = {
     {
       number: '01',
       eyebrow: 'Chapter 1',
-      title: 'The Challenge',
+      title: 'The challenge',
       blocks: [
         {
           type: 'prose',
@@ -36,7 +36,7 @@ export const aiBharatverse: CaseStudyContent = {
         },
         {
           type: 'callout',
-          title: 'Client Vision',
+          title: 'Client vision',
           body: 'Create a platform where users can ask questions about any period of Indian history and receive rich, contextually accurate, and engaging responses powered by large language models, transforming passive content consumption into active exploration.',
         },
         {
@@ -78,7 +78,7 @@ export const aiBharatverse: CaseStudyContent = {
     {
       number: '02',
       eyebrow: 'Chapter 2',
-      title: 'System Design',
+      title: 'System design',
       blocks: [
         {
           type: 'prose',
@@ -86,27 +86,27 @@ export const aiBharatverse: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'LLM Engine: Content Generation',
+          heading: 'LLM engine: content generation',
           body: 'LLM-driven content generation tuned for historical accuracy and engaging narrative style. Context-aware responses that maintain factual integrity while being accessible to younger audiences.',
         },
         {
           type: 'prose',
-          heading: 'Conversational Layer: Interactive Exploration',
+          heading: 'Conversational layer: interactive exploration',
           body: 'Conversational exploration system allowing users to ask questions about any period, event, or figure in Indian history, with follow-up context maintained across sessions.',
         },
         {
           type: 'prose',
-          heading: 'React Interactive UI',
+          heading: 'React interactive UI',
           body: 'React-based frontend delivering rich, interactive responses with timelines, maps, and multimedia content woven into the AI-generated narratives.',
         },
         {
           type: 'prose',
-          heading: 'Python AI Orchestration',
+          heading: 'Python AI orchestration',
           body: 'Python backend orchestrating LangChain pipelines, managing conversation state, handling content retrieval, and coordinating between multiple AI services.',
         },
         {
           type: 'flow',
-          title: 'AI Pipeline Architecture',
+          title: 'AI pipeline architecture',
           rows: [
             [
               { label: 'User Query', tone: 'navy' },
@@ -120,7 +120,7 @@ export const aiBharatverse: CaseStudyContent = {
         {
           type: 'callout',
           tone: 'blue',
-          title: 'Architecture Principle',
+          title: 'Architecture principle',
           body: 'Every response passes through a factual verification layer before reaching the user, combining retrieval-augmented generation (RAG) with editorial guardrails to prevent hallucination of historical facts.',
         },
       ],
@@ -132,7 +132,7 @@ export const aiBharatverse: CaseStudyContent = {
     {
       number: '03',
       eyebrow: 'Chapter 3',
-      title: 'Engagement Model',
+      title: 'Engagement model',
       blocks: [
         {
           type: 'prose',
@@ -140,27 +140,27 @@ export const aiBharatverse: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Month 1: Research & Discovery',
+          heading: 'Month 1: research & discovery',
           body: 'Historical content audit, LLM evaluation, architecture design, and alignment on editorial guidelines with TOI content team.',
         },
         {
           type: 'prose',
-          heading: 'Month 2: Architecture & Foundation',
+          heading: 'Month 2: architecture & foundation',
           body: 'LangChain pipeline implementation, RAG system setup, Python backend scaffolding, and React UI framework.',
         },
         {
           type: 'prose',
-          heading: 'Month 3-4: Core Implementation',
+          heading: 'Month 3-4: core implementation',
           body: 'Full-stack development, conversational AI features, interactive UI components, content generation pipelines, and accuracy validation systems.',
         },
         {
           type: 'prose',
-          heading: 'Month 5: Testing & Refinement',
+          heading: 'Month 5: testing & refinement',
           body: 'Content accuracy testing with subject matter experts, performance optimization for real-time responses, and editorial review cycles.',
         },
         {
           type: 'prose',
-          heading: 'Month 6: Deployment & Launch',
+          heading: 'Month 6: deployment & launch',
           body: 'Production deployment, load testing, monitoring setup, and handover documentation for TOI engineering team.',
         },
         {
@@ -202,7 +202,7 @@ export const aiBharatverse: CaseStudyContent = {
     {
       number: '04',
       eyebrow: 'Chapter 4',
-      title: 'Problems Solved',
+      title: 'Problems solved',
       blocks: [
         {
           type: 'prose',
@@ -210,28 +210,28 @@ export const aiBharatverse: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Challenge 01: Historical Accuracy',
+          heading: 'Challenge 01: historical accuracy',
           body: 'AI must not hallucinate facts. Implemented retrieval-augmented generation with verified historical sources and multi-layer fact-checking pipelines to ensure every generated response is grounded in documented history.',
         },
         {
           type: 'prose',
-          heading: 'Challenge 02: Cultural Sensitivity',
+          heading: 'Challenge 02: cultural sensitivity',
           body: 'Content must respect diverse perspectives across India\'s complex history. Built editorial guardrails and content review systems that ensure balanced, respectful treatment of sensitive historical topics.',
         },
         {
           type: 'prose',
-          heading: 'Challenge 03: Real-Time Performance',
+          heading: 'Challenge 03: real-time performance',
           body: 'Interactive exploration requires fast LLM responses. Optimized pipeline with caching strategies, streaming responses, and intelligent pre-computation to deliver sub-second initial response times.',
         },
         {
           type: 'prose',
-          heading: 'Challenge 04: Scale for Media Platform',
+          heading: 'Challenge 04: scale for media platform',
           body: 'Handling concurrent users on one of India\'s largest media platforms. Designed horizontal scaling architecture with intelligent load distribution across LLM endpoints and response caching layers.',
         },
         {
           type: 'callout',
           tone: 'red',
-          title: 'Critical Constraint',
+          title: 'Critical constraint',
           body: 'Unlike typical chatbots where occasional inaccuracy is acceptable, a historical education platform published under the Times of India brand demands zero tolerance for factual errors, requiring a fundamentally different approach to LLM output validation.',
         },
       ],
@@ -243,7 +243,7 @@ export const aiBharatverse: CaseStudyContent = {
     {
       number: '05',
       eyebrow: 'Chapter 5',
-      title: 'Capabilities Proven',
+      title: 'Capabilities proven',
       blocks: [
         {
           type: 'prose',
@@ -251,23 +251,23 @@ export const aiBharatverse: CaseStudyContent = {
         },
         {
           type: 'prose',
-          heading: 'Enterprise Client Delivery',
+          heading: 'Enterprise client delivery',
           body: 'Successful delivery for Times of India, one of India\'s largest media conglomerates, with structured engagement, regular stakeholder communication, and production-grade output.',
         },
         {
           type: 'prose',
-          heading: 'AI/LLM Product Development',
+          heading: 'AI/LLM product development',
           body: 'End-to-end AI product development from architecture through deployment, LangChain pipelines, RAG systems, prompt engineering, and output validation at scale.',
         },
         {
           type: 'prose',
-          heading: 'Generative AI Quality at Scale',
+          heading: 'Generative AI quality at scale',
           body: 'Solving the hardest problem in generative AI, content accuracy, with multi-layer verification systems that prevent hallucination in a zero-tolerance editorial environment.',
         },
         {
           type: 'callout',
           tone: 'green',
-          title: 'Full-Stack Implementation',
+          title: 'Full-stack implementation',
           body: 'Complete ownership across the stack: React frontend for interactive experiences, Python backend for AI orchestration, LangChain for LLM pipeline management, and cloud infrastructure for production deployment, all delivered as a single integrated product.',
         },
       ],
@@ -279,7 +279,7 @@ export const aiBharatverse: CaseStudyContent = {
     {
       number: '06',
       eyebrow: 'Chapter 6',
-      title: 'Technologies Used',
+      title: 'Technologies used',
       blocks: [
         {
           type: 'stats',
@@ -292,7 +292,7 @@ export const aiBharatverse: CaseStudyContent = {
               tone: 'blue',
             },
             {
-              label: 'AI Framework',
+              label: 'AI framework',
               value: 'LangChain',
               sub: 'LLM orchestration',
               tone: 'purple',
