@@ -56,9 +56,10 @@ export function startRubric() {
     const views = ids.map((id) => [...document.querySelectorAll<HTMLElement>(`[data-check="${id}"]`)]);
     const fills = views.map((v) => v.map((c) => c.querySelector<HTMLElement>('.check__fill')));
     const sections = ids.map((id) => document.getElementById(id));
-    const count = document.querySelector('[data-rail-count]');
-    // The count covers the checks its rail lists: the home rail, or the run card on a case page.
-    const rail = count?.closest('[data-rail]');
+    // The count covers the checks the rail lists: the home rail, or the run card on a case page.
+    // A case page shows it twice: in the card, and in the title strip on phones.
+    const counts = document.querySelectorAll('[data-rail-count]');
+    const rail = document.querySelector('[data-rail]');
     const counted = ids.map((id) => !rail || rail.querySelector(`[data-check="${id}"]`) !== null);
     const total = counted.filter(Boolean).length;
     const verdict = document.querySelector<HTMLElement>('[data-verdict]');
@@ -107,8 +108,8 @@ export function startRubric() {
       });
       if (n === passed) return;
       passed = n;
-      if (count) {
-        count.textContent = String(n);
+      if (counts.length) {
+        counts.forEach((c) => { c.textContent = String(n); });
         remember(n);
       }
       if (verdictCount) verdictCount.textContent = String(n);

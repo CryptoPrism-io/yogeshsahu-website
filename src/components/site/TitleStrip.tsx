@@ -37,7 +37,7 @@ function PathName({ path }: { path: string }) {
  * the way back on the right. The path is a check. The rubric driver runs it while the page is read,
  * fills the bar along the bottom edge, and passes it at the end of <main>. `state` pins it instead (the 404 fails).
  */
-export default function TitleStrip({ id, state }: { id?: string; state?: "fail" }) {
+export default function TitleStrip({ id, state, rubric }: { id?: string; state?: "fail"; rubric?: number }) {
   // A static host may serve a page as /path.html; the server render has no suffix, so drop it.
   const path = usePathname().replace(/^\/|\/$|\.html$/g, "");
   const graded = state ? {} : { "data-check": PAGE_CHECK, "data-live": true };
@@ -48,9 +48,14 @@ export default function TitleStrip({ id, state }: { id?: string; state?: "fail" 
         <CheckBox />
         <span className="strip__name">{id ?? <PathName path={path} />}</span>
         <CheckStatus state={state ?? "pass"} />
+        {rubric ? (
+          <span className="strip__count mono">
+            <span data-rail-count>{rubric}</span> of {rubric} passed
+          </span>
+        ) : null}
       </p>
       <Link href={back.href} className="strip__back draw">
-        <span aria-hidden="true">&larr;</span>
+        <span className="arrow-back" aria-hidden="true">&larr;</span>
         <span className="strip__long">Back to {back.section}</span>
         <span className="strip__short" aria-hidden="true">
           {back.section[0].toUpperCase() + back.section.slice(1)}

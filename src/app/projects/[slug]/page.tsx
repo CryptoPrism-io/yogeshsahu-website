@@ -58,15 +58,21 @@ export default async function ProjectPage({
   const checks = caseChecks(study);
 
   return (
-    <PageShell>
+    <PageShell rubric={checks.length}>
       <PageEvent event="case_study_read" props={{ project: project.id }} />
 
-      <div className="case">
+      <div className="case frame">
       <header className="case-head">
         <div>
-          <p className="case-head__tags">{project.tags.join(" / ")}</p>
-          <h1 className="case-head__title">{noBreak(project.name)}</h1>
+          <p className="page-eyebrow case-head__tags">{project.tags.join(" / ")}</p>
+          <h1 className="page-title case-head__title">{noBreak(project.name)}</h1>
           <p className="case-head__lede">{project.tagline}</p>
+          {card.stat && (
+            <p className="case-head__stat">
+              <b>{card.stat}</b>
+              {card.statLabel}
+            </p>
+          )}
           {(project.href || (project.githubHref && !project.hideGithub) || project.reportHref) && (
             <div className="case-head__links">
               {project.href && (
@@ -96,7 +102,7 @@ export default async function ProjectPage({
       {project.caseStudy?.exhibit && <Exhibit exhibit={project.caseStudy.exhibit} />}
 
       {project.image && (
-      <div className="mx-auto max-w-[1100px] px-5 pb-8">
+      <div className="pb-8">
         {project.image && (
           <Image
             src={project.image}
@@ -115,7 +121,7 @@ export default async function ProjectPage({
       )}
 
       {project.reports && project.reports.length > 0 && (
-        <div className="mx-auto max-w-[1100px] px-5 pb-10">
+        <div className="pb-10">
           <h2
             className="mb-4 text-[14px] font-bold"
             style={{
@@ -142,7 +148,7 @@ export default async function ProjectPage({
       )}
 
       {project.caseStudy && (
-        <div className="mx-auto max-w-[1100px] px-5 pt-2">
+        <div className="pt-2">
           <LeadershipLens lens={project.caseStudy.leadershipLens} />
         </div>
       )}

@@ -292,6 +292,16 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .strip__id .check__status { margin-left: 6px; }
 .strip__back { gap: 8px; flex: none; font-size: var(--t-ui); }
 .strip__leaf, .strip__short { display: none; }
+/* A case page's rubric count: in the strip on phones, where the run card is dropped. */
+.strip__count { display: none; }
+@media (max-width: 1023px) {
+  .strip__id:has(.strip__count) .check__status { display: none; }
+  .strip__count { display: inline; flex: none; margin-left: 6px; white-space: nowrap; }
+}
+/* Back links: the arrow steps back, as the CTA arrow steps forward. */
+.arrow-back { display: inline-block; transition: translate var(--d-m) var(--ease); }
+@media (hover: hover) { a:hover .arrow-back { translate: -4px 0; } }
+a:focus-visible .arrow-back { translate: -4px 0; }
 /* Phones: the strip names the page by its last path segment and the way back by one word. */
 @media (max-width: 599px) {
   .strip__full, .strip__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -637,20 +647,24 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 }
 
 /* Case pages: the title on the left, the run card on the right. The card carries the stat, once. */
-.case-head { display: grid; gap: 40px; max-width: 1100px; margin-inline: auto; padding: 56px 20px 64px; }
-.case-head__tags { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.case-head__title { margin: 0 0 20px; font-size: clamp(40px, 6.4vw, 84px); font-weight: 600; line-height: 1.03; letter-spacing: -0.03em; }
+.case-head { padding: 56px 0 64px; }
+.case-head__tags { margin: 0 0 20px; }
+.case-head__title { margin: 0 0 20px; }
 .case-head__lede { margin: 0; max-width: 52ch; font-size: 20px; line-height: 1.5; color: var(--muted); }
 .case-head__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 /* Case page: the reading column, and the run card beside it. On phones the card sits under the hero and scrolls. */
-.case__side { padding: 0 20px 56px; }
+/* Phones drop the card: its count rides in the title strip and the stat sits under the lede. */
+.case__side { display: none; }
+.case-head__stat { margin: 20px 0 0; font-size: 17px; }
+.case-head__stat b { margin-right: 6px; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (min-width: 1024px) {
   .case {
-    display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "head side" "body side";
-    column-gap: 32px; max-width: 1240px; margin-inline: auto; padding-right: 20px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, calc(3 * var(--col) + 2 * var(--gutter))); grid-template-areas: "head side" "body side";
+    column-gap: calc(var(--col) + 2 * var(--gutter));
   }
-  .case > .case-head { grid-area: head; margin: 0; max-width: none; }
-  .case__side { grid-area: side; padding: 56px 0 64px; }
+  .case > .case-head { grid-area: head; }
+  .case-head__stat { display: none; }
+  .case__side { display: block; grid-area: side; padding: 56px 0 64px; }
   .case__body { grid-area: body; min-width: 0; }
 }
 
