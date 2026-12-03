@@ -381,7 +381,7 @@ The round 3 reviewer flagged these for later:
 - project thumbnails are unreadable left-cropped screenshots
 - case studies have no artefact images
 - code is cut off on phones on one Resources page
-- the "72 PB" figure in one log post needs checking
+- the "72 PB" figure in one log post was questioned; the owner confirmed it is correct
 
 ## Known open items
 
