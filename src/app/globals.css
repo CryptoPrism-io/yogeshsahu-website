@@ -281,6 +281,12 @@ html.nav-away .nav:focus-within ~ .strip { translate: 0 0; }
 .strip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .strip__id .check__status { margin-left: 6px; }
 .strip__back { gap: 8px; flex: none; font-size: var(--t-ui); }
+.strip__leaf, .strip__short { display: none; }
+/* Phones: the strip names the page by its last path segment and the way back by one word. */
+@media (max-width: 599px) {
+  .strip__full, .strip__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .strip__leaf, .strip__short { display: inline; }
+}
 /* The run bar: the page check drawn along the strip's bottom edge. Motion only; the driver sets its length. */
 .strip .strip__run { display: none; position: absolute; inset: auto 0 -1px 0; height: 3px; pointer-events: none; }
 .motion .strip .strip__run { display: block; }

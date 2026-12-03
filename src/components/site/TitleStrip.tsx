@@ -13,9 +13,23 @@ const SECTION_OF: Record<string, string> = { projects: "work" };
 /** Where "back" goes: the parent section for a nested page, home for a section page. */
 function parentOf(path: string) {
   const [head, ...rest] = path.split("/");
-  if (!rest.length) return { href: "/", label: "Back to home" };
+  if (!rest.length) return { href: "/", section: "home" };
   const section = SECTION_OF[head] ?? head;
-  return { href: `/${section}`, label: `Back to ${section}` };
+  return { href: `/${section}`, section };
+}
+
+/** The full path, or on phones only its last segment; screen readers always hear the full path. */
+function PathName({ path }: { path: string }) {
+  const leaf = path.split("/").pop() ?? path;
+  if (leaf === path) return path;
+  return (
+    <>
+      <span className="strip__full">{path}</span>
+      <span className="strip__leaf" aria-hidden="true">
+        {leaf}
+      </span>
+    </>
+  );
 }
 
 /**
@@ -32,12 +46,15 @@ export default function TitleStrip({ id, state }: { id?: string; state?: "fail" 
     <div className="strip on-field">
       <p className="strip__id check mono" data-state={state ?? "pass"} {...graded}>
         <CheckBox />
-        <span className="strip__name">{id ?? path}</span>
+        <span className="strip__name">{id ?? <PathName path={path} />}</span>
         <CheckStatus state={state ?? "pass"} />
       </p>
       <Link href={back.href} className="strip__back draw">
         <span aria-hidden="true">&larr;</span>
-        {back.label}
+        <span className="strip__long">Back to {back.section}</span>
+        <span className="strip__short" aria-hidden="true">
+          {back.section[0].toUpperCase() + back.section.slice(1)}
+        </span>
       </Link>
       {!state && (
         <span className="strip__run check" data-check={PAGE_CHECK} data-live data-state="pass" aria-hidden="true">
