@@ -704,6 +704,59 @@ Branch `redesign/grader-pass8`, commits `ad1f381` to `527d6b8`. The round 7 revi
 
 **Round 8 result.** Audit: 0 FAIL, 0 WARN on 40 pages. Console errors and serious axe violations: 0 on all 9 page types. `reduced.hiddenText` is 0, `noHoverChange` and `colorOnly` are empty, no overflow. Phone LCP: 1.44 to 2.33 s (home is the slowest). Desktop scroll: 60 fps on 8 page types, 54 on home. Largest page JavaScript: 255 KB gzipped (/resources/playbooks). Changed components at 390 px: no clipping, no overlap, nothing past the edge. The crawl's request "errors" are aborted link prefetches only.
 
+## Phase 11. The news fetcher becomes three projects (3 Dec)
+
+Commits `4365df9`, `f234c0a` and `699ee9c` on `content/news-split`, merged as `1c38c93`. Fixes `04ec0d6` and `4a31967` followed.
+
+### 11.1 Related projects (commits `4365df9`, `f234c0a`)
+- **What.** Case pages can end with "Part of the same system": a ruled list of related projects, each with one line on how it connects. Each link opens in a new tab. Prose can link a project name too.
+- **Why.** The owner asked for projects that belong to one system to send readers to each other.
+- **How.** `related` and prose `links` on the case-study type (`src/data/case-studies/types.ts`). `src/lib/related.ts` stops the build on an unknown slug and warns when a link is one way. `src/components/work/RelatedProjects.tsx` renders the list with the row hover.
+
+### 11.2 Three true projects from one repo (commit `699ee9c`)
+- **What.** `CryptoPrism-io/CryptoPrism-News-Fetcher` was one card, described as live spot trading. Reading the source showed three systems:
+  - `cryptoprism-news-fetcher`, now "CryptoPrism news pipeline". Live. Same slug, so the old URL works.
+  - `cryptoprism-return-models`, "CryptoPrism return-ranking models". Research. Inference runs daily; nothing reads it.
+  - `trishula-paper-trading`, "Trishula paper-trading bot". Paper only, Binance futures testnet, April 2026. Links the older Sentiment Backtest Engine as a prototype.
+- **Why.** The old page claimed things the code does not do: live spot trading, a six-model ensemble, 1,000 coins, 44 sources.
+- **How.** Each page was written from a fact sheet of the repo at `98129c7`, with every number tied to a file and line. Three April reports (`q4-backtest.html`, `ml-signal-architecture.html`, `trading-playbook.html`) got a dated note where the code contradicts them. The "Live app" buttons that pointed at GitHub are gone.
+
+### 11.3 Follow-up fixes (commits `04ec0d6`, `4a31967`)
+- The three new descriptions fit 160 characters.
+- The return-models tile on phones printed one stage over the next. The label is now "Cross-coin features".
+
+## Phase 12. Asks, availability and one set of claims (5 Dec)
+
+Branches `fix/claims` and `fix/asks`, merged and pushed as `cd7e5e9`.
+
+### 12.1 Availability
+- **What.** "Part-time remote contracts" became "Open to full-time roles and contracts, remote" in `src/data/profile.ts`, `public/llms.txt` and `public/llms-full.txt`.
+- **Why.** The owner applies for full-time roles too.
+
+### 12.2 The hero opens with proof
+- **What.** The first line is "10,000+ LLM-training tasks delivered. 1 of 40 frontier-model runs passed my hardest tasks." The ADHD line moved to the start of the Experience section.
+- **How.** `PROFILE.opener` and a new `PROFILE.howIThink` in `src/data/profile.ts`; `src/app/page.tsx`.
+
+### 12.3 Asks
+- **What.**
+  - Every "Hire me" is "Email me": a mailto to yogesh.sahu@cryptoprism.io with the subject "Role for Yogesh".
+  - Every resume link says "Download resume (PDF)" and downloads the current resume. The nav shortens it to "Resume (PDF)" from 440 to 599 px and hides it below 440 px.
+  - The hero buttons sit in the first screen at 360x640, 375x667 and 390x844.
+  - /work/tasks ends with "Need tasks like these built and graded?" and both buttons.
+- **How.** `src/components/site/AskLink.tsx`; `HireLink.tsx` deleted.
+
+### 12.4 Tracking
+- **What.** Plausible events `email_click` and `resume_download`, each with a `from` prop (`home_hero`, `nav`, `home_footer`, `footer`, `work_head`, `tasks_ask`, `analytics_offer`).
+- **Caveat.** The Plausible host `plausible.yogeshsahu.xyz` refused connections on 5 Dec, so no events are counted until it is back.
+
+### 12.5 One set of claims
+- **What.**
+  - Removed: backtest AUC 0.896 with its precision and F1, 99.9% uptime, and the Sharpe ~7.7 line.
+  - One datapoint phrase everywhere, on the site and the resume: "1B+ datapoints a day across 100+ coins".
+  - llms files list Turing under "Previously" and no longer say "fractional CTO".
+  - The old USD 999 diagnostic window is deleted.
+- **Why.** Each figure was either unsupported by later results or stated several ways.
+
 ## Known open items
 
 - The inside of the investor directory still uses boxed cards and square buttons.
@@ -711,4 +764,6 @@ Branch `redesign/grader-pass8`, commits `ad1f381` to `527d6b8`. The round 7 revi
 - The weekly bot still runs. New weeks need a read before they stay listed.
 - Eslint errors that existed before this work (about 20) are untouched.
 - Home desktop scroll still shows one rare long frame in the full crawl (54 fps, 300 ms). It did not reproduce alone.
+- Analytics host is down (5 Dec); tracking counts nothing until it is restored.
+- The investor directory ships contact emails in public JavaScript. The owner chose to leave it as is (5 Dec).
 - Colleague quotes are not on the site yet. They will be added only from real recommendations.
