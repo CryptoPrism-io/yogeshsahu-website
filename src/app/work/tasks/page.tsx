@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HireLink from "@/components/work/HireLink";
+import AskLink from "@/components/site/AskLink";
 import TaskShowcase from "@/components/work/TaskShowcase";
 import { QA_GATES, SHOWCASE_INTRO, SHOWCASE_TASKS, fullPasses } from "@/data/task-showcase";
 import PageShell from "@/components/site/PageShell";
@@ -58,6 +58,28 @@ export default function TasksPage() {
 
       <section className="frame pb-14" aria-label="Tasks">
         <TaskShowcase />
+      </section>
+
+      <section className="frame" aria-labelledby="ask-title">
+        <div className="ask">
+          <h2 id="ask-title" className="h2 ask__title">
+            Need tasks like these built and graded?
+          </h2>
+          <p className="ask__lede">
+            I led delivery of 10,000+ of them for frontier AI labs, from task design and rubrics to verifiers and final QA.
+          </p>
+          <div className="ask__cta">
+            <AskLink ask="email" from="tasks_ask" className="btn">
+              Email me
+              <span className="btn__arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </AskLink>
+            <AskLink ask="resume" from="tasks_ask" className="btn btn--ghost">
+              Download resume (PDF)
+            </AskLink>
+          </div>
+        </div>
       </section>
 
       <section className="frame pb-16">

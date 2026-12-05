@@ -891,6 +891,15 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 .tasks-stats dt { color: var(--muted); font-size: 14px; line-height: 1.35; }
 .tasks-note { margin: 0; max-width: 68ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
 @media (min-width: 1024px) { .tasks-stats dt { font-size: 15px; } .tasks-note { font-size: 18px; } }
+/* The ask after the task list: a ruled band with the two asks. */
+.ask { display: grid; gap: 20px; margin-bottom: 56px; padding-block: 40px; border-block: 1px solid var(--ink); }
+.ask__title { max-width: 22ch; }
+.ask__lede { margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.5; }
+.ask__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 1024px) {
+  .ask { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--gutter); padding-block: 56px; }
+  .ask__lede { font-size: 18px; }
+  .ask__cta { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (hover: hover) {
   :is(.task-row, .flood, .row):hover::before { clip-path: inset(0 0 0 0); }
