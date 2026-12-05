@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HireLink from "./HireLink";
+import AskLink from "@/components/site/AskLink";
 import { CLUSTER_ORDER } from "@/data/clusters";
 import { clusteredProjects, plural } from "@/lib/projects";
 
@@ -16,7 +16,10 @@ export default function WorkPageHeader() {
           <Link href="/work/tasks" className="draw draw--rest">
             10 delivered tasks
           </Link>
-          <HireLink />
+          <AskLink ask="email" from="work_head" className="btn">
+            Email me
+            <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+          </AskLink>
         </div>
       </div>
     </header>

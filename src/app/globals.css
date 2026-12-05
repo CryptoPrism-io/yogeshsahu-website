@@ -264,12 +264,14 @@ html.nav-away .nav { translate: 0 -105%; }
 html.hover-hold .nav .draw:not([aria-current="page"], :focus-visible)::after { scale: 0 1; }
 .nav__mark { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .nav__links { display: flex; align-items: center; gap: clamp(6px, 1.8vw, 24px); margin: 0; padding: 0; list-style: none; }
-.nav .draw { padding-inline: 4px; }
+.nav .draw { padding-inline: 4px; white-space: nowrap; }
 .nav .draw::after { left: 4px; right: 4px; }
 .nav__mark.draw { padding-left: 0; }
 .nav__mark.draw::after { left: 0; }
 .nav .btn { min-height: 40px; padding: 0 16px; }
-@media (max-width: 379px) { .nav__resume { display: none; } }
+@media (max-width: 439px) { .nav__resume { display: none; } }
+.nav__short { display: none; }
+@media (max-width: 599px) { .nav__long { display: none; } .nav__short { display: inline; } }
 /* Nav links carry the row check: half filled (running) on hover and on the page being read. Pointer screens only. */
 .nav .navcheck { display: none; }
 @media (hover: hover) and (min-width: 1024px) {

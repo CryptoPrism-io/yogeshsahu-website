@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PROFILE } from "@/data/profile";
 import { RUBRIC } from "@/data/rubric";
 import { CheckBox } from "@/components/grader/Check";
+import AskLink from "./AskLink";
 
 const { hire, links } = PROFILE;
 
@@ -24,9 +25,9 @@ export default function SiteFooter({ full = false }: { full?: boolean }) {
         </p>
       )}
       <h2 className="hire__title">Work with me</h2>
-      <a className="hire__email draw draw--rest" href={`mailto:${links.email}`}>
+      <AskLink ask="email" from={full ? "home_footer" : "footer"} className="hire__email draw draw--rest">
         {links.email}
-      </a>
+      </AskLink>
       {full && (
         <div className="hire__cols">
           {COLUMNS.map((c) => (
@@ -42,10 +43,10 @@ export default function SiteFooter({ full = false }: { full?: boolean }) {
         </div>
       )}
       <div className="hire__links">
-        <a className="btn" href={links.resume}>
-          Resume
+        <AskLink ask="resume" from={full ? "home_footer" : "footer"} className="btn">
+          Download resume (PDF)
           <span className="btn__arrow" aria-hidden="true">&rarr;</span>
-        </a>
+        </AskLink>
         <a className="draw" href={links.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>

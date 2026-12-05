@@ -18,7 +18,9 @@ type EventName =
   | "log_filter"
   | "cluster_view"
   | "analytics_view"
-  | "copy_skill";
+  | "copy_skill"
+  | "email_click"
+  | "resume_download";
 
 /**
  * Fire a custom Plausible event. Safe no-op when the tracker isn't loaded
