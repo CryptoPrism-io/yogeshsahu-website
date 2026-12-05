@@ -107,9 +107,9 @@ export const projects: Project[] = [
   {
     id: 'cryptoprism-onchain',
     name: 'CryptoPrism On-chain Analytics',
-    description: 'BigQuery-based on-chain data pipeline processing 1B+ datapoints across 100+ coins. Real-time market data ingestion, analytics, and ML scoring.',
+    description: 'BigQuery-based on-chain data pipeline processing 1B+ datapoints a day across 100+ coins. Real-time market data ingestion, analytics, and ML scoring.',
     stat: '1B+',
-    statLabel: 'datapoints / day',
+    statLabel: 'datapoints a day',
     tags: ['Python', 'BigQuery', 'Cloud Run', 'GitHub Actions'],
     category: ['fintech', 'quant'],
     language: 'Python',

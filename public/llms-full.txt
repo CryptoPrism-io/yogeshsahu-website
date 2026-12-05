@@ -25,7 +25,7 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 ## Core projects
 
 ### CryptoPrism (Founder & CTO)
-Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots processing 1B+ datapoints across 100+ coins. Built a 72+ petabyte data pipeline queryable in plain language via NLP-to-SQL chat.
+Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots processing 1B+ datapoints a day across 100+ coins. Built a 72+ petabyte data pipeline queryable in plain language via NLP-to-SQL chat.
 
 ### Trinetry Infotech (Managing Director)
 Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cognitive journaling, GyanMarg — gamified edtech) and providing fractional CTO consulting. Replacing manual SME workflows with agentic AI.
@@ -33,7 +33,7 @@ Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cogn
 ### Select track record
 - 6+ production-grade apps shipped in 6 months
 - 2M+ lines of code
-- 1B+ datapoints / day
+- 1B+ datapoints a day across 100+ coins
 - 72 PB+ data pipeline
 - 2M social reach (Kari, 2020)
 - $100K+ first-year revenue (Gamerz Nation)
@@ -43,7 +43,7 @@ Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cogn
 ### Cluster A — Fintech Engineering
 Treated $800/mo Glassnode-class market data as a founder build-vs-buy problem — shipped equivalent intelligence at $30/mo with a live execution layer.
 
-- CryptoPrism On-chain Analytics — BigQuery pipeline, 1B+ datapoints/day, 100+ coins
+- CryptoPrism On-chain Analytics — BigQuery pipeline, 1B+ datapoints a day across 100+ coins
 - CryptoPrism API — FastAPI microservices, p99 <50ms, on Cloud Run
 - TimesFM 100-Coin Trading Bot — ML signals via Google TimesFM, automated Binance execution
 - CryptoPrism News Fetcher — news sentiment pipeline feeding spot trading

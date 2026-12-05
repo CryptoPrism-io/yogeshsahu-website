@@ -38,7 +38,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: "Apr 2024 - Present",
     role: "Founder & CTO",
     company: "CryptoPrism",
-    desc: "Full-stack crypto intelligence platform, on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots. 1B+ datapoints across 100+ coins.",
+    desc: "Full-stack crypto intelligence platform, on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots. 1B+ datapoints a day across 100+ coins.",
     tags: ["Python", "FastAPI", "BigQuery", "Cloud Run", "Binance API", "TimesFM"],
     active: true,
   },

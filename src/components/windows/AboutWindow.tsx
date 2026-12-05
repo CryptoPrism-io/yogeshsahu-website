@@ -9,7 +9,7 @@ const BODY = "var(--font-body)";
 const BIO = [
   "I'm a forward deployed engineer and engineering manager. I take what a client asks for and turn it into a shipped, verified deliverable.",
   "For the last year I led org-wide packaging and delivery of LLM-training work at Turing, for frontier AI-lab and AI-research clients: 10,000+ tasks across engagements worth $30M+, from proposal to final deliverable. I built the evaluation and QA tooling behind it, audited 1,000+ delivered task packages and 50,000+ grading criteria, and hardened RL tasks that were too easy to measure real skill.",
-  "Before that I was Chief Technological Architect at Times of India (AI Bharatverse, concept to launch in 6 months), an ML engineer on credit-card fraud at Barclays, and the founder of CryptoPrism, an on-chain analytics platform over 1B+ datapoints a day.",
+  "Before that I was Chief Technological Architect at Times of India (AI Bharatverse, concept to launch in 6 months), an ML engineer on credit-card fraud at Barclays, and the founder of CryptoPrism, an on-chain analytics platform over 1B+ datapoints a day across 100+ coins.",
 ];
 
 const BRAIN = [
