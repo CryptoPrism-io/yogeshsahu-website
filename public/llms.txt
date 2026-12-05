@@ -8,7 +8,7 @@ This is the machine-readable overview of yogeshsahu.xyz for AI agents and crawle
 
 - **Name:** Yogesh Sahu
 - **Role:** Forward Deployed Engineer · LLM Training & Evaluation Lead
-- **Now:** Engineering Manager, LLM Training Delivery — Turing (remote, Nov 2025 – Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
+- **Previously:** Engineering Manager, LLM Training Delivery, Turing (remote, Nov 2025 to Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
 - **Companies:** CryptoPrism (founder & CTO), Trinetry Infotech Pvt Ltd (managing director)
 - **Career:** Times of India (Chief Technological Architect), Barclays (ML Engineer, Fraud Analytics), Isha Foundation, MSc FinTech — University of Strathclyde
 - **Focus:** AI integration, fintech architecture, data pipelines, solution architecture, product engineering, cognitive AI, edtech

@@ -10,7 +10,7 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 
 - **Name:** Yogesh Sahu
 - **Role:** Forward Deployed Engineer · LLM Training & Evaluation Lead
-- **Now:** Engineering Manager, LLM Training Delivery — Turing (remote, Nov 2025 – Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
+- **Previously:** Engineering Manager, LLM Training Delivery, Turing (remote, Nov 2025 to Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
 - **Companies:** CryptoPrism (founder & CTO), Trinetry Infotech Pvt Ltd (managing director)
 - **Experience:** Times of India (Chief Technological Architect — built AI Bharatverse), Barclays (ML Engineer, Fraud Analytics — ML pipelines for credit-card fraud detection), Isha Foundation (shipped Kari & Lost Shrines — 50K+ downloads, 2M+ social reach), University of Strathclyde (MSc FinTech, dissertation topper 82/100 — AML false positives 87% → 59%)
 - **First company:** Gamerz Nation at 22 — 7 franchises, $100K+ revenue in year one
@@ -28,7 +28,7 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots processing 1B+ datapoints a day across 100+ coins. Built a 72+ petabyte data pipeline queryable in plain language via NLP-to-SQL chat.
 
 ### Trinetry Infotech (Managing Director)
-Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cognitive journaling, GyanMarg — gamified edtech) and providing fractional CTO consulting. Replacing manual SME workflows with agentic AI.
+Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cognitive journaling, GyanMarg — gamified edtech) Replacing manual SME workflows with agentic AI.
 
 ### Select track record
 - 6+ production-grade apps shipped in 6 months
