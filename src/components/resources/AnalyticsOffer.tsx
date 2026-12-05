@@ -138,7 +138,7 @@ export default function AnalyticsOffer() {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href={MAILTO} onClick={handlePartnerCta} className="btn">
+          <a href={MAILTO} onClick={() => { handlePartnerCta(); trackEvent("email_click", { from: "analytics_offer" }); }} className="btn">
             Try it on my product
             <span className="btn__arrow" aria-hidden="true">&rarr;</span>
           </a>
