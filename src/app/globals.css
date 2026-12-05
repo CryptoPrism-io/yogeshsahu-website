@@ -264,12 +264,14 @@ html.nav-away .nav { translate: 0 -105%; }
 html.hover-hold .nav .draw:not([aria-current="page"], :focus-visible)::after { scale: 0 1; }
 .nav__mark { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .nav__links { display: flex; align-items: center; gap: clamp(6px, 1.8vw, 24px); margin: 0; padding: 0; list-style: none; }
-.nav .draw { padding-inline: 4px; }
+.nav .draw { padding-inline: 4px; white-space: nowrap; }
 .nav .draw::after { left: 4px; right: 4px; }
 .nav__mark.draw { padding-left: 0; }
 .nav__mark.draw::after { left: 0; }
 .nav .btn { min-height: 40px; padding: 0 16px; }
-@media (max-width: 379px) { .nav__resume { display: none; } }
+@media (max-width: 439px) { .nav__resume { display: none; } }
+.nav__short { display: none; }
+@media (max-width: 599px) { .nav__long { display: none; } .nav__short { display: inline; } }
 /* Nav links carry the row check: half filled (running) on hover and on the page being read. Pointer screens only. */
 .nav .navcheck { display: none; }
 @media (hover: hover) and (min-width: 1024px) {
@@ -412,47 +414,54 @@ a:focus-visible .arrow-back { translate: -4px 0; }
   .sec:not(.on-field) + .sec:not(.on-field) { padding-top: 24px; }
 }
 
-/* 1 Hero */
+/* 1 Hero: the proof first, then the name, then the two asks. On phones the asks stay in the first screen. */
 .hero {
   position: relative; min-height: 100svh;
-  display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; row-gap: 16px;
+  display: grid; align-content: start; row-gap: 16px;
   padding: calc(var(--nav-h) + 12px) var(--margin) calc(var(--bar-h) + 20px) var(--content-l);
 }
 .hero__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.hero__role { margin: 0; max-width: 22ch; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.hero__proof { margin: 0; max-width: 26ch; font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
 .hero__photo { flex: none; width: 64px; height: 64px; border-radius: 4px; object-fit: cover; }
 .hero__name {
-  margin: 0 0 0 -0.045em; font-size: clamp(64px, 24vw, 208px); font-weight: 600;
+  margin: 0 0 0 -0.045em; font-size: clamp(56px, min(24vw, 12svh), 208px); font-weight: 600;
   line-height: 1; letter-spacing: -0.04em;
 }
 .hero__name span { display: block; }
-.hero__opener { margin: 0; max-width: 46ch; font-size: var(--t-body); line-height: 1.45; }
-.hero__facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.hero__intro { display: grid; gap: 6px; }
+.hero__role { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.hero__opener { margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.45; }
+.hero__facts { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
 .hero__facts li { border-bottom: 1px solid var(--line-strong); }
 .fact { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 9px 0; }
 .fact .check__box { align-self: center; }
 .fact__value { font-weight: 600; font-size: 19px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .fact__label { font-size: 15px; }
-.hero__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 14px; }
+.hero__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .avail { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: var(--t-ui); font-weight: 500; }
 .avail__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 2px var(--paper); }
-.hero__cta { display: flex; gap: 10px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 399px) { .hero__cta .btn { padding: 0 16px; } }
 @media (min-width: 600px) {
-  .hero__role { font-size: 17px; max-width: none; }
+  .hero__proof { font-size: 22px; }
+  .hero__role { font-size: 17px; }
   .hero__photo { width: 112px; height: 112px; }
-  .hero__opener { font-size: 22px; max-width: 34ch; }
+  .hero__opener { font-size: 19px; max-width: 40ch; }
+  .hero__cta { gap: 10px; }
 }
 @media (min-width: 1024px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto auto; column-gap: var(--gutter); row-gap: 20px;
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto auto auto; column-gap: var(--gutter); row-gap: 20px;
     padding: calc(var(--nav-h) + 16px) var(--margin) 32px var(--content-l);
   }
   .hero__top { display: contents; }
-  .hero__role { grid-column: 1; grid-row: 1; max-width: none; font-size: 17px; }
+  .hero__proof { grid-column: 1; grid-row: 1; max-width: 30ch; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
   .hero__photo { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: clamp(160px, 15vw, 240px); height: auto; aspect-ratio: 4 / 5; }
-  .hero__name { grid-column: 1; grid-row: 2; align-self: center; font-size: var(--t-display); }
-  .hero__opener { grid-column: 1 / -1; grid-row: 3; font-size: 20px; max-width: 58ch; }
-  .hero__bottom { grid-column: 1 / -1; grid-row: 4; }
+  .hero__name { grid-column: 1; grid-row: 2; align-self: center; font-size: clamp(64px, min(13vw, 18svh), 208px); }
+  .hero__intro { grid-column: 1 / -1; grid-row: 3; }
+  .hero__opener { font-size: 20px; max-width: 58ch; }
+  .hero__foot { grid-column: 1 / -1; grid-row: 4; }
+  .hero__facts { grid-column: 1 / -1; grid-row: 5; margin-top: 0; }
   .fact { padding: 11px 0; }
   .fact__value { font-size: var(--t-h3); min-width: 5.2ch; }
   .fact__label { font-size: var(--t-body); }
@@ -882,6 +891,16 @@ a:focus-visible .arrow-back { translate: -4px 0; }
 .tasks-stats dt { color: var(--muted); font-size: 14px; line-height: 1.35; }
 .tasks-note { margin: 0; max-width: 68ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
 @media (min-width: 1024px) { .tasks-stats dt { font-size: 15px; } .tasks-note { font-size: 18px; } }
+/* The ask after the task list: a ruled band with the two asks. */
+.ask { display: grid; gap: 20px; margin-bottom: 56px; padding-block: 40px; border-block: 1px solid var(--ink); }
+.ask__title { max-width: 22ch; }
+.ask__lede { margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.5; }
+.ask__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 1024px) {
+  .ask { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--gutter); padding-block: 56px; }
+  .ask__lede { font-size: 18px; }
+  .ask__cta { grid-column: 2; grid-row: 1 / span 2; }
+}
 @media (hover: hover) {
   :is(.task-row, .flood, .row):hover::before { clip-path: inset(0 0 0 0); }
   :is(.flood, .row):hover .rowcheck:not([data-state="pass"]) .check__fill { transform: scaleX(0.5); }

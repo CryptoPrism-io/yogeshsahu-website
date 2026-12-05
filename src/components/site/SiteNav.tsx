@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CheckBox } from "@/components/grader/Check";
-import { PROFILE } from "@/data/profile";
+import AskLink from "./AskLink";
 
 const LINKS = [
   { href: "/work", label: "Work", owns: (p: string) => p === "/work" || p.startsWith("/projects") },
@@ -32,17 +32,18 @@ export default function SiteNav() {
             </li>
           ))}
           <li className="nav__resume">
-            <a href={PROFILE.links.resume} className="draw">
+            <AskLink ask="resume" from="nav" className="draw">
               <span className="check navcheck" aria-hidden="true">
                 <CheckBox />
               </span>
-              Resume
-            </a>
+              <span className="nav__long">Download resume (PDF)</span>
+              <span className="nav__short">Resume (PDF)</span>
+            </AskLink>
           </li>
           <li>
-            <Link href="/#hire" className="btn">
-              Hire me
-            </Link>
+            <AskLink ask="email" from="nav" className="btn">
+              Email me
+            </AskLink>
           </li>
         </ul>
       </nav>
