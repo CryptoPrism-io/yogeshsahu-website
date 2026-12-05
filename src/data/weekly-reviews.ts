@@ -205,4 +205,24 @@ In progress
 
 Three open pull requests on puneglobalgroup-website.`,
   },
+  {
+    slug: "week-47-review",
+    title: "Week 47: Fixed CI pipelines for Python 3.9 jobs",
+    date: "2026-11-27",
+    tags: ["Review"],
+    excerpt: "Pinned Ubuntu 24.04 in two repos to restore Python 3.9 CI jobs while automated fetchers ran on schedule.",
+    readTime: 1,
+    body: `This week was about fixing CI pipelines across the data repos. Two repos had Python 3.9 jobs failing due to Ubuntu version changes so I pinned ubuntu-24.04 to get them running again. The rest of the activity was automated fetching and banner updates.
+
+Shipped:
+CryptoPrism-DB-D: Pinned ubuntu-24.04 for Python 3.9 jobs.
+CryptoPrism-DB-H: Pinned ubuntu-24.04 for Python 3.9 jobs.
+
+In progress:
+CryptoPrism-DB-D: One open pull request.
+CryptoPrism-QA-System: One open pull request.
+CryptoPrism-DB-H: One open pull request.
+
+Reflection: The week felt hopeful with focus on relaxation self-care gratitude mindfulness and nature.`,
+  },
 ];
