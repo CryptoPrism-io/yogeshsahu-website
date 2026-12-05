@@ -205,12 +205,6 @@ export const cryptoprismReturnModels: CaseStudyContent = {
           ],
         },
         {
-          type: 'callout',
-          tone: 'gold',
-          title: 'Read the Sharpe with care',
-          body: 'The same test window shows a Sharpe ratio of about 7.7. It uses 14 days of returns scaled to a year and assumes no fees or slippage. It says the window was good, not that the strategy is.',
-        },
-        {
           type: 'prose',
           heading: 'Did news help?',
           body: 'Not clearly. The repo has no same-window comparison of the two variants. The first news-augmented model, trained in February 2026 on under four months of news, had a test IC of about 0.01. The strong number above came from the price-only model.',

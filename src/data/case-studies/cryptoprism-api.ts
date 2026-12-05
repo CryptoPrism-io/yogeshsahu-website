@@ -20,7 +20,7 @@ export const cryptoprismApi: CaseStudyContent = {
     tradeoff:
       'Accepted min-instance=0 (scale-to-zero) in dev/staging, accepting cold-start latency in non-production environments, in exchange for zero idle cost and a simpler infrastructure footprint.',
     outcome:
-      '40+ live endpoints covering prices, on-chain analytics, DMV scoring, ML inference, and AI-assisted features, all from a single stateless container serving the React frontend at sub-50ms p99, with 99.9% uptime on the Cloud Run SLA.',
+      '40+ live endpoints covering prices, on-chain analytics, DMV scoring, ML inference, and AI-assisted features, all from a single stateless container serving the React frontend at sub-50ms p99.',
     coordinated:
       'Sole engineer-of-record; coordinated GCP project config, Cloud SQL connection pooling, Memorystore Redis provisioning, Firebase auth integration, and GitHub Actions CI/CD pipeline.',
     nextStep:
@@ -64,9 +64,9 @@ export const cryptoprismApi: CaseStudyContent = {
               tone: 'purple',
             },
             {
-              label: 'Uptime',
-              value: '99.9%',
-              sub: 'Cloud Run SLA',
+              label: 'Environments',
+              value: '3',
+              sub: 'dev, staging, prod',
               tone: 'gold',
             },
           ],

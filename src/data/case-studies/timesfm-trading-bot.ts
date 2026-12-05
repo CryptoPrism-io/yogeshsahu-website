@@ -10,11 +10,11 @@ export const timesfmTradingBot: CaseStudyContent = {
 
   leadershipLens: {
     call: 'Chose to build on Google TimesFM 2.5 200M, a pre-trained time-series foundation model, rather than hand-engineering technical indicators or training a bespoke model from scratch, betting that transfer learning from 100B real-world time points would outperform feature-engineered baselines on crypto OHLCV data.',
-    bet: 'Bet that fine-tuning the foundation model with LoRA adapters on crypto-specific data, using only 192-bar context windows on a 7.8 GB RAM CPU-only VM, would achieve production-grade signal quality (AUC > 0.85) without GPU infrastructure, and designed the entire tiered execution system around that constraint from day one.',
+    bet: 'Bet that fine-tuning the foundation model with LoRA adapters on crypto-specific data, using only 192-bar context windows on a 7.8 GB RAM CPU-only VM, would achieve production-grade signal quality without GPU infrastructure, and designed the entire tiered execution system around that constraint from day one.',
     tradeoff:
       'Accepted sequential TimesFM inference across all 100 coins (no concurrent model instances) due to the 2.4 GB model footprint against the VM\'s 7.8 GB RAM ceiling, in exchange for avoiding a costly GPU instance upgrade and keeping infrastructure costs flat while running 6 live algo variants simultaneously.',
     outcome:
-      'Six live algo variants (s4_hourly, fm_sniper, fm_broadnet, fm_patience, fm_momentum, fm_conviction) running 24/7 on Binance Futures across 100 coins in 4 tiers, with backtest AUC of 0.896 and precision of 0.880, automated grid entries, trailing stops, and a Flask dashboard on Cloud Run delivering daily and weekly PDF performance reports.',
+      'Six live algo variants (s4_hourly, fm_sniper, fm_broadnet, fm_patience, fm_momentum, fm_conviction) running 24/7 on Binance Futures across 100 coins in 4 tiers, with automated grid entries, trailing stops, and a Flask dashboard on Cloud Run delivering daily and weekly PDF performance reports.',
     coordinated:
       'Sole engineer-of-record across the full stack: GCP VM provisioning, TimesFM model integration and LoRA fine-tuning, Binance SDK derivatives integration, PostgreSQL schema design, Cloud Run dashboard deployment, and GitHub Actions CI/CD with 4 path-filtered jobs covering both VM and containerized deployments.',
     nextStep:
@@ -57,9 +57,9 @@ export const timesfmTradingBot: CaseStudyContent = {
               tone: 'blue',
             },
             {
-              label: 'Backtest AUC',
-              value: '0.896',
-              sub: 'precision 0.880',
+              label: 'Live variants',
+              value: '6',
+              sub: 'on Binance Futures',
               tone: 'green',
             },
             {
@@ -434,12 +434,6 @@ export const timesfmTradingBot: CaseStudyContent = {
               { value: 'LIVE', tone: 'green' },
             ],
           ],
-        },
-        {
-          type: 'callout',
-          tone: 'green',
-          title: 'Performance metrics',
-          body: 'Backtest results: AUC = 0.896, Precision = 0.880, F1 = 0.839, optimal threshold = 0.0249. The model demonstrates strong discriminative ability between profitable and non-profitable trades across all four tiers.',
         },
       ],
     },
