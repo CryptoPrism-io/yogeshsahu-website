@@ -35,7 +35,7 @@ const QUICK_FACTS = [
   { label: "Education", value: "MSc FinTech, Strathclyde (Merit)" },
   { label: "Languages", value: "English, Hindi, Marathi" },
   { label: "Outside work", value: "Mountaineer (5+ summits over 14,000 ft), bansuri artist" },
-  { label: "Availability", value: "Part-time remote contracts" },
+  { label: "Availability", value: "Full-time roles and contracts, remote" },
 ];
 
 const PHILOSOPHY = [

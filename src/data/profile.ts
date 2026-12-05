@@ -8,7 +8,7 @@ export const PROFILE = {
   tagline: "Forward Deployed Engineer, LLM Training & Evaluation Lead",
   pageTitle: "Yogesh Sahu: Forward Deployed Engineer & LLM Evaluation Lead",
   metaDescription:
-    "Forward deployed engineer and LLM training and evaluation lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs. Open to part-time remote contracts.",
+    "Forward deployed engineer and LLM training and evaluation lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs. Open to full-time roles and contracts, remote.",
   opener:
     "ADHD brain, used on purpose: hyperfocus, fast pattern-finding and quick context-switching. At Turing I led delivery of 10,000+ LLM-training tasks for frontier AI labs, and built the evaluation and QA tooling behind them.",
   credibility: ["Turing", "Times of India", "Barclays"],
@@ -33,7 +33,7 @@ export const PROFILE = {
       "RL environment and grader audits: find weak or leaky graders, harden too-easy tasks.",
     ],
     howIWork: [
-      "Remote and async, part-time contracts.",
+      "Remote. Open to full-time roles and contracts.",
       "Time zone flexible: UTC+7 now, then IST (UTC+5:30).",
       "Written updates by default, calls when they save time.",
     ],
@@ -41,7 +41,7 @@ export const PROFILE = {
   },
 } as const;
 
-export const AVAILABILITY_LINE = `Open to part-time remote contracts, ${CURRENT_MONTH_YEAR}`;
+export const AVAILABILITY_LINE = `Open to full-time roles and contracts, remote, ${CURRENT_MONTH_YEAR}`;
 
 export function formatProof(p: (typeof PROFILE.proofs)[number], n: number = p.value): string {
   return `${"prefix" in p ? p.prefix : ""}${n.toLocaleString("en-US")}${p.suffix}`;
