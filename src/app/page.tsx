@@ -5,6 +5,7 @@ import { CheckBox, CheckStatus } from "@/components/grader/Check";
 import ClaimLine from "@/components/grader/Claim";
 import Rail from "@/components/grader/Rail";
 import RunCell from "@/components/grader/RunCell";
+import AskLink from "@/components/site/AskLink";
 import SiteFooter from "@/components/site/SiteFooter";
 import Cover from "@/components/work/Cover";
 import { CLUSTERS, CLUSTER_ORDER } from "@/data/clusters";
@@ -95,7 +96,10 @@ export default function Home() {
           <main id="main-content" tabIndex={-1}>
             <section id="role" className="hero on-field">
               <div className="hero__top">
-                <p className="hero__role">{PROFILE.tagline}</p>
+                <p className="hero__proof">
+                  {formatProof(PROFILE.proofs[0])} {PROFILE.proofs[0].label}. {passes} of {runs.length} frontier-model runs passed my
+                  hardest tasks.
+                </p>
                 <Image
                   className="hero__photo"
                   src="/images/profile.jpg"
@@ -109,38 +113,39 @@ export default function Home() {
               <h1 className="hero__name">
                 <span>{firstName}</span> <span>{lastName}</span>
               </h1>
-              <p className="hero__opener">{PROFILE.opener}</p>
-              <div className="hero__bottom">
-                <ul className="hero__facts">
-                  {PROFILE.proofs.map((proof) => (
-                    <li key={proof.label}>
-                      <span className="check fact" data-check-timed data-live data-state="pass">
-                        <CheckBox />
-                        <span className="fact__value">{formatProof(proof)}</span>
-                        <span className="fact__label">{proof.label}</span>
-                        <CheckStatus state="pass" />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="hero__foot">
-                  <p className="avail">
-                    <span className="avail__dot" aria-hidden="true" />
-                    {AVAILABILITY_LINE}
-                  </p>
-                  <div className="hero__cta">
-                    <a className="btn" href="#hire">
-                      Hire me
-                      <span className="btn__arrow" aria-hidden="true">
-                        &rarr;
-                      </span>
-                    </a>
-                    <a className="btn btn--ghost" href={PROFILE.links.resume}>
-                      Resume
-                    </a>
-                  </div>
-                </div>
+              <div className="hero__intro">
+                <p className="hero__role">{PROFILE.tagline}</p>
+                <p className="hero__opener">{PROFILE.opener}</p>
               </div>
+              <div className="hero__foot">
+                <div className="hero__cta">
+                  <AskLink ask="email" from="home_hero" className="btn">
+                    Email me
+                    <span className="btn__arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </AskLink>
+                  <AskLink ask="resume" from="home_hero" className="btn btn--ghost">
+                    Download resume (PDF)
+                  </AskLink>
+                </div>
+                <p className="avail">
+                  <span className="avail__dot" aria-hidden="true" />
+                  {AVAILABILITY_LINE}
+                </p>
+              </div>
+              <ul className="hero__facts">
+                {PROFILE.proofs.map((proof) => (
+                  <li key={proof.label}>
+                    <span className="check fact" data-check-timed data-live data-state="pass">
+                      <CheckBox />
+                      <span className="fact__value">{formatProof(proof)}</span>
+                      <span className="fact__label">{proof.label}</span>
+                      <CheckStatus state="pass" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section id="work" className="sec work">
@@ -212,7 +217,7 @@ export default function Home() {
             </section>
 
             <section id="experience" className="sec">
-              <SectionHead id="experience" title="Experience" lede={PROFILE.beforeTuring} />
+              <SectionHead id="experience" title="Experience" lede={`${PROFILE.howIThink} ${PROFILE.beforeTuring}`} />
               <ol className="log" data-stagger>
                 {EXPERIENCE.map((e) => (
                   <li key={`${e.company}-${e.period}`} className="log__row">
