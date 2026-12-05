@@ -5,6 +5,11 @@ on:
     # 8:00 AM IST = 02:30 UTC (IST = UTC+5:30)
     - cron: "30 2 * * 5"
   workflow_dispatch:
+    inputs:
+      week_end:
+        description: "Backfill: last day of the week to review (YYYY-MM-DD). Empty means today."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,6 +32,7 @@ jobs:
           THEMES_URL: ${{ secrets.THEMES_URL }}
           THEMES_KEY: ${{ secrets.THEMES_KEY }}
           SITE_OWNER: CryptoPrism-io
+          WEEK_END: ${{ inputs.week_end }}
         run: node scripts/weekly-review.mjs
 
       - name: Commit auto-generated review

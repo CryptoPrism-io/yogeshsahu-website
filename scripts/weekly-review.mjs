@@ -15,6 +15,7 @@
  *   THEMES_URL            — Pratyaksha weekly-themes Lambda URL (optional)
  *   THEMES_KEY            — shared key for THEMES_URL (required if URL set)
  *   SITE_OWNER            — default "CryptoPrism-io"
+ *   WEEK_END              — optional YYYY-MM-DD; write the review for the 7 days ending that day (backfill)
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -53,9 +54,15 @@ if (!GH_TOKEN || !OPENROUTER_KEY) {
 const GH = "https://api.github.com";
 const headers = { Authorization: `token ${GH_TOKEN}`, Accept: "application/vnd.github+json" };
 
+const END = process.env.WEEK_END ? new Date(`${process.env.WEEK_END}T23:59:59Z`) : new Date();
+if (Number.isNaN(END.getTime())) {
+  console.error(`Bad WEEK_END: ${process.env.WEEK_END}`);
+  process.exit(1);
+}
+
 function weekAgoISO() {
-  const d = new Date();
-  d.setDate(d.getDate() - 7);
+  const d = new Date(END);
+  d.setUTCDate(d.getUTCDate() - 7);
   return d.toISOString();
 }
 
@@ -80,11 +87,11 @@ async function collectWeekActivity() {
   for (const repo of repos) {
     try {
       const [commits, pulls] = await Promise.all([
-        ghJson(`/repos/${OWNER}/${repo.name}/commits?since=${since}&per_page=50`),
-        ghJson(`/repos/${OWNER}/${repo.name}/pulls?state=all&sort=updated&direction=desc&per_page=10`),
+        ghJson(`/repos/${OWNER}/${repo.name}/commits?since=${since}&until=${END.toISOString()}&per_page=50`),
+        ghJson(`/repos/${OWNER}/${repo.name}/pulls?state=all&sort=updated&direction=desc&per_page=30`),
       ]);
 
-      const weekPulls = pulls.filter((p) => new Date(p.updated_at) >= new Date(since));
+      const weekPulls = pulls.filter((p) => new Date(p.updated_at) >= new Date(since) && new Date(p.updated_at) <= END);
       const mergedPulls = weekPulls.filter((p) => p.merged_at);
 
       if (commits.length || weekPulls.length) {
@@ -139,7 +146,7 @@ async function collectThemes() {
 }
 
 async function composePost(activity, themes, model) {
-  const today = new Date();
+  const today = END;
   const weekNum = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (7 * 24 * 3600 * 1000));
   const dateStr = today.toISOString().slice(0, 10);
   const iso = today.toISOString().split("T")[0];
@@ -184,7 +191,7 @@ Then output a JSON object with these fields (NO markdown, raw JSON only):
     },
     body: JSON.stringify({
       model,
-      max_tokens: 1200,
+      max_tokens: 6000,
       temperature: 0.7,
       messages: [{ role: "user", content: prompt }],
     }),
@@ -200,7 +207,10 @@ Then output a JSON object with these fields (NO markdown, raw JSON only):
   }
   const text = data.choices?.[0]?.message?.content ?? "";
   if (!text) {
-    throw new Error(`OpenRouter returned empty content for model ${model}`);
+    const choice = data.choices?.[0];
+    throw new Error(
+      `OpenRouter returned empty content for model ${model} (routed to ${data.model ?? "?"}, finish_reason ${choice?.finish_reason ?? "?"}, reasoning ${choice?.message?.reasoning ? "present" : "absent"}, usage ${JSON.stringify(data.usage ?? {})})`
+    );
   }
 
   const parseJson = (s) => {
@@ -230,7 +240,7 @@ function appendToFile(post) {
 }
 
 async function main() {
-  console.log("Collecting activity for", OWNER);
+  console.log("Collecting activity for", OWNER, "for the 7 days ending", END.toISOString().slice(0, 10));
   const activity = await collectWeekActivity();
   console.log(`Found ${activity.length} repos with activity`);
   const themes = await collectThemes();
