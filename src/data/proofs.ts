@@ -48,13 +48,6 @@ export const SUBDOMAIN_PROOFS: Record<SubdomainId, LandingProofCard[]> = {
       note: "Microservices backend serving analytics and pricing endpoints.",
       href: "/projects/cryptoprism-api",
     },
-    {
-      id: "diagnostic-window",
-      title: "Diagnostic",
-      meta: "scope",
-      note: "See how pricing and architecture get scoped commercially.",
-      windowId: "diagnostic",
-    },
   ],
   signals: [
     {
@@ -86,13 +79,6 @@ export const SUBDOMAIN_PROOFS: Record<SubdomainId, LandingProofCard[]> = {
       meta: "commercial scoping",
       note: "B2B pipeline with sales intel, ICP scoring, and outreach across email and WhatsApp.",
       href: "/projects/pgg-crm",
-    },
-    {
-      id: "diag-discovery",
-      title: "5-Day Scope",
-      meta: "entry offer",
-      note: "Discovery structure, architecture framing, and execution definition.",
-      windowId: "diagnostic",
     },
     {
       id: "about-discovery",
