@@ -1,6 +1,6 @@
 # Yogesh Sahu
 
-> Forward Deployed Engineer and LLM Training & Evaluation Lead. Neurodivergent (ADHD): hyperfocus, fast pattern-finding and quick context-switching are how I do my best work. At Turing (Nov 2025 to Nov 2026) I led org-wide packaging and delivery of LLM-training work for frontier AI-lab and AI-research clients: 10,000+ tasks across engagements worth $30M+, plus the evaluation and QA tooling behind them. Before that: Times of India, Barclays, and founder of CryptoPrism. Open to full-time roles and contracts, remote.
+> Forward Deployed Engineer and LLM Training & Evaluation Lead. Neurodivergent. I run 8 terminals at once, iterate fast and let the data decide. At Turing (Nov 2025 to Nov 2026) I led org-wide packaging and delivery of LLM-training work for frontier AI-lab and AI-research clients: 10,000+ tasks across engagements worth $30M+, plus the evaluation and QA tooling behind them. Before that: Times of India, Barclays, and founder of CryptoPrism. Open to full-time roles and contracts, remote.
 
 This is the machine-readable overview of yogeshsahu.xyz for AI agents and crawlers.
 

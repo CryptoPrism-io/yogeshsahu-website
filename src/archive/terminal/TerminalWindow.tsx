@@ -44,7 +44,7 @@ const createCommands = (onOpenWindow?: (id: string) => void): Record<string, Com
       "Role:     Forward Deployed Engineer · LLM Training & Evaluation Lead",
       "Last:     Engineering Manager, LLM Training Delivery @ Turing (Nov 2025 - Nov 2026)",
       "Proof:    10,000+ LLM-training tasks · $30M+ engagements · 50,000+ grading criteria audited",
-      "Brain:    ADHD — hyperfocus, fast pattern-finding, quick context-switching",
+      "Brain:    neurodivergent; 8 terminals at once, iterate fast, let the data decide",
       `Status:   ${AVAILABILITY_LINE}`,
       "Next:     type 'hire'",
     ].join("\n"),

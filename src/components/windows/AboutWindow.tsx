@@ -103,7 +103,7 @@ export default function AboutWindow({ hideHeader }: { hideHeader?: boolean } = {
             <section style={{ borderTop: "1px solid var(--ys-border)", paddingTop: 18 }}>
               <h3 style={{ ...label, margin: "0 0 6px" }}>How my brain works</h3>
               <p style={{ margin: "0 0 14px", fontSize: 15, lineHeight: 1.6, color: "var(--ys-text)", maxWidth: "66ch" }}>
-                I have ADHD, and I use it on purpose. Three things it gives me show up directly in delivery and evaluation work:
+                I'm neurodivergent. I run 8 terminals at once, iterate fast and let the data decide. Three ways that shows up in delivery and evaluation work:
               </p>
               <div className="grid gap-3 md:grid-cols-3">
                 {BRAIN.map((b) => (

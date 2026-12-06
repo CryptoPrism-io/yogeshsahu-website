@@ -10,7 +10,7 @@ export const PROFILE = {
   metaDescription:
     "Forward deployed engineer and LLM evaluation lead. Led delivery of 10,000+ LLM-training tasks for frontier AI labs. Open to full-time roles and contracts.",
   opener: "At Turing I led LLM-training delivery for frontier AI labs, and built the evaluation and QA tooling behind it.",
-  howIThink: "ADHD brain, used on purpose: hyperfocus, fast pattern-finding and quick context-switching.",
+  howIThink: "Neurodivergent. I run 8 terminals at once, iterate fast and let the data decide.",
   credibility: ["Turing", "Times of India", "Barclays"],
   proofs: [
     { value: 10000, suffix: "+", label: "LLM-training tasks delivered" },
