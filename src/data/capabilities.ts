@@ -84,16 +84,16 @@ export const CAPABILITIES: Record<CapabilityId, CapabilityConfig> = {
     name: "FinTech & Data",
     title: "Data platforms and ML for markets and money",
     summary:
-      "Pipelines, APIs and models for financial data: on-chain analytics at 1B+ datapoints a day, ML trading signals, and fraud ML at a bank.",
+      "Pipelines, APIs and models for financial data: on-chain analytics over 72 PB at 1B+ datapoints a day, ML trading signals, and fraud ML at a bank.",
     skills: ["Market Data Pipelines", "BigQuery", "Time-Series ML", "Fraud ML", "Trading Signals"],
     subdomains: [
       { id: "markets", label: "Markets", detail: "Market and on-chain data products used for real trading decisions." },
-      { id: "pricing", label: "Risk", detail: "Fraud detection ML on large card-transaction datasets at Barclays." },
+      { id: "pricing", label: "Risk", detail: "Fraud detection ML at Barclays that cut false positives from 0.7 to 0.4." },
       { id: "signals", label: "Signals", detail: "Forecasting and sentiment signals wired into live trading." },
     ],
     color: "var(--ys-accent-strong)",
     proofs: [
-      { label: "On-chain Analytics", stat: "1B+/day", href: "/projects/cryptoprism-onchain", note: "Datapoints a day across 100+ coins through a BigQuery pipeline." },
+      { label: "On-chain Analytics", stat: "1B+/day", href: "/projects/cryptoprism-onchain", note: "Datapoints a day across 100+ coins, over 72 PB of on-chain data, through a BigQuery pipeline." },
       { label: "TimesFM 100-coin bot", stat: "100", href: "/projects/timesfm-trading-bot", note: "Coins with Google TimesFM forecasts turned into live signals." },
       { label: "CryptoPrism API", stat: "<50ms", href: "/projects/cryptoprism-api", note: "p99 latency on FastAPI analytics and trading endpoints." },
     ],

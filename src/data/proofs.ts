@@ -15,7 +15,7 @@ export const SUBDOMAIN_PROOFS: Record<SubdomainId, LandingProofCard[]> = {
       id: "cryptoprism-onchain",
       title: "On-chain Analytics",
       meta: "BigQuery / Pipeline",
-      note: "1B+ datapoints a day across 100+ coins, through a production data pipeline.",
+      note: "72 PB of on-chain data, 1B+ datapoints a day across 100+ coins, through a production data pipeline.",
       href: "/projects/cryptoprism-onchain",
     },
     {
@@ -162,7 +162,7 @@ export const SUBDOMAIN_PROOFS: Record<SubdomainId, LandingProofCard[]> = {
       id: "cryptoprism-data",
       title: "On-chain Analytics",
       meta: "data core",
-      note: "Production data pipeline processing 1B+ datapoints a day across 100+ coins.",
+      note: "Production data pipeline over 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins.",
       href: "/projects/cryptoprism-onchain",
     },
     {

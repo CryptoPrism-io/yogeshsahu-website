@@ -20,7 +20,7 @@ export const cryptoprismOnchain: CaseStudyContent = {
     tradeoff:
       'Slower onboarding for new chains (each requires a fresh SQL pipeline and schema audit) in exchange for $30/month all-in cost vs. $800+/month for the commercial alternative.',
     outcome:
-      '17 production endpoints, 1B+ datapoints a day across 100+ coins, on-chain coverage of BTC/ETH/LTC/MATIC/OP/TRX, p99 <50ms via Cloud Run + Redis, and the on-chain layer that powers the rest of the CryptoPrism stack.',
+      '17 production endpoints, 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins, on-chain coverage of BTC/ETH/LTC/MATIC/OP/TRX, p99 <50ms via Cloud Run + Redis, and the on-chain layer that powers the rest of the CryptoPrism stack.',
     coordinated:
       'Sole engineer-of-record; coordinated GCP project provisioning, BigQuery cost controls, and Cloud SQL schema with the CryptoPrism product roadmap.',
     nextStep:

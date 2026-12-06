@@ -59,7 +59,7 @@ const createCommands = (onOpenWindow?: (id: string) => void): Record<string, Com
       "hidden grading checks.",
       "",
       "Before: Times of India (AI Bharatverse), Barclays (fraud ML),",
-      "founder of CryptoPrism (1B+ datapoints/day).",
+      "founder of CryptoPrism (72 PB on-chain, 1B+ datapoints/day).",
     ].join("\n"),
   },
   hire: {
