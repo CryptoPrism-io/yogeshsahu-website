@@ -10,7 +10,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import Cover from "@/components/work/Cover";
 import { CLUSTERS, CLUSTER_ORDER } from "@/data/clusters";
 import { EXPERIENCE } from "@/data/experience";
-import { AVAILABILITY_LINE, PROFILE, formatProof } from "@/data/profile";
+import { AVAILABILITY_LINE, PROFILE, WINS, formatProof } from "@/data/profile";
 import { RUBRIC } from "@/data/rubric";
 import { SHOWCASE_TASKS, fullPasses } from "@/data/task-showcase";
 import { getProjectsByCluster, projectHref, projects, type Project } from "@/lib/projects";
@@ -135,12 +135,15 @@ export default function Home() {
                 </p>
               </div>
               <ul className="hero__facts">
-                {PROFILE.proofs.map((proof) => (
-                  <li key={proof.label}>
+                {WINS.map((win) => (
+                  <li key={win.label}>
                     <span className="check fact" data-check-timed data-live data-state="pass">
                       <CheckBox />
-                      <span className="fact__value">{formatProof(proof)}</span>
-                      <span className="fact__label">{proof.label}</span>
+                      <span className="fact__value">{win.value}</span>
+                      <span className="fact__text">
+                        <span className="fact__label">{win.label}</span>
+                        <span className="fact__org">{win.org}</span>
+                      </span>
                       <CheckStatus state="pass" />
                     </span>
                   </li>

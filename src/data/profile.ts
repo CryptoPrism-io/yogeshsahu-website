@@ -46,3 +46,19 @@ export const AVAILABILITY_LINE = `Open to full-time roles and contracts, remote,
 export function formatProof(p: (typeof PROFILE.proofs)[number], n: number = p.value): string {
   return `${"prefix" in p ? p.prefix : ""}${n.toLocaleString("en-US")}${p.suffix}`;
 }
+
+export interface Win {
+  value: string;
+  label: string;
+  org: string;
+}
+
+/** The home hero's check rows: the Turing proofs, then one headline win per earlier role. */
+export const WINS: Win[] = [
+  ...PROFILE.proofs.map((p) => ({ value: formatProof(p), label: p.label, org: "Turing" })),
+  { value: "72 PB", label: "On-chain data, 1B+ datapoints a day across 100+ coins", org: "CryptoPrism" },
+  { value: "0.7 to 0.4", label: "Fraud-model false positives", org: "Barclays" },
+  { value: "4.2M", label: "Engagements across 120 countries", org: "Isha Foundation" },
+  { value: "$1M", label: "Lifetime revenue, 7 franchises, exited", org: "Gamerz Nation" },
+  { value: "AAA", label: "Multiplayer QA on For Honor, Assassin's Creed, Watch Dogs, Just Dance", org: "Ubisoft" },
+];
