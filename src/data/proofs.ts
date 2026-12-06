@@ -54,7 +54,7 @@ export const SUBDOMAIN_PROOFS: Record<SubdomainId, LandingProofCard[]> = {
       id: "news-engine-signal",
       title: "News Engine",
       meta: "signal flow",
-      note: "AI-aware ingestion feeding automated spot trading decisions.",
+      note: "News ingestion and FinBERT sentiment feeding daily per-coin features for the ranking models.",
       href: "/projects/cryptoprism-news-fetcher",
     },
     {

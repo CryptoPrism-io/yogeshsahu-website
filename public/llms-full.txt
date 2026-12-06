@@ -34,7 +34,7 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 ## Core projects
 
 ### CryptoPrism (Founder & CTO)
-Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots. Founded on 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins, queryable in plain language via NLP-to-SQL chat.
+Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated trading bots. Founded on 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins, queryable in plain language via NLP-to-SQL chat.
 
 ### Trinetry Infotech (Managing Director)
 Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cognitive journaling, GyanMarg — gamified edtech) Replacing manual SME workflows with agentic AI.
@@ -56,7 +56,7 @@ Treated $800/mo Glassnode-class market data as a founder build-vs-buy problem �
 - CryptoPrism On-chain Analytics — BigQuery pipeline over 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins
 - CryptoPrism API — FastAPI microservices, p99 <50ms, on Cloud Run
 - TimesFM 100-Coin Trading Bot — ML signals via Google TimesFM, automated Binance execution
-- CryptoPrism News Fetcher — news sentiment pipeline feeding spot trading
+- CryptoPrism news pipeline: news ingestion and FinBERT sentiment, daily features for the ranking models
 
 ### Cluster B — Enterprise Operations
 Owned architecture and rollout of ERP/CRM systems real businesses run on — scope, schema, deployment, sign-off.
