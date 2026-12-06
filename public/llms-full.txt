@@ -12,8 +12,17 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 - **Role:** Forward Deployed Engineer · LLM Training & Evaluation Lead
 - **Previously:** Engineering Manager, LLM Training Delivery, Turing (remote, Nov 2025 to Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
 - **Companies:** CryptoPrism (founder & CTO), Trinetry Infotech Pvt Ltd (managing director)
-- **Experience:** Times of India (Chief Technological Architect — built AI Bharatverse), Barclays (ML Engineer, Fraud Analytics — ML pipelines for credit-card fraud detection), Isha Foundation (shipped Kari & Lost Shrines — 50K+ downloads, 2M+ social reach), University of Strathclyde (MSc FinTech, dissertation topper 82/100 — AML false positives 87% → 59%)
-- **First company:** Gamerz Nation at 22 — 7 franchises, $100K+ revenue in year one
+- **Experience:** Times of India (Chief Technological Architect — built AI Bharatverse), Barclays (ML Engineer, Fraud Analytics — cut fraud-model false positives from 0.7 to 0.4), Isha Foundation (Project Manager — a mobile game and an app feature with 4.2M engagements across 120 countries; Kari & Lost Shrines 50K+ downloads), Ubisoft (Feature Specialist — online peer-to-peer multiplayer QA on For Honor, Assassin's Creed, Watch Dogs, Just Dance), University of Strathclyde (MSc FinTech, dissertation topper 82/100 — AML false positives 87% → 59%)
+- **First company:** Gamerz Nation at 22 — 7 franchises, $100K revenue in year one, $1M lifetime revenue, exited
+
+## Wins
+
+- Turing (Nov 2025 to Nov 2026): led delivery of 10,000+ LLM-training tasks for frontier AI labs across $30M+ of engagements; audited 1,000+ task packages and 50,000+ grading criteria
+- CryptoPrism (founder): founded on 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins
+- Barclays (ML engineer): cut fraud-model false positives from 0.7 to 0.4
+- Isha Foundation (project manager): shipped a mobile game and an app feature with 4.2M engagements across 120 countries
+- Ubisoft (feature specialist): online peer-to-peer multiplayer QA on AAA titles For Honor, Assassin's Creed, Watch Dogs and Just Dance
+- Gamerz Nation (co-founder): 7 franchises, $100K in year one, $1M lifetime revenue, exited
 
 ## What I do
 
@@ -25,7 +34,7 @@ This file is the full-content version of yogeshsahu.xyz for AI agents and LLM cr
 ## Core projects
 
 ### CryptoPrism (Founder & CTO)
-Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots processing 1B+ datapoints a day across 100+ coins. Built a 72+ petabyte data pipeline queryable in plain language via NLP-to-SQL chat.
+Full-stack crypto intelligence platform — on-chain analytics, ML trading signals via TimesFM, and automated spot trading bots. Founded on 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins, queryable in plain language via NLP-to-SQL chat.
 
 ### Trinetry Infotech (Managing Director)
 Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cognitive journaling, GyanMarg — gamified edtech) Replacing manual SME workflows with agentic AI.
@@ -33,17 +42,18 @@ Technology consultancy building AI-powered SaaS products (Pratyaksha — AI cogn
 ### Select track record
 - 6+ production-grade apps shipped in 6 months
 - 2M+ lines of code
-- 1B+ datapoints a day across 100+ coins
-- 72 PB+ data pipeline
+- 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins (CryptoPrism)
+- Fraud-model false positives cut from 0.7 to 0.4 (Barclays)
+- 4.2M engagements across 120 countries (Isha Foundation)
 - 2M social reach (Kari, 2020)
-- $100K+ first-year revenue (Gamerz Nation)
+- $100K first-year revenue, $1M lifetime revenue, exited (Gamerz Nation)
 
 ## The Work hub — 20 case studies across 4 clusters
 
 ### Cluster A — Fintech Engineering
 Treated $800/mo Glassnode-class market data as a founder build-vs-buy problem — shipped equivalent intelligence at $30/mo with a live execution layer.
 
-- CryptoPrism On-chain Analytics — BigQuery pipeline, 1B+ datapoints a day across 100+ coins
+- CryptoPrism On-chain Analytics — BigQuery pipeline over 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins
 - CryptoPrism API — FastAPI microservices, p99 <50ms, on Cloud Run
 - TimesFM 100-Coin Trading Bot — ML signals via Google TimesFM, automated Binance execution
 - CryptoPrism News Fetcher — news sentiment pipeline feeding spot trading

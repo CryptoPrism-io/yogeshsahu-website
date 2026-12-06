@@ -10,10 +10,19 @@ This is the machine-readable overview of yogeshsahu.xyz for AI agents and crawle
 - **Role:** Forward Deployed Engineer · LLM Training & Evaluation Lead
 - **Previously:** Engineering Manager, LLM Training Delivery, Turing (remote, Nov 2025 to Nov 2026): 10,000+ LLM-training tasks delivered across $30M+ engagements; audited 1,000+ task packages and 50,000+ grading criteria; RL task hardening; second reviewer on hidden grading checks
 - **Companies:** CryptoPrism (founder & CTO), Trinetry Infotech Pvt Ltd (managing director)
-- **Career:** Times of India (Chief Technological Architect), Barclays (ML Engineer, Fraud Analytics), Isha Foundation, MSc FinTech — University of Strathclyde
+- **Career:** Times of India (Chief Technological Architect), Barclays (ML Engineer, Fraud Analytics), Isha Foundation (Project Manager), Gamerz Nation (Co-Founder), Ubisoft (Feature Specialist), MSc FinTech — University of Strathclyde
 - **Focus:** AI integration, fintech architecture, data pipelines, solution architecture, product engineering, cognitive AI, edtech
 - **Stack:** Python, TypeScript/React, FastAPI, Firebase, BigQuery, PostgreSQL, Redis, Binance API, GitHub Actions, Cloud Run
 - **Open to:** Full-time roles and contracts, remote. FDE, delivery lead, evaluation lead, expert reviewer
+
+## Wins
+
+- Turing (Nov 2025 to Nov 2026): led delivery of 10,000+ LLM-training tasks for frontier AI labs across $30M+ of engagements; audited 1,000+ task packages and 50,000+ grading criteria
+- CryptoPrism (founder): founded on 72 PB of on-chain data, 1B+ datapoints a day across 100+ coins
+- Barclays (ML engineer): cut fraud-model false positives from 0.7 to 0.4
+- Isha Foundation (project manager): shipped a mobile game and an app feature with 4.2M engagements across 120 countries
+- Ubisoft (feature specialist): online peer-to-peer multiplayer QA on AAA titles For Honor, Assassin's Creed, Watch Dogs and Just Dance
+- Gamerz Nation (co-founder): 7 franchises, $100K in year one, $1M lifetime revenue, exited
 
 ## Site sections
 
