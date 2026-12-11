@@ -241,4 +241,46 @@ In progress: none
 
 Reflection: hopeful, relaxed, grateful, mindful, and inspired by nature.`,
   },
+  {
+    slug: "week-49-review",
+    title: "Week 49: Signal infrastructure ships and gyanmarg launches",
+    date: "2026-12-11",
+    tags: ["Review"],
+    excerpt: "Merged signal scheduling fixes, OHLCV backfill logic, daily Prism scoring, and a batch of gyanmarg launch features.",
+    readTime: 2,
+    body: `This week the signal pipeline went live with hourly regime writes, two-hour scoring cadence, and honest market health reads. The OHLCV backfill now repairs recent days instead of skipping them. gyanmarg shipped share cards, settings, badges, and week-one launch readiness alongside a content sweep that fixed 48 misplaced takeaways.
+
+Shipped
+CryptoPrism-News-Fetcher
+- Put the ML_REGIME writer on a schedule
+
+CryptoPrism-DB-D
+- Fixed OHLCV to replace the last three days instead of skipping existing keys
+
+CryptoPrism-DB-Backtest
+- Added weekly backup crons that skip duplicates
+- Shipped weekly signals report for week 49
+- Added Prism why line, market health, and honest DMV reads to daily job
+- Switched signals daily job to run every two hours
+- Shipped weekly signals report for week 48
+- Finalized Prism steady-slide penalty research (keep 30/50/10/10)
+- Concluded signals v2 research: coin ranking does not beat random
+- Built weekly analysis loop
+- Launched live daily Prism score, entry window, watchlist, and model book
+
+gyanmarg
+- Improved smoke tests: quick core, parallel sections, CI on pull requests
+- Fixed 48 wrong takeaways, completed own-words third pass on Mind Mastery
+- Added share cards to pull new readers, plus own-words lesson rewrites
+- Built iPhone-style Settings with a page per topic
+- Added sign-in from top bar
+- Completed week-1 launch readiness
+- Added badges, share cards, and weekly leagues
+- Fixed feed to record lessons a fast scroll carries past the screen
+
+In progress
+- Two open pull requests in gyanmarg
+
+Reflection: Hopeful after a week of nature, travel, and community connection.`,
+  },
 ];
