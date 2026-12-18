@@ -283,4 +283,23 @@ In progress
 
 Reflection: Hopeful after a week of nature, travel, and community connection.`,
   },
+  {
+    slug: "week-50-review",
+    title: "Week 50: upkeep week, one open PR",
+    date: "2026-12-18",
+    tags: ["Review"],
+    excerpt: "A week of automated upkeep across the CryptoPrism repos, one commit adding this review, and one open pull request on CryptoPrism-DB-Backtest.",
+    readTime: 1,
+    body: `This week was mostly upkeep. CryptoPrism-News-Fetcher ran its hourly news fetches and CryptoPrism-DB-Monitor refreshed its banner date every day. No pull requests merged. The one other change was a commit to yogeshsahu-website that adds this review.
+
+Shipped
+
+No merged pull requests in any repo. CryptoPrism-News-Fetcher: five scheduled news fetches. CryptoPrism-DB-Monitor: eight daily banner date updates. yogeshsahu-website: one commit, chore(reviews), adding the weekly review.
+
+In progress
+
+One pull request is open on CryptoPrism-DB-Backtest. It has not merged yet.
+
+Reflection: nine journal entries this week. Mood was hopeful. Themes were nature, connection, travel, community and gratitude.`,
+  },
 ];
