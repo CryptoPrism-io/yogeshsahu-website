@@ -302,4 +302,18 @@ One pull request is open on CryptoPrism-DB-Backtest. It has not merged yet.
 
 Reflection: nine journal entries this week. Mood was hopeful. Themes were nature, connection, travel, community and gratitude.`,
   },
+  {
+    slug: "week-51-review",
+    title: "Week 51: Maintenance only, no merged pull requests",
+    date: "2026-12-25",
+    tags: ["Review"],
+    excerpt: "A maintenance only week with no merged pull requests and two open PRs.",
+    readTime: 1,
+    maintenanceOnly: true,
+    body: `This week was maintenance only. Every commit was an automated scheduled job, and no pull requests were merged. Two pull requests remain open.
+
+Shipped
+
+Nothing. No pull requests were merged this week.`,
+  },
 ];
